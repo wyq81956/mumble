@@ -7,12 +7,21 @@
 
 #include "licenses.h"
 
+#include <QCoreApplication>
 #include <QString>
 
 #include <vector>
 
 QString License::license() {
 	return QString::fromUtf8(mumbleLicense);
+}
+
+QString License::forkAttributionHtml() {
+	const QString attribution =
+		QCoreApplication::translate("AboutDialog", "Unofficial fork of Mumble modified by %1")
+			.arg(QLatin1String("Hoshi_Git (@wyq81956)"));
+	return QStringLiteral("<p><b>%1</b><br><a href=\"%2\">%2</a></p>")
+		.arg(attribution.toHtmlEscaped(), QStringLiteral("https://github.com/wyq81956/mumble"));
 }
 
 std::vector< LicenseInfo > License::thirdPartyLicenses() {

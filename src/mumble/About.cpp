@@ -31,7 +31,8 @@ AboutDialog::AboutDialog(QWidget *p) : QDialog(p) {
 	QTextBrowser *authors = new QTextBrowser(qtwTab);
 	authors->setReadOnly(true);
 	authors->setOpenExternalLinks(true);
-	authors->setText(tr("For a list of authors, please see <a "
+	authors->setHtml(License::forkAttributionHtml()
+					 + tr("For a list of authors, please see <a "
 						"href=\"https://github.com/mumble-voip/mumble/graphs/contributors\">https://github.com/"
 						"mumble-voip/mumble/graphs/contributors</a>"));
 	authors->setAccessibleName(tr("Authors"));
@@ -87,6 +88,7 @@ AboutDialog::AboutDialog(QWidget *p) : QDialog(p) {
 	aboutText +=
 		QString("<p><b>") + tr("An Open Source, low-latency, high quality voice-chat utility") + QString("</b></p>");
 	aboutText += QString("<p><tt><a href=\"%1\">%1</a></tt></p>").arg(QLatin1String("https://www.mumble.info/"));
+	aboutText += License::forkAttributionHtml();
 	text->setText(aboutText);
 
 	QHBoxLayout *qhbl = new QHBoxLayout(about);

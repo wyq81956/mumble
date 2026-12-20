@@ -666,6 +666,10 @@ This value allows you to set the maximum number of users allowed in the channel.
 <context>
     <name>AboutDialog</name>
     <message>
+        <source>Unofficial fork of Mumble modified by %1</source>
+        <translation>非官方修改版，由 %1 基于 Mumble 的 fork 开发</translation>
+    </message>
+    <message>
         <source>About Mumble</source>
         <translation>关于 Mumble</translation>
     </message>

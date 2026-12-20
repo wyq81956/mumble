@@ -27,6 +27,8 @@ class License {
 public:
 	/// Get the Mumble license text (the LICENSE file)
 	static QString license();
+	/// Attribution and repository link for the modified Mumble distribution.
+	static QString forkAttributionHtml();
 	/// Get a list of license information for Mumble's
 	/// third-party libraries.
 	static std::vector< LicenseInfo > thirdPartyLicenses();
