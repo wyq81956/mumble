@@ -335,19 +335,6 @@ Prevents the client from sending potentially identifying information about the o
      </property>
      <layout class="QVBoxLayout" name="verticalLayout">
       <item>
-       <widget class="QCheckBox" name="qcbAutoUpdate">
-        <property name="toolTip">
-         <string>Check for new releases of Mumble automatically.</string>
-        </property>
-        <property name="whatsThis">
-         <string>This will check for new releases of Mumble every time you start the program, and notify you if one is available.</string>
-        </property>
-        <property name="text">
-         <string>Check for application updates on startup</string>
-        </property>
-       </widget>
-      </item>
-      <item>
        <widget class="QCheckBox" name="qcbPluginUpdateCheck">
         <property name="toolTip">
          <string>Check for new releases of plugins automatically.</string>
@@ -364,19 +351,6 @@ Prevents the client from sending potentially identifying information about the o
        <widget class="QCheckBox" name="qcbPluginAutoUpdate">
         <property name="text">
          <string>Automatically download and install plugin updates</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QCheckBox" name="qcbUsage">
-        <property name="toolTip">
-         <string>Submit anonymous statistics to the Mumble project</string>
-        </property>
-        <property name="whatsThis">
-         <string>&lt;b&gt;Submit anonymous statistics.&lt;/b&gt;&lt;br /&gt;Mumble has a small development team, and as such needs to focus its development where it is needed most. By submitting a bit of statistics you help the project determine where to focus development.</string>
-        </property>
-        <property name="text">
-         <string>Submit anonymous statistics</string>
         </property>
        </widget>
       </item>

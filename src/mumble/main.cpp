@@ -49,7 +49,6 @@
 #include "Translations.h"
 #include "UserLockFile.h"
 #include "Version.h"
-#include "VersionCheck.h"
 #include "Global.h"
 
 #include "widgets/TrayIcon.h"
@@ -674,6 +673,10 @@ int main(int argc, char **argv) {
 	} else {
 		Global::get().s.load(settingsFile, options.skipSettingsBackupPrompt);
 	}
+	// Ignore opt-ins inherited from the upstream client.
+	Global::get().s.bUpdateCheck = false;
+	Global::get().s.bUsage       = false;
+
 	if (!Global::get().migratedDBPath.isEmpty()) {
 		// We have migrated the DB to a new location. Make sure that the settings hold the correct (new) path and that
 		// this path is written to disk immediately in order to minimize the risk of losing this information due to a
@@ -849,13 +852,6 @@ int main(int argc, char **argv) {
 
 	a.setQuitOnLastWindowClosed(false);
 
-	if (!Global::get().s.audioWizardShown) {
-		auto wizard = std::make_unique< AudioWizard >(Global::get().mw);
-		wizard->exec();
-
-		Global::get().s.audioWizardShown = true;
-	}
-
 	if (!CertWizard::validateCert(Global::get().s.kpCertificate)) {
 		QFile qf(qdCert.absoluteFilePath(QLatin1String("MumbleAutomaticCertificateBackup.p12")));
 		if (qf.open(QIODevice::ReadOnly | QIODevice::Unbuffered)) {
@@ -865,45 +861,32 @@ int main(int argc, char **argv) {
 				Global::get().s.kpCertificate = kp;
 		}
 		if (!CertWizard::validateCert(Global::get().s.kpCertificate)) {
-			CertWizard *cw = new CertWizard(Global::get().mw);
-			cw->exec();
-			delete cw;
-
-			if (!CertWizard::validateCert(Global::get().s.kpCertificate)) {
-				Global::get().s.kpCertificate = CertWizard::generateNewCert();
-				if (qf.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Unbuffered)) {
-					qf.write(CertWizard::exportCert(Global::get().s.kpCertificate));
-					qf.close();
-				}
+			Global::get().s.kpCertificate = CertWizard::generateNewCert();
+			// Never overwrite an existing backup that could not be imported.
+			if (CertWizard::validateCert(Global::get().s.kpCertificate)
+				&& qf.open(QIODevice::WriteOnly | QIODevice::NewOnly)) {
+				qf.write(CertWizard::exportCert(Global::get().s.kpCertificate));
 			}
 		}
 	}
 
-	if (QDateTime::currentDateTime().daysTo(Global::get().s.kpCertificate.first.first().expiryDate()) < 14)
+	if (!Global::get().s.audioWizardShown && !options.startHiddenInTray) {
+		AudioWizard::runQuickSetup(Global::get().mw);
+		Global::get().s.audioWizardShown = true;
+		Global::get().s.save();
+	}
+
+	if (CertWizard::validateCert(Global::get().s.kpCertificate)
+		&& QDateTime::currentDateTime().daysTo(Global::get().s.kpCertificate.first.first().expiryDate()) < 14)
 		Global::get().l->log(
 			Log::Warning,
 			CertWizard::tr("<b>Certificate Expiry:</b> Your certificate is about to expire. You need to renew it, "
 						   "or you will no longer be able to connect to servers you are registered on."));
 
 #ifdef QT_NO_DEBUG
-	// Only perform the version-check for non-debug builds
-	if (Global::get().s.bUpdateCheck) {
-		// Use different settings for the version checks depending on whether this is a snapshot build
-		// or a normal release build
-#	ifndef SNAPSHOT_BUILD
-		// release build
-		new VersionCheck(true, Global::get().mw);
-#	else
-		// snapshot build
-		new VersionCheck(false, Global::get().mw, true);
-#	endif
-	}
-
 	if (Global::get().s.bPluginCheck) {
 		Global::get().pluginManager->checkForPluginUpdates();
 	}
-#else  // QT_NO_DEBUG
-	Global::get().mw->msgBox(MainWindow::tr("Skipping version check in debug mode."));
 #endif // QT_NO_DEBUG
 
 	if (url.isValid()) {
@@ -914,7 +897,7 @@ int main(int argc, char **argv) {
 		OpenURLEvent *oue = new OpenURLEvent(a.quLaunchURL);
 		qApp->postEvent(Global::get().mw, oue);
 #endif
-	} else if (!options.startHiddenInTray || Global::get().s.bAutoConnect) {
+	} else if (Global::get().s.bAutoConnect) {
 		Global::get().mw->on_qaServerConnect_triggered(true);
 	}
 

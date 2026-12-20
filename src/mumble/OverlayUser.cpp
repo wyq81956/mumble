@@ -17,6 +17,7 @@
 #include "Global.h"
 #include "GlobalShortcut.h"
 
+#include <QtCore/QBuffer>
 #include <QtGui/QImageReader>
 
 OverlayUser::OverlayUser(ClientUser *cu, unsigned int height, OverlaySettings *osptr)

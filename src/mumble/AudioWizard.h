@@ -20,6 +20,7 @@ private:
 	Q_OBJECT
 	Q_DISABLE_COPY(AudioWizard)
 
+	static void applyPushToTalkShortcut(const QList< QVariant > &buttons);
 	void updateEchoCheckbox(AudioInputRegistrar *air);
 
 	/// Which echo cancellation is usable depends on the audio backend and the device combination.
@@ -83,6 +84,7 @@ public slots:
 
 public:
 	AudioWizard(QWidget *parent);
+	static void runQuickSetup(QWidget *parent);
 	void reject() Q_DECL_OVERRIDE;
 	void accept() Q_DECL_OVERRIDE;
 	bool validateCurrentPage() Q_DECL_OVERRIDE;

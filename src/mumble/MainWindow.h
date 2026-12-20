@@ -17,7 +17,6 @@
 #include "Mumble.pb.h"
 #include "MumbleProtocol.h"
 #include "QtUtils.h"
-#include "Usage.h"
 #include "UserLocalNicknameDialog.h"
 
 #include <memory>
@@ -110,7 +109,7 @@ public:
 	GlobalShortcut *gsSelfRegister, *gsAudioStats;
 	GlobalShortcut *gsConfigDialog, *gsAudioWizard, *gsConfigCert;
 	GlobalShortcut *gsAudioTTS;
-	GlobalShortcut *gsHelpAbout, *gsHelpAboutQt, *gsHelpVersionCheck;
+	GlobalShortcut *gsHelpAbout, *gsHelpAboutQt;
 	GlobalShortcut *gsTogglePositionalAudio;
 	GlobalShortcut *gsMoveBack;
 	GlobalShortcut *gsCycleListenerAttenuationMode, *gsListenerAttenuationUp, *gsListenerAttenuationDown;
@@ -163,7 +162,6 @@ public:
 	unsigned int uiNewHardware;
 #endif
 protected:
-	Usage uUsage;
 	QTimer *qtReconnect;
 	std::unique_ptr< NotificationSoundBlocker > m_reconnectSoundBlocker;
 
@@ -305,7 +303,6 @@ public slots:
 	void on_qaHelpWhatsThis_triggered();
 	void on_qaHelpAbout_triggered();
 	void on_qaHelpAboutQt_triggered();
-	void on_qaHelpVersionCheck_triggered();
 	void on_qaQuit_triggered();
 	void on_qteChat_tabPressed();
 	void on_qteChat_backtabPressed();
@@ -352,7 +349,6 @@ public slots:
 	void on_gsAudioTTS_triggered(bool, QVariant);
 	void on_gsHelpAbout_triggered(bool, QVariant);
 	void on_gsHelpAboutQt_triggered(bool, QVariant);
-	void on_gsHelpVersionCheck_triggered(bool, QVariant);
 	void on_gsTogglePositionalAudio_triggered(bool, QVariant);
 	void on_gsMoveBack_triggered(bool, QVariant);
 	void on_gsCycleListenerAttenuationMode_triggered(bool, QVariant);
@@ -477,7 +473,6 @@ public:
 	void enableAudioTTS(bool enable);
 	void openAboutDialog();
 	void openAboutQtDialog();
-	void versionCheck();
 	void enablePositionalAudio(bool enable);
 };
 

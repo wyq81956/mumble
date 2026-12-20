@@ -1878,6 +1878,58 @@ This value allows you to set the maximum number of users allowed in the channel.
 <context>
     <name>AudioWizard</name>
     <message>
+        <source>Quick setup</source>
+        <translation>快速设置</translation>
+    </message>
+    <message>
+        <source>Choose a nickname and test your audio. You can change these settings later.</source>
+        <translation>设置昵称并测试音频。之后可随时在设置中调整。</translation>
+    </message>
+    <message>
+        <source>Nickname</source>
+        <translation>昵称</translation>
+    </message>
+    <message>
+        <source>No device available</source>
+        <translation>没有可用设备</translation>
+    </message>
+    <message>
+        <source>Microphone</source>
+        <translation>麦克风</translation>
+    </message>
+    <message>
+        <source>Input level</source>
+        <translation>输入电平</translation>
+    </message>
+    <message>
+        <source>Speakers</source>
+        <translation>扬声器</translation>
+    </message>
+    <message>
+        <source>Play test sound</source>
+        <translation>播放测试音</translation>
+    </message>
+    <message>
+        <source>Voice activation</source>
+        <translation>自由麦（语音激活）</translation>
+    </message>
+    <message>
+        <source>Talk mode</source>
+        <translation>说话方式</translation>
+    </message>
+    <message>
+        <source>Finish setup</source>
+        <translation>完成设置</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>跳过</translation>
+    </message>
+    <message>
+        <source>Assign shortcut</source>
+        <translation>设置快捷键</translation>
+    </message>
+    <message>
         <source>Audio Tuning Wizard</source>
         <translation>音频设置向导</translation>
     </message>

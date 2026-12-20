@@ -11,6 +11,7 @@
 #include <QThread>
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <fstream>
 #include <list>
@@ -294,7 +295,8 @@ public:
 	Timer tIdle;
 
 	int iBitrate;
-	float dPeakSpeaker, dPeakSignal, dMaxMic, dPeakMic, dPeakCleanMic;
+	float dPeakSpeaker, dPeakSignal, dPeakMic, dPeakCleanMic;
+	std::atomic< float > dMaxMic{ 0.0f };
 	float fSpeechProb;
 
 	static int getNetworkBandwidth(int bitrate, int frames);

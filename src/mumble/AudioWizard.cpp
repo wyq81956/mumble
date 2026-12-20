@@ -40,9 +40,6 @@ AudioWizard::AudioWizard(QWidget *p) : QWizard(p) {
 	Mumble::Accessibility::setDescriptionFromLabel(qrbQualityUltra, qlQualityUltra);
 	Mumble::Accessibility::setDescriptionFromLabel(qrbQualityCustom, qlQualityCustom);
 
-	// Done
-	qcbUsage->setChecked(Global::get().s.bUsage);
-
 	// Device
 	if (AudioOutputRegistrar::qmNew) {
 		for (AudioOutputRegistrar *aor : *AudioOutputRegistrar::qmNew) {
@@ -449,7 +446,6 @@ void AudioWizard::accept() {
 		}
 	}
 
-	Global::get().s.bUsage = qcbUsage->isChecked();
 	Global::get().bPosTest = false;
 	restartAudio(false);
 	Global::get().bInAudioWizard = false;
@@ -649,6 +645,10 @@ void AudioWizard::on_qpbPTT_clicked() {
 
 	bTransmitChanged = true;
 
+	applyPushToTalkShortcut(pttButtons);
+}
+
+void AudioWizard::applyPushToTalkShortcut(const QList< QVariant > &pttButtons) {
 	QList< Shortcut > shortcuts;
 	bool found = false;
 	for (auto &shortcut : Global::get().s.qlShortcuts) {
