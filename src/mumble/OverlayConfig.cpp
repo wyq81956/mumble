@@ -10,6 +10,7 @@
 #include "MainWindow.h"
 #include "NetworkConfig.h"
 #include "Overlay.h"
+#include "OverlayUser.h"
 #include "OverlayPositionableItem.h"
 #include "OverlayText.h"
 #include "OverlayUserGroup.h"
@@ -26,6 +27,7 @@
 #	include "../../overlay/overlay_whitelist.h"
 #endif
 
+#include <QScopedValueRollback>
 #include <QSettings>
 #include <QtGui/QScreen>
 #include <QtGui/QWindow>
@@ -82,15 +84,6 @@ void OverlayConfig::initDisplay() {
 	initDisplayFps();
 	initDisplayClock();
 
-	qgtiInstructions = new QGraphicsTextItem();
-	qgtiInstructions->setHtml(QString::fromLatin1("<ul><li>%1</li><li>%2</li><li>%3</li></ul>")
-								  .arg(tr("To move the users, drag the little red dot."),
-									   tr("To resize the users, mouse wheel over a user."),
-									   tr("For more options, right click a user.")));
-	qgtiInstructions->setOpacity(1.0f);
-	qgtiInstructions->setZValue(-5.0f);
-	qgtiInstructions->setDefaultTextColor(Qt::white);
-
 	qgs.clear();
 	qgs.setSceneRect(QRectF(0, 0, qgpiScreen->pixmap().width(), qgpiScreen->pixmap().height()));
 	qgs.setBackgroundBrush(qgvView->backgroundBrush());
@@ -109,8 +102,9 @@ void OverlayConfig::initDisplay() {
 	qgs.addItem(oug);
 	oug->show();
 
-	qgs.addItem(qgtiInstructions);
-	qgtiInstructions->show();
+	connect(oug, &OverlayUserGroup::settingsChanged, this, &OverlayConfig::refreshControls);
+	connect(qgpiFpsLive, &OverlayPositionableItem::positionChanged, this, &OverlayConfig::refreshPosition);
+	connect(qgpiTimeLive, &OverlayPositionableItem::positionChanged, this, &OverlayConfig::refreshPosition);
 
 	qgvView->setScene(&qgs);
 
@@ -147,8 +141,10 @@ void OverlayConfig::refreshTimeLive() {
 
 OverlayConfig::OverlayConfig(Settings &st)
 	: ConfigWidget(st), qgpiScreen(nullptr), qgs(), qgsFpsPreview(), qgpiFpsDemo(nullptr), oug(nullptr),
-	  qgtiInstructions(nullptr), fViewScale(1.0f) {
+	  fViewScale(1.0f) {
 	setupUi(this);
+	setupUserControls();
+	setupAppearanceControls();
 
 	qlwPaths->setPathType(PathListWidget::FOLDER);
 
@@ -179,6 +175,8 @@ OverlayConfig::OverlayConfig(Settings &st)
 	// pointers since there might be situations in which no screen is connected."
 	if (screen) {
 		qpScreen = screen->grabWindow(0);
+		// The scene and its user positions use the scaled pixmap dimensions in pixels.
+		qpScreen.setDevicePixelRatio(1.0);
 	}
 
 	if (qpScreen.size().isEmpty()) {
@@ -200,6 +198,258 @@ OverlayConfig::OverlayConfig(Settings &st)
 	// actions they perform are the same. The distinction is only there to inform
 	// users as to what's actually going on.
 	connect(qpbUpgrade, SIGNAL(clicked()), this, SLOT(on_qpbInstall_clicked()));
+}
+
+void OverlayConfig::setupUserControls() {
+	connect(userFilter, &QComboBox::activated, this, [this](int index) {
+		s.os.osShow = static_cast< OverlaySettings::OverlayShow >(index);
+		refreshControls();
+		oug->updateUsers();
+	});
+	connect(userSort, &QComboBox::activated, this, [this](int index) {
+		s.os.osSort = static_cast< OverlaySettings::OverlaySort >(index);
+		oug->updateUsers();
+	});
+	connect(alwaysSelf, &QCheckBox::clicked, this, [this](bool checked) {
+		s.os.bAlwaysSelf = checked;
+		oug->updateUsers();
+	});
+	connect(activeTime, &QSpinBox::valueChanged, this, [this](int seconds) {
+		if (!m_syncing) {
+			s.os.uiActiveTime = seconds;
+			oug->updateUsers();
+		}
+	});
+	connect(columns, &QSpinBox::valueChanged, this, [this](int count) {
+		if (!m_syncing) {
+			s.os.uiColumns = static_cast< unsigned int >(count);
+			oug->updateLayout();
+		}
+	});
+	connect(zoom, &QDoubleSpinBox::valueChanged, this, [this](double percent) {
+		if (!m_syncing) {
+			s.os.fZoom = percent / 100.0;
+			oug->updateLayout();
+		}
+	});
+	connect(resetZoom, &QPushButton::clicked, this, [this]() { zoom->setValue(100); });
+	connect(positionTarget, &QComboBox::activated, this, &OverlayConfig::refreshPosition);
+	auto move = [this](bool horizontal, double percent) {
+		if (m_syncing) {
+			return;
+		}
+		const double value = percent / 100.0;
+		if (QRectF *rect = positionRect()) {
+			if (horizontal) {
+				rect->moveLeft(value);
+			} else {
+				rect->moveTop(value);
+			}
+			qgpiFpsLive->updateRender();
+			qgpiTimeLive->updateRender();
+		} else {
+			(horizontal ? s.os.fX : s.os.fY) = static_cast< float >(value);
+			oug->updateLayout();
+		}
+	};
+	connect(positionX, &QDoubleSpinBox::valueChanged, this, [move](double x) { move(true, x); });
+	connect(positionY, &QDoubleSpinBox::valueChanged, this, [move](double y) { move(false, y); });
+}
+
+QRectF *OverlayConfig::positionRect() {
+	switch (positionTarget->currentIndex()) {
+		case 1:
+			return &s.os.qrfFps;
+		case 2:
+			return &s.os.qrfTime;
+		default:
+			return nullptr;
+	}
+}
+
+void OverlayConfig::refreshPosition() {
+	QScopedValueRollback< bool > guard(m_syncing, true);
+	const QRectF *rect = positionRect();
+	positionX->setValue((rect ? rect->x() : s.os.fX) * 100);
+	positionY->setValue((rect ? rect->y() : s.os.fY) * 100);
+}
+
+void OverlayConfig::refreshControls() {
+	QScopedValueRollback< bool > guard(m_syncing, true);
+	userFilter->setCurrentIndex(s.os.osShow);
+	userSort->setCurrentIndex(s.os.osSort);
+	alwaysSelf->setChecked(s.os.bAlwaysSelf);
+	alwaysSelf->setEnabled(s.os.osShow == OverlaySettings::Talking || s.os.osShow == OverlaySettings::Active);
+	activeTime->setValue(s.os.uiActiveTime);
+	activeTime->setEnabled(s.os.osShow == OverlaySettings::Active);
+	activeTimeLabel->setEnabled(activeTime->isEnabled());
+	columns->setValue(static_cast< int >(s.os.uiColumns));
+	zoom->setValue(s.os.fZoom * 100);
+	refreshPosition();
+	refreshAppearance();
+}
+
+namespace {
+struct OverlayElementStyle {
+	qreal OverlaySettings::*opacity;
+	Qt::Alignment OverlaySettings::*alignment;
+};
+
+// Same order as the element selector in Overlay.ui.
+constexpr OverlayElementStyle elementStyles[] = { { &OverlaySettings::fUserName, &OverlaySettings::qaUserName },
+												  { &OverlaySettings::fChannel, &OverlaySettings::qaChannel },
+												  { &OverlaySettings::fAvatar, &OverlaySettings::qaAvatar },
+												  { &OverlaySettings::fMutedDeafened,
+													&OverlaySettings::qaMutedDeafened } };
+constexpr Qt::AlignmentFlag horizontalFlags[] = { Qt::AlignLeft, Qt::AlignHCenter, Qt::AlignRight };
+constexpr Qt::AlignmentFlag verticalFlags[]   = { Qt::AlignTop, Qt::AlignVCenter, Qt::AlignBottom };
+constexpr qreal boxSizes[]                    = { 0, 1.0 / 512, 1.0 / 256, 1.0 / 128 };
+} // namespace
+
+void OverlayConfig::setupAppearanceControls() {
+	stylePreview->setScene(&m_styleScene);
+	stylePreview->installEventFilter(this);
+	stylePreview->setBackgroundBrush(QColor(64, 68, 76));
+	connect(qtwSetup, &QTabWidget::currentChanged, this, [this]() {
+		if (qtwSetup->currentWidget() == appearanceTab) {
+			refreshAppearance();
+		}
+	});
+	connect(editLayout, &QPushButton::clicked, this, [this]() { oug->editLayout(this); });
+	auto preset = [this](OverlaySettings::OverlayPresets type) {
+		s.os.setPreset(type);
+		refreshControls();
+		oug->updateLayout();
+	};
+	connect(avatarPreset, &QPushButton::clicked, this, [preset]() { preset(OverlaySettings::AvatarAndName); });
+	connect(squarePreset, &QPushButton::clicked, this, [preset]() { preset(OverlaySettings::LargeSquareAvatar); });
+
+	auto toggle = [this](QCheckBox *box, bool OverlaySettings::*field) {
+		connect(box, &QCheckBox::clicked, this, [this, field](bool checked) {
+			s.os.*field = checked;
+			if (!s.os.bUserName && !s.os.bAvatar) {
+				(field == &OverlaySettings::bAvatar ? s.os.bUserName : s.os.bAvatar) = true;
+			}
+			updatePreview();
+		});
+	};
+	toggle(showAvatar, &OverlaySettings::bAvatar);
+	toggle(showName, &OverlaySettings::bUserName);
+	toggle(showChannel, &OverlaySettings::bChannel);
+	toggle(showMuted, &OverlaySettings::bMutedDeafened);
+	toggle(showBox, &OverlaySettings::bBox);
+	connect(voiceState, &QComboBox::activated, this, &OverlayConfig::refreshAppearance);
+	connect(element, &QComboBox::activated, this, &OverlayConfig::refreshAppearance);
+	connect(userOpacity, &QDoubleSpinBox::valueChanged, this, [this](double percent) {
+		if (!m_syncing) {
+			s.os.fUser[voiceState->currentIndex()] = percent / 100.0;
+			updatePreview();
+		}
+	});
+	connect(objectOpacity, &QDoubleSpinBox::valueChanged, this, [this](double percent) {
+		if (!m_syncing) {
+			s.os.*elementStyles[element->currentIndex()].opacity = percent / 100.0;
+			updatePreview();
+		}
+	});
+	auto align = [this](Qt::Alignment mask, Qt::AlignmentFlag flag) {
+		Qt::Alignment &a = s.os.*elementStyles[element->currentIndex()].alignment;
+		a                = (a & ~mask) | flag;
+		updatePreview();
+	};
+	connect(horizontalAlign, &QComboBox::activated, this,
+			[align](int i) { align(Qt::AlignHorizontal_Mask, horizontalFlags[i]); });
+	connect(verticalAlign, &QComboBox::activated, this,
+			[align](int i) { align(Qt::AlignVertical_Mask, verticalFlags[i]); });
+	connect(textFont, &QPushButton::clicked, this, [this]() {
+		QFont &font        = element->currentIndex() == 0 ? s.os.qfUserName : s.os.qfChannel;
+		bool ok            = false;
+		const QFont chosen = QFontDialog::getFont(&ok, font, this, tr("Font…"), QFontDialog::DontUseNativeDialog);
+		if (ok) {
+			font = chosen;
+			updatePreview();
+		}
+	});
+	auto choose = [this](QColor &color, bool alpha) {
+		QColorDialog picker(color, this);
+		picker.setOption(QColorDialog::DontUseNativeDialog);
+		picker.setOption(QColorDialog::ShowAlphaChannel, alpha);
+		if (picker.exec() == QDialog::Accepted) {
+			color = picker.selectedColor();
+			updatePreview();
+		}
+	};
+	connect(textColor, &QPushButton::clicked, this, [this, choose]() {
+		choose(element->currentIndex() == 0 ? s.os.qcUserName[voiceState->currentIndex()] : s.os.qcChannel, false);
+	});
+	connect(borderColor, &QPushButton::clicked, this, [this, choose]() { choose(s.os.qcBoxPen, true); });
+	connect(fillColor, &QPushButton::clicked, this, [this, choose]() { choose(s.os.qcBoxFill, true); });
+	connect(borderWidth, &QSpinBox::valueChanged, this, [this](int value) {
+		if (!m_syncing) {
+			s.os.fBoxPenWidth = boxSizes[value];
+			updatePreview();
+		}
+	});
+	connect(padding, &QSpinBox::valueChanged, this, [this](int value) {
+		if (!m_syncing) {
+			s.os.fBoxPad = boxSizes[value];
+			updatePreview();
+		}
+	});
+}
+
+void OverlayConfig::updatePreview() {
+	oug->updateLayout();
+	refreshAppearance();
+}
+
+void OverlayConfig::refreshAppearance() {
+	QScopedValueRollback< bool > guard(m_syncing, true);
+	showAvatar->setChecked(s.os.bAvatar);
+	showName->setChecked(s.os.bUserName);
+	showChannel->setChecked(s.os.bChannel);
+	showMuted->setChecked(s.os.bMutedDeafened);
+	showBox->setChecked(s.os.bBox);
+
+	const int state                  = voiceState->currentIndex();
+	const int index                  = element->currentIndex();
+	const OverlayElementStyle &style = elementStyles[index];
+	userOpacity->setValue(s.os.fUser[state] * 100);
+	objectOpacity->setValue((s.os.*style.opacity) * 100);
+	const Qt::Alignment a = s.os.*style.alignment;
+	horizontalAlign->setCurrentIndex(a & Qt::AlignRight ? 2 : a & Qt::AlignHCenter ? 1 : 0);
+	verticalAlign->setCurrentIndex(a & Qt::AlignBottom ? 2 : a & Qt::AlignVCenter ? 1 : 0);
+	textFont->setEnabled(index < 2);
+	textColor->setEnabled(index < 2);
+	auto swatch = [](QPushButton *button, const QColor &color) {
+		QPixmap pixmap(16, 16);
+		pixmap.fill(color);
+		button->setIcon(QIcon(pixmap));
+	};
+	swatch(textColor, index == 0 ? s.os.qcUserName[state] : s.os.qcChannel);
+	swatch(borderColor, s.os.qcBoxPen);
+	swatch(fillColor, s.os.qcBoxFill);
+	for (int i = 0; i < 4; ++i) {
+		if (qFuzzyCompare(boxSizes[i], s.os.fBoxPenWidth)) {
+			borderWidth->setValue(i);
+		}
+		if (qFuzzyCompare(boxSizes[i], s.os.fBoxPad)) {
+			padding->setValue(i);
+		}
+	}
+	borderWidth->setEnabled(s.os.bBox);
+	padding->setEnabled(s.os.bBox);
+	borderColor->setEnabled(s.os.bBox);
+	fillColor->setEnabled(s.os.bBox);
+
+	if (qtwSetup->currentWidget() == appearanceTab) {
+		m_styleScene.clear();
+		auto *sample = new OverlayUser(static_cast< Settings::TalkState >(state), 1080, &s.os);
+		m_styleScene.addItem(sample);
+		sample->updateUser();
+		m_styleScene.setSceneRect(sample->childrenBoundingRect().adjusted(-8, -8, 8, 8));
+		stylePreview->fitInView(m_styleScene.sceneRect(), Qt::KeepAspectRatio);
+	}
 }
 
 void OverlayConfig::updateOverlayExclusionModeState() {
@@ -403,6 +653,7 @@ void OverlayConfig::load(const Settings &r) {
 	}
 
 	initDisplay();
+	refreshControls();
 	resizeScene(true);
 	update();
 }
@@ -534,8 +785,13 @@ void OverlayConfig::accept() const {
 }
 
 bool OverlayConfig::eventFilter(QObject *obj, QEvent *evt) {
-	if (evt->type() == QEvent::Resize)
-		QMetaObject::invokeMethod(this, "resizeScene", Qt::QueuedConnection);
+	if (evt->type() == QEvent::Resize) {
+		if (obj == stylePreview) {
+			stylePreview->fitInView(m_styleScene.sceneRect(), Qt::KeepAspectRatio);
+		} else {
+			QMetaObject::invokeMethod(this, "resizeScene", Qt::QueuedConnection);
+		}
+	}
 	return ConfigWidget::eventFilter(obj, evt);
 }
 
@@ -554,13 +810,6 @@ void OverlayConfig::resizeScene(bool force) {
 	fViewScale = static_cast< float >(qgpiScreen->pixmap().height()) / static_cast< float >(qpScreen.height());
 	refreshFpsLive();
 	refreshTimeLive();
-
-	QFont f = qgtiInstructions->font();
-	f.setPointSizeF(qgs.sceneRect().height() / 20.0f);
-	qgtiInstructions->setFont(f);
-
-	qgtiInstructions->setPos(qgs.sceneRect().width() / 20.0f, qgs.sceneRect().height() / 10.0f);
-	qgtiInstructions->setTextWidth(qgs.sceneRect().width() * 18.0f / 20.0f);
 
 	qgvView->fitInView(qgs.sceneRect(), Qt::KeepAspectRatio);
 	oug->updateLayout();

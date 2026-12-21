@@ -7779,6 +7779,210 @@ Prevents the client from sending potentially identifying information about the o
 <context>
     <name>OverlayConfig</name>
     <message>
+        <source>Show users</source>
+        <translation>显示范围</translation>
+    </message>
+    <message>
+        <source>Talking only</source>
+        <translation>仅正在说话</translation>
+    </message>
+    <message>
+        <source>Talking or recently active</source>
+        <translation>正在说话或最近活跃</translation>
+    </message>
+    <message>
+        <source>Current channel</source>
+        <translation>当前频道</translation>
+    </message>
+    <message>
+        <source>Linked channels</source>
+        <translation>所有关联频道</translation>
+    </message>
+    <message>
+        <source>Sort by</source>
+        <translation>排序方式</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>昵称</translation>
+    </message>
+    <message>
+        <source>Last state change</source>
+        <translation>最近状态变化</translation>
+    </message>
+    <message>
+        <source>Always show myself</source>
+        <translation>始终显示自己</translation>
+    </message>
+    <message>
+        <source>Keep visible for</source>
+        <translation>发言后保留</translation>
+    </message>
+    <message>
+        <source> seconds</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>列数</translation>
+    </message>
+    <message>
+        <source>Zoom</source>
+        <translation>缩放</translation>
+    </message>
+    <message>
+        <source>Reset zoom</source>
+        <translation>重置缩放</translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation>定位对象</translation>
+    </message>
+    <message>
+        <source>User list</source>
+        <translation>用户列表</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>时钟</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>水平位置</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>垂直位置</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>预设</translation>
+    </message>
+    <message>
+        <source>Avatar and name</source>
+        <translation>头像和昵称</translation>
+    </message>
+    <message>
+        <source>Large square avatar</source>
+        <translation>大方形头像</translation>
+    </message>
+    <message>
+        <source>Edit positions and sizes…</source>
+        <translation>调整位置和大小…</translation>
+    </message>
+    <message>
+        <source>Avatar</source>
+        <translation>头像</translation>
+    </message>
+    <message>
+        <source>Channel</source>
+        <translation>频道</translation>
+    </message>
+    <message>
+        <source>Mute / deafen</source>
+        <translation>静音和拒听</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>背景框</translation>
+    </message>
+    <message>
+        <source>Voice state</source>
+        <translation>说话状态</translation>
+    </message>
+    <message>
+        <source>Silent</source>
+        <translation>未说话</translation>
+    </message>
+    <message>
+        <source>Talking</source>
+        <translation>正常说话</translation>
+    </message>
+    <message>
+        <source>Whisper</source>
+        <translation>私语</translation>
+    </message>
+    <message>
+        <source>Shout</source>
+        <translation>喊话</translation>
+    </message>
+    <message>
+        <source>User opacity</source>
+        <translation>用户不透明度</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>元素</translation>
+    </message>
+    <message>
+        <source>Opacity</source>
+        <translation>元素不透明度</translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation>对齐</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>左对齐</translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation>水平居中</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>右对齐</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation>顶部对齐</translation>
+    </message>
+    <message>
+        <source>Middle</source>
+        <translation>垂直居中</translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation>底部对齐</translation>
+    </message>
+    <message>
+        <source>Font…</source>
+        <translation>字体…</translation>
+    </message>
+    <message>
+        <source>Text color…</source>
+        <translation>文字颜色…</translation>
+    </message>
+    <message>
+        <source>Border width</source>
+        <translation>边框宽度</translation>
+    </message>
+    <message>
+        <source>Padding</source>
+        <translation>内边距</translation>
+    </message>
+    <message>
+        <source>Border color…</source>
+        <translation>边框颜色…</translation>
+    </message>
+    <message>
+        <source>Fill color…</source>
+        <translation>填充颜色…</translation>
+    </message>
+    <message>
+        <source>Drag the red handles to move items. Use the mouse wheel over a user to zoom.</source>
+        <translation>拖动红点调整位置，在用户上滚动鼠标滚轮可缩放。</translation>
+    </message>
+    <message>
+        <source>Talking while muted</source>
+        <translation>静音时说话</translation>
+    </message>
+    <message>
         <source>To move the users, drag the little red dot.</source>
         <translation>要移动用户列表，请拖动小红点。</translation>
     </message>

@@ -276,6 +276,160 @@
           </attribute>
           <layout class="QVBoxLayout" name="verticalLayout_13">
            <item>
+            <layout class="QGridLayout" name="userLayout">
+             <item row="0" column="0">
+              <widget class="QLabel" name="userFilterLabel">
+               <property name="text">
+                <string>Show users</string>
+               </property>
+               <property name="buddy">
+                <cstring>userFilter</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="userFilter">
+               <item>
+                <property name="text">
+                 <string>Talking only</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Talking or recently active</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Current channel</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Linked channels</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item row="0" column="2">
+              <widget class="QLabel" name="userSortLabel">
+               <property name="text">
+                <string>Sort by</string>
+               </property>
+               <property name="buddy">
+                <cstring>userSort</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="3">
+              <widget class="QComboBox" name="userSort">
+               <item>
+                <property name="text">
+                 <string>Name</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Last state change</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item row="1" column="0" colspan="2">
+              <widget class="QCheckBox" name="alwaysSelf">
+               <property name="text">
+                <string>Always show myself</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="2">
+              <widget class="QLabel" name="activeTimeLabel">
+               <property name="text">
+                <string>Keep visible for</string>
+               </property>
+               <property name="buddy">
+                <cstring>activeTime</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="3">
+              <widget class="QSpinBox" name="activeTime">
+               <property name="suffix">
+                <string> seconds</string>
+               </property>
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>2147483647</number>
+               </property>
+               <property name="keyboardTracking">
+                <bool>false</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="columnsLabel">
+               <property name="text">
+                <string>Columns</string>
+               </property>
+               <property name="buddy">
+                <cstring>columns</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QSpinBox" name="columns">
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>5</number>
+               </property>
+               <property name="keyboardTracking">
+                <bool>false</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="2">
+              <widget class="QLabel" name="zoomLabel">
+               <property name="text">
+                <string>Zoom</string>
+               </property>
+               <property name="buddy">
+                <cstring>zoom</cstring>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="3">
+              <layout class="QHBoxLayout" name="zoomRow">
+             <item><widget class="QDoubleSpinBox" name="zoom"><property name="suffix"><string>%</string></property><property name="decimals"><number>1</number></property><property name="minimum"><double>25</double></property><property name="maximum"><double>400</double></property><property name="keyboardTracking"><bool>false</bool></property></widget></item>
+             <item><widget class="QPushButton" name="resetZoom"><property name="text"><string>Reset zoom</string></property></widget></item>
+            </layout>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="positionRow">
+             <item><widget class="QLabel" name="positionTargetLabel"><property name="text"><string>Position</string></property><property name="buddy"><cstring>positionTarget</cstring></property></widget></item>
+             <item><widget class="QComboBox" name="positionTarget"><item><property name="text"><string>User list</string></property></item><item><property name="text"><string>FPS</string></property></item><item><property name="text"><string>Clock</string></property></item></widget></item>
+             <item><widget class="QLabel" name="positionXLabel"><property name="text"><string>Horizontal</string></property><property name="buddy"><cstring>positionX</cstring></property></widget></item>
+             <item><widget class="QDoubleSpinBox" name="positionX"><property name="suffix"><string>%</string></property><property name="decimals"><number>1</number></property><property name="minimum"><double>0</double></property><property name="maximum"><double>100</double></property><property name="keyboardTracking"><bool>false</bool></property></widget></item>
+             <item><widget class="QLabel" name="positionYLabel"><property name="text"><string>Vertical</string></property><property name="buddy"><cstring>positionY</cstring></property></widget></item>
+             <item><widget class="QDoubleSpinBox" name="positionY"><property name="suffix"><string>%</string></property><property name="decimals"><number>1</number></property><property name="minimum"><double>0</double></property><property name="maximum"><double>100</double></property><property name="keyboardTracking"><bool>false</bool></property></widget></item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="layoutHint">
+             <property name="text">
+              <string>Drag the red handles to move items. Use the mouse wheel over a user to zoom.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
             <widget class="QGraphicsView" name="qgvView">
              <property name="sizePolicy">
               <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
@@ -300,6 +454,290 @@
              </property>
              <property name="renderHints">
               <set>QPainter::Antialiasing|QPainter::SmoothPixmapTransform|QPainter::TextAntialiasing</set>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+         <widget class="QWidget" name="appearanceTab">
+          <attribute name="title">
+           <string>Appearance</string>
+          </attribute>
+          <layout class="QGridLayout" name="appearanceGrid">
+           <item row="0" column="0">
+            <widget class="QLabel" name="avatarPresetLabel">
+             <property name="text">
+              <string>Presets</string>
+             </property>
+             <property name="buddy">
+              <cstring>avatarPreset</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QPushButton" name="avatarPreset">
+             <property name="text">
+              <string>Avatar and name</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QPushButton" name="squarePreset">
+             <property name="text">
+              <string>Large square avatar</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QPushButton" name="editLayout">
+             <property name="text">
+              <string>Edit positions and sizes…</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0" colspan="4">
+            <layout class="QHBoxLayout" name="elementsRow">
+           <item><widget class="QCheckBox" name="showAvatar"><property name="text"><string>Avatar</string></property></widget></item>
+           <item><widget class="QCheckBox" name="showName"><property name="text"><string>Name</string></property></widget></item>
+           <item><widget class="QCheckBox" name="showChannel"><property name="text"><string>Channel</string></property></widget></item>
+           <item><widget class="QCheckBox" name="showMuted"><property name="text"><string>Mute / deafen</string></property></widget></item>
+           <item><widget class="QCheckBox" name="showBox"><property name="text"><string>Background</string></property></widget></item>
+          </layout>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="voiceStateLabel">
+             <property name="text">
+              <string>Voice state</string>
+             </property>
+             <property name="buddy">
+              <cstring>voiceState</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QComboBox" name="voiceState">
+             <item>
+              <property name="text">
+               <string>Silent</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Talking</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Whisper</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Shout</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Talking while muted</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="2" column="2">
+            <widget class="QLabel" name="userOpacityLabel">
+             <property name="text">
+              <string>User opacity</string>
+             </property>
+             <property name="buddy">
+              <cstring>userOpacity</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="3">
+            <widget class="QDoubleSpinBox" name="userOpacity">
+             <property name="suffix">
+              <string>%</string>
+             </property>
+             <property name="decimals">
+              <number>1</number>
+             </property>
+             <property name="minimum">
+              <double>0</double>
+             </property>
+             <property name="maximum">
+              <double>100</double>
+             </property>
+             <property name="keyboardTracking">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="elementLabel">
+             <property name="text">
+              <string>Element</string>
+             </property>
+             <property name="buddy">
+              <cstring>element</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QComboBox" name="element">
+             <item>
+              <property name="text">
+               <string>Name</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Channel</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Avatar</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Mute / deafen</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="3" column="2">
+            <widget class="QLabel" name="objectOpacityLabel">
+             <property name="text">
+              <string>Opacity</string>
+             </property>
+             <property name="buddy">
+              <cstring>objectOpacity</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="3">
+            <widget class="QDoubleSpinBox" name="objectOpacity">
+             <property name="suffix">
+              <string>%</string>
+             </property>
+             <property name="decimals">
+              <number>1</number>
+             </property>
+             <property name="minimum">
+              <double>0</double>
+             </property>
+             <property name="maximum">
+              <double>100</double>
+             </property>
+             <property name="keyboardTracking">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="horizontalAlignLabel">
+             <property name="text">
+              <string>Alignment</string>
+             </property>
+             <property name="buddy">
+              <cstring>horizontalAlign</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <layout class="QHBoxLayout" name="alignRow">
+           <item><widget class="QComboBox" name="horizontalAlign"><item><property name="text"><string>Left</string></property></item><item><property name="text"><string>Center</string></property></item><item><property name="text"><string>Right</string></property></item></widget></item>
+           <item><widget class="QComboBox" name="verticalAlign"><item><property name="text"><string>Top</string></property></item><item><property name="text"><string>Middle</string></property></item><item><property name="text"><string>Bottom</string></property></item></widget></item>
+          </layout>
+           </item>
+           <item row="4" column="2">
+            <widget class="QPushButton" name="textFont">
+             <property name="text">
+              <string>Font…</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="3">
+            <widget class="QPushButton" name="textColor">
+             <property name="text">
+              <string>Text color…</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="borderWidthLabel">
+             <property name="text">
+              <string>Border width</string>
+             </property>
+             <property name="buddy">
+              <cstring>borderWidth</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QSpinBox" name="borderWidth">
+             <property name="minimum">
+              <number>0</number>
+             </property>
+             <property name="maximum">
+              <number>3</number>
+             </property>
+             <property name="keyboardTracking">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="2">
+            <widget class="QLabel" name="paddingLabel">
+             <property name="text">
+              <string>Padding</string>
+             </property>
+             <property name="buddy">
+              <cstring>padding</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="3">
+            <widget class="QSpinBox" name="padding">
+             <property name="minimum">
+              <number>0</number>
+             </property>
+             <property name="maximum">
+              <number>3</number>
+             </property>
+             <property name="keyboardTracking">
+              <bool>false</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="0" colspan="2">
+            <widget class="QGraphicsView" name="stylePreview">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>72</height>
+              </size>
+             </property>
+             <property name="horizontalScrollBarPolicy">
+              <enum>Qt::ScrollBarAlwaysOff</enum>
+             </property>
+             <property name="verticalScrollBarPolicy">
+              <enum>Qt::ScrollBarAlwaysOff</enum>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="2">
+            <widget class="QPushButton" name="borderColor">
+             <property name="text">
+              <string>Border color…</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="3">
+            <widget class="QPushButton" name="fillColor">
+             <property name="text">
+              <string>Fill color…</string>
              </property>
             </widget>
            </item>

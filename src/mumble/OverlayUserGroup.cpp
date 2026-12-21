@@ -61,6 +61,15 @@ int OverlayUserGroup::type() const {
 	return Type;
 }
 
+void OverlayUserGroup::editLayout(QWidget *parent) {
+	OverlayEditor editor(parent, nullptr, os);
+	connect(&editor, &OverlayEditor::applySettings, this, [this]() {
+		updateLayout();
+		emit settingsChanged();
+	});
+	editor.exec();
+}
+
 void OverlayUserGroup::contextMenuEvent(QGraphicsSceneContextMenuEvent *e) {
 	e->accept();
 
@@ -134,9 +143,8 @@ void OverlayUserGroup::contextMenuEvent(QGraphicsSceneContextMenuEvent *e) {
 		if (Global::get().ocIntercept) {
 			QMetaObject::invokeMethod(Global::get().ocIntercept, "openEditor", Qt::QueuedConnection);
 		} else {
-			OverlayEditor oe(qApp->activeModalWidget(), nullptr, os);
-			connect(&oe, SIGNAL(applySettings()), this, SLOT(updateLayout()));
-			oe.exec();
+			editLayout(qApp->activeModalWidget());
+			return;
 		}
 	} else if (act == qaZoom) {
 		os->fZoom = 1.0f;
@@ -157,10 +165,6 @@ void OverlayUserGroup::contextMenuEvent(QGraphicsSceneContextMenuEvent *e) {
 		os->bAlwaysSelf = !os->bAlwaysSelf;
 		updateUsers();
 	} else if (act == qaConfigureRecentlyActiveTime) {
-		// FIXME: This might not be the best place to configure this setting, but currently
-		// there's not really a suitable place to put this. In the future an additional tab
-		// might be added for some advanced overlay options, which could then include this
-		// setting.
 		bool ok;
 		int newValue = QInputDialog::getInt(qm.parentWidget(), OverlayClient::tr("Configure recently active time"),
 											OverlayClient::tr("Amount of seconds users remain active after talking:"),
@@ -183,6 +187,7 @@ void OverlayUserGroup::contextMenuEvent(QGraphicsSceneContextMenuEvent *e) {
 			}
 		}
 	}
+	emit settingsChanged();
 }
 
 void OverlayUserGroup::wheelEvent(QGraphicsSceneWheelEvent *e) {
@@ -198,7 +203,8 @@ void OverlayUserGroup::wheelEvent(QGraphicsSceneWheelEvent *e) {
 	else if ((scaleFactor > 1.0f) && (os->fZoom >= 4.0f))
 		return;
 
-	os->fZoom *= scaleFactor;
+	os->fZoom = qBound< qreal >(0.25, os->fZoom * scaleFactor, 4.0);
+	emit settingsChanged();
 
 	updateLayout();
 }
@@ -226,6 +232,7 @@ void OverlayUserGroup::moveUsers() {
 	os->fY = static_cast< float >(qBound(0.0, p.y() / sr.height(), 1.0));
 
 	qgeiHandle->setPos(os->fX * sr.width(), os->fY * sr.height());
+	emit settingsChanged();
 	updateUsers();
 }
 

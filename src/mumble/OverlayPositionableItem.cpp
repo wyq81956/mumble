@@ -55,6 +55,7 @@ void OverlayPositionableItem::onMove() {
 	m_position->setY(qBound< qreal >(0.0, p.y() / sr.height(), 1.0f));
 
 	m_qgeiHandle->setPos(m_position->x() * sr.width(), m_position->y() * sr.height());
+	emit positionChanged();
 
 	updateRender();
 }

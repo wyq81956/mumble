@@ -26,6 +26,8 @@ private:
 	QGraphicsEllipseItem *m_qgeiHandle;
 	void createPositioningHandle();
 	bool sceneEventFilter(QGraphicsItem *, QEvent *) Q_DECL_OVERRIDE;
+signals:
+	void positionChanged();
 private slots:
 	void onMove();
 };

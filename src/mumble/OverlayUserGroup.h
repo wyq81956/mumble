@@ -40,6 +40,9 @@ public:
 	~OverlayUserGroup() Q_DECL_OVERRIDE;
 
 	int type() const Q_DECL_OVERRIDE;
+	void editLayout(QWidget *parent);
+signals:
+	void settingsChanged();
 public slots:
 	void reset();
 	void updateUsers();

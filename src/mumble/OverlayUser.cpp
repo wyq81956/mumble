@@ -47,7 +47,7 @@ void OverlayUser::setup() {
 
 	qgpiAvatar = new QGraphicsPixmapItem(this);
 
-	for (int i = 0; i < 4; ++i) {
+	for (std::size_t i = 0; i < qgpiName.size(); ++i) {
 		qgpiName[i] = new QGraphicsPixmapItem(this);
 		qgpiName[i]->hide();
 	}
@@ -77,7 +77,7 @@ void OverlayUser::updateLayout() {
 
 	prepareGeometryChange();
 
-	for (int i = 0; i < 4; ++i)
+	for (std::size_t i = 0; i < qgpiName.size(); ++i)
 		qgpiName[i]->setPixmap(pm);
 
 	qgpiAvatar->setPixmap(pm);
@@ -114,7 +114,7 @@ void OverlayUser::updateLayout() {
 	qgpiAvatar->setPos(0.0f, 0.0f);
 	qgpiAvatar->setOpacity(os->fAvatar);
 
-	for (int i = 0; i < 4; ++i) {
+	for (std::size_t i = 0; i < qgpiName.size(); ++i) {
 		qgpiName[i]->setPos(0.0f, 0.0f);
 		qgpiName[i]->setZValue(2.0f);
 		qgpiName[i]->setOpacity(os->fUserName);
@@ -170,7 +170,7 @@ void OverlayUser::updateUser() {
 			qsName = cuUser->qsName;
 
 		OverlayTextLine tl(qsName, os->qfUserName);
-		for (unsigned int i = 0; i < 4; ++i) {
+		for (std::size_t i = 0; i < qgpiName.size(); ++i) {
 			const QPixmap &pm = tl.createPixmap(roundToUInt(os->qrfUserName.width() * scaleFactor),
 												roundToUInt(os->qrfUserName.height() * scaleFactor), os->qcUserName[i]);
 			qgpiName[i]->setPixmap(pm);
@@ -254,16 +254,13 @@ void OverlayUser::updateUser() {
 		tsColor = cuUser->tsState;
 	} else {
 		qgpiChannel->setVisible(os->bChannel && (tsColor != Settings::Passive) && (tsColor != Settings::Talking));
-		qgpiMuted->setVisible(os->bChannel);
+		qgpiMuted->setVisible(os->bMutedDeafened && tsColor == Settings::MutedTalking);
 		qgpiDeafened->hide();
 	}
 
-	if (os->bUserName)
-		for (int i = 0; i < 4; ++i)
-			qgpiName[i]->setVisible(i == tsColor);
-	else
-		for (int i = 0; i < 4; ++i)
-			qgpiName[i]->setVisible(false);
+	for (std::size_t i = 0; i < qgpiName.size(); ++i) {
+		qgpiName[i]->setVisible(os->bUserName && i == static_cast< std::size_t >(tsColor));
+	}
 
 	qgpiBox->setVisible(os->bBox);
 

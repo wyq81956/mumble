@@ -10,6 +10,8 @@
 
 #include "Overlay.h"
 
+#include <array>
+
 class OverlayUser : public OverlayGroup {
 private:
 	Q_DISABLE_COPY(OverlayUser)
@@ -19,7 +21,7 @@ public:
 protected:
 	QGraphicsPixmapItem *qgpiMuted, *qgpiDeafened;
 	QGraphicsPixmapItem *qgpiAvatar;
-	QGraphicsPixmapItem *qgpiName[4];
+	std::array< QGraphicsPixmapItem *, 5 > qgpiName;
 	QGraphicsPixmapItem *qgpiChannel;
 	QGraphicsPathItem *qgpiBox;
 

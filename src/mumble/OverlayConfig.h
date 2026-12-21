@@ -21,6 +21,14 @@ private:
 	Q_DISABLE_COPY(OverlayConfig)
 
 	void initDisplay();
+	void setupUserControls();
+	void setupAppearanceControls();
+	void refreshControls();
+	void refreshPosition();
+	void refreshAppearance();
+	void updatePreview();
+	QRectF *positionRect();
+	bool m_syncing = false;
 	void initDisplayFps();
 	void initDisplayClock();
 	void refreshFpsDemo();
@@ -39,7 +47,7 @@ protected:
 	OverlayPositionableItem *qgpiFpsLive;
 	OverlayPositionableItem *qgpiTimeLive;
 	OverlayUserGroup *oug;
-	QGraphicsTextItem *qgtiInstructions;
+	QGraphicsScene m_styleScene;
 
 	float fViewScale;
 
