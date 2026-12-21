@@ -547,9 +547,13 @@ Settings::Settings() {
 #endif
 
 	for (int i = Log::firstMsgType; i <= Log::lastMsgType; ++i) {
-		qmMessages.insert(i,
-						  Settings::LogConsole | Settings::LogBalloon | Settings::LogTTS | Settings::LogMessageLimit);
+		qmMessages.insert(i, Settings::LogConsole | Settings::LogBalloon | Settings::LogMessageLimit);
 		qmMessageSounds.insert(i, QString());
+	}
+
+	// Keep current-channel arrivals and departures audible even on large servers.
+	for (const auto type : { Log::ChannelJoin, Log::ChannelLeave, Log::ChannelJoinConnect, Log::ChannelLeaveDisconnect }) {
+		qmMessages[type] = Settings::LogConsole | Settings::LogBalloon | Settings::LogSoundfile;
 	}
 
 	qmMessageSounds[Log::CriticalError]          = QLatin1String(":/Critical.ogg");

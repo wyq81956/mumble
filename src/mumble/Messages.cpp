@@ -266,18 +266,8 @@ void MainWindow::msgPermissionDenied(const MumbleProto::PermissionDenied &msg) {
 		} break;
 		case MumbleProto::PermissionDenied_DenyType_H9K: {
 			if (Global::get().bHappyEaster) {
-				bool bold             = Global::get().s.bDeaf;
-				bool bold2            = Global::get().s.bTTS;
-				Global::get().s.bDeaf = false;
-				Global::get().s.bTTS  = true;
-				quint32 oflags        = Global::get().s.qmMessages.value(Log::PermissionDenied);
-				Global::get().s.qmMessages[Log::PermissionDenied] =
-					(oflags | Settings::LogTTS) & static_cast< unsigned int >(~Settings::LogSoundfile);
 				Global::get().l->log(Log::PermissionDenied, QString::fromUtf8(Global::get().ccHappyEaster + 39)
 																.arg(Global::get().s.qsUsername.toHtmlEscaped()));
-				Global::get().s.qmMessages[Log::PermissionDenied] = oflags;
-				Global::get().s.bDeaf                             = bold;
-				Global::get().s.bTTS                              = bold2;
 				Global::get().mw->setWindowIcon(QIcon(QString::fromUtf8(Global::get().ccHappyEaster)));
 				Global::get().mw->setStyleSheet(QString::fromUtf8(Global::get().ccHappyEaster + 82));
 				qWarning() << "Happy Easter";
@@ -413,15 +403,15 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 												 .arg(Log::formatClientUser(pSrc, Log::Source)));
 					}
 				} else if (pSrc == pSelf) {
+					Log::MsgType type = Log::Information;
 					if (channel == pSelf->cChannel) {
-						Global::get().l->log(Log::ChannelJoin, tr("You moved %1 to %2.")
-																   .arg(Log::formatClientUser(pDst, Log::Target))
-																   .arg(Log::formatChannel(channel)));
-					} else {
-						Global::get().l->log(Log::ChannelLeave, tr("You moved %1 to %2.")
-																	.arg(Log::formatClientUser(pDst, Log::Target))
-																	.arg(Log::formatChannel(channel)));
+						type = Log::ChannelJoin;
+					} else if (oldChannel == pSelf->cChannel) {
+						type = Log::ChannelLeave;
 					}
+					Global::get().l->log(type, tr("You moved %1 to %2.")
+												   .arg(Log::formatClientUser(pDst, Log::Target))
+												   .arg(Log::formatChannel(channel)));
 				} else if ((channel == pSelf->cChannel) || (oldChannel == pSelf->cChannel)) {
 					if (pDst == pSrc) {
 						if (channel == pSelf->cChannel) {
@@ -855,7 +845,7 @@ void MainWindow::msgUserRemove(const MumbleProto::UserRemove &msg) {
 									 .arg(reason)
 									 .arg(Log::formatClientUser(pDst, Log::Target)));
 	} else {
-		if (pDst->cChannel == pSelf->cChannel || pDst->cChannel->allLinks().contains(pSelf->cChannel)) {
+		if (pSelf && pDst->cChannel == pSelf->cChannel) {
 			Global::get().l->log(Log::ChannelLeaveDisconnect,
 								 tr("%1 left channel and disconnected.").arg(Log::formatClientUser(pDst, Log::Source)));
 		} else {
