@@ -41,6 +41,11 @@ static bool execQueryAndLogFailure(QSqlQuery &query, const QString &queryString)
 }
 
 bool Database::findOrCreateDatabase() {
+	if (Global::get().portable) {
+		db.setDatabaseName(Global::get().qdBasePath.filePath(QStringLiteral("mumble.sqlite")));
+		return db.open();
+	}
+
 	QSettings qs;
 	QStringList datapaths;
 
@@ -127,7 +132,9 @@ Database::Database(const QString &dbname) {
 	}
 	if (!db.isOpen()) {
 		if (findOrCreateDatabase()) {
-			Global::get().s.qsDatabaseLocation = db.databaseName();
+			if (!Global::get().portable) {
+				Global::get().s.qsDatabaseLocation = db.databaseName();
+			}
 		} else {
 			QMessageBox::critical(nullptr, QLatin1String("Mumble"),
 								  tr("Mumble failed to initialize a database in any of the possible locations."),

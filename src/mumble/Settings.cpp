@@ -154,8 +154,10 @@ void Settings::save(const QString &path) const {
 
 	nlohmann::json settingsJSON = *this;
 
-	QFile tmpFile(QString::fromLatin1("%1/mumble_settings.json.tmp")
-					  .arg(QStandardPaths::writableLocation(QStandardPaths::TempLocation)));
+	QFile tmpFile(Global::g_global_struct && Global::get().portable
+					  ? path + QStringLiteral(".tmp")
+					  : QDir(QStandardPaths::writableLocation(QStandardPaths::TempLocation))
+							.filePath(QStringLiteral("mumble_settings.json.tmp")));
 
 	std::ofstream stream(Mumble::QtUtils::qstring_to_path(tmpFile.fileName()));
 	stream << settingsJSON.dump(4) << std::endl;
@@ -163,6 +165,7 @@ void Settings::save(const QString &path) const {
 
 	if (stream.fail()) {
 		qWarning("Failed at writing temporary settings file: %s", qUtf8Printable(tmpFile.fileName()));
+		return;
 	}
 
 	QFile targetFile(path);

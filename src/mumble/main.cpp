@@ -37,6 +37,7 @@
 #include "EnvUtils.h"
 #include "License.h"
 #include "MumbleApplication.h"
+#include "MumbleConstants.h"
 #include "NetworkConfig.h"
 #include "PluginInstaller.h"
 #include "PluginManager.h"
@@ -57,6 +58,8 @@
 
 #include <QLocale>
 #include <QScreen>
+#include <QSettings>
+#include <QTemporaryFile>
 #include <QtCore/QProcess>
 #include <QtGui/QDesktopServices>
 #include <QtWidgets/QMessageBox>
@@ -114,7 +117,10 @@ void initLog(QTextBrowser *textBox = nullptr) {
 	try {
 		// spdlog expects the file name in the native narrow encoding, which isn't UTF-8 on Windows.
 		const std::string filePath =
-			Mumble::QtUtils::qstring_to_path(Global::get().qdBasePath.filePath(QLatin1String("Console.txt"))).string();
+			Mumble::QtUtils::qstring_to_path(Global::get().qdBasePath.filePath(Global::get().portable
+																				   ? QStringLiteral("Logs/Console.txt")
+																				   : QStringLiteral("Console.txt")))
+				.string();
 		log::addSink(std::make_shared< FileSink >(filePath, maxSize, maxFiles));
 	} catch (const std::exception &e) {
 		log::warn("Failed to set up file log: {}", e.what());
@@ -424,6 +430,17 @@ int main(int argc, char **argv) {
 
 	// This argument has to be parsed first, since it's value is needed to create the global struct,
 	// which other switches are modifying. If it is parsed first, the order of the arguments does not matter.
+	const QDir appDir(QCoreApplication::applicationDirPath());
+	const QString portableIni = appDir.filePath(QStringLiteral("portable.ini"));
+	const bool portable       = !options.configFile
+						  && (QFileInfo::exists(portableIni)
+							  || QFileInfo(QCoreApplication::applicationFilePath())
+										 .fileName()
+										 .compare(QStringLiteral("Mumble_Hoshi.exe"), Qt::CaseInsensitive)
+									 == 0);
+	const QDir dataDir(appDir.filePath(QStringLiteral("Data")));
+	const QString rpcName =
+		portable ? QStringLiteral("Mumble_Hoshi_%1").arg(qHash(dataDir.absolutePath())) : QStringLiteral("Mumble");
 	QString settingsFile;
 
 	if (options.configFile) {
@@ -436,6 +453,18 @@ int main(int argc, char **argv) {
 										.arg(inifile.fileName())));
 			return 1;
 		}
+	} else if (portable) {
+		settingsFile = dataDir.filePath(QStringLiteral("settings.json"));
+		QTemporaryFile probe(dataDir.filePath(QStringLiteral(".write-test-XXXXXX")));
+		if (!dataDir.mkpath(QStringLiteral("Certificates")) || !dataDir.mkpath(QStringLiteral("Logs")) || !probe.open()
+			|| (QFileInfo::exists(settingsFile) && !QFileInfo(settingsFile).isWritable())) {
+			QMessageBox::critical(nullptr, QStringLiteral("Mumble_Hoshi"),
+								  QStringLiteral("无法写入便携版数据目录，请将压缩包完整解压到可写文件夹。\n%1")
+									  .arg(dataDir.absolutePath()));
+			return 1;
+		}
+		Global::g_global_struct = new Global(settingsFile);
+		Global::get().portable  = true;
 	} else {
 		Global::g_global_struct = new Global();
 	}
@@ -449,7 +478,8 @@ int main(int argc, char **argv) {
 	os_init();
 
 	QUrl url;
-	QDir qdCert(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
+	QDir qdCert(portable ? dataDir.filePath(QStringLiteral("Certificates"))
+						 : QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
 	QStringList extraTranslationDirs;
 	QString localeOverwrite;
 
@@ -589,7 +619,7 @@ int main(int argc, char **argv) {
 		QMap< QString, QVariant > param;
 		QString rpcCommand = QString::fromStdString(*options.rpcCommand);
 		param.insert(rpcCommand, rpcCommand);
-		sent = SocketRPC::send(QLatin1String("Mumble"), QLatin1String("self"), param);
+		sent = SocketRPC::send(rpcName, QLatin1String("self"), param);
 		if (sent) {
 			return 0;
 		} else {
@@ -619,7 +649,7 @@ int main(int argc, char **argv) {
 				sent  = (reply.type() == QDBusMessage::ReplyMessage);
 			}
 #else
-			sent = SocketRPC::send(QLatin1String("Mumble"), QLatin1String("url"), param);
+			sent = SocketRPC::send(rpcName, QLatin1String("url"), param);
 #endif
 			if (sent)
 				return 0;
@@ -640,7 +670,7 @@ int main(int argc, char **argv) {
 				sent  = (reply.type() == QDBusMessage::ReplyMessage);
 			}
 #else
-			sent = SocketRPC::send(QLatin1String("Mumble"), QLatin1String("focus"));
+			sent = SocketRPC::send(rpcName, QLatin1String("focus"));
 #endif
 			if (sent)
 				return 0;
@@ -670,8 +700,18 @@ int main(int argc, char **argv) {
 	// Load preferences
 	if (settingsFile.isEmpty()) {
 		Global::get().s.load(options.skipSettingsBackupPrompt);
+	} else if (portable && !QFileInfo::exists(settingsFile)) {
+		const QString backup = settingsFile + QStringLiteral(".back");
+		if (QFileInfo::exists(backup)) {
+			Global::get().s.load(backup, options.skipSettingsBackupPrompt);
+		} else {
+			Global::get().s.settingsLocation = settingsFile;
+		}
 	} else {
 		Global::get().s.load(settingsFile, options.skipSettingsBackupPrompt);
+	}
+	if (portable) {
+		Global::get().s.qsDatabaseLocation.clear();
 	}
 	// Ignore opt-ins inherited from the upstream client.
 	Global::get().s.bUpdateCheck = false;
@@ -771,6 +811,9 @@ int main(int argc, char **argv) {
 	delete cr;
 #endif
 
+	// Seed only a newly created portable database, so a deleted favorite stays deleted.
+	const bool seedFavorite = portable && !dataDir.exists(QStringLiteral("mumble.sqlite"));
+
 	// Initialize database
 	Global::get().db = new Database(QLatin1String("main"));
 	Global::get().db->clearLocalMuted();
@@ -844,7 +887,7 @@ int main(int argc, char **argv) {
 	QDBusConnection::sessionBus().registerService(QLatin1String("net.sourceforge.mumble.mumble"));
 #endif
 
-	SocketRPC *srpc = new SocketRPC(QLatin1String("Mumble"));
+	SocketRPC *srpc = new SocketRPC(rpcName);
 
 	Global::get().l->log(Log::Information, MainWindow::tr("Welcome to Mumble."));
 
@@ -874,6 +917,19 @@ int main(int argc, char **argv) {
 		AudioWizard::runQuickSetup(Global::get().mw);
 		Global::get().s.audioWizardShown = true;
 		Global::get().s.save();
+	}
+
+	if (seedFavorite && QFileInfo::exists(portableIni)) {
+		QSettings preset(portableIni, QSettings::IniFormat);
+		preset.beginGroup(QStringLiteral("Server"));
+		FavoriteServer server{};
+		server.qsName     = preset.value(QStringLiteral("Name")).toString().trimmed();
+		server.qsHostname = preset.value(QStringLiteral("Address")).toString().trimmed();
+		server.usPort     = preset.value(QStringLiteral("Port"), Mumble::DEFAULT_PORT).toString().toUShort();
+		server.qsUsername = Global::get().s.qsUsername;
+		if (!server.qsName.isEmpty() && !server.qsHostname.isEmpty() && server.usPort) {
+			Global::get().db->addFavorite(server);
+		}
 	}
 
 	if (CertWizard::validateCert(Global::get().s.kpCertificate)
