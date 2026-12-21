@@ -9,6 +9,7 @@
 #include "Global.h"
 #include "GlobalShortcut.h"
 #include "GlobalShortcutButtons.h"
+#include "Screen.h"
 
 #include <QComboBox>
 #include <QDialogButtonBox>
@@ -160,6 +161,8 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 	connect(actions, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
 	connect(actions, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
 	refresh();
+	dialog.adjustSize();
+	Mumble::Screen::centerOnScreen(dialog);
 	nickname->setFocus();
 	if (dialog.exec() == QDialog::Accepted) {
 		settings.qsUsername = nickname->text().simplified();

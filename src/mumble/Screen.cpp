@@ -39,5 +39,20 @@ namespace Screen {
 
 	QScreen *screenAt(const QPoint &point) { return qApp->screenAt(point); }
 
+	void centerOnScreen(QWidget &widget) {
+		const QScreen *screen = screenFromWidget(widget);
+		if (!screen) {
+			return;
+		}
+#ifdef Q_OS_WIN
+		// Include the native title bar and frame before the first show.
+		widget.winId();
+#endif
+		const QRect available = screen->availableGeometry();
+		QRect frame           = widget.frameGeometry();
+		frame.moveCenter(available.center());
+		widget.move(qMax(available.left(), frame.left()), qMax(available.top(), frame.top()));
+	}
+
 } // namespace Screen
 } // namespace Mumble

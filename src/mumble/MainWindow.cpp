@@ -581,6 +581,8 @@ void MainWindow::setupGui() {
 
 #ifdef Q_OS_WIN
 	setupView(false);
+	// Restore the saved frame position with the native title bar dimensions available.
+	winId();
 #endif
 
 	loadState(Global::get().s.bMinimalView);
@@ -1456,6 +1458,8 @@ void MainWindow::loadState(const bool minimalView) {
 
 	if (!geometry.isEmpty()) {
 		restoreGeometry(geometry);
+	} else if (!isVisible()) {
+		Mumble::Screen::centerOnScreen(*this);
 	}
 
 	if (!state.isEmpty()) {

@@ -18,6 +18,7 @@ namespace Screen {
 	QWindow *windowFromWidget(const QWidget &widget);
 	QScreen *screenFromWidget(const QWidget &widget);
 	QScreen *screenAt(const QPoint &point);
+	void centerOnScreen(QWidget &widget);
 } // namespace Screen
 
 } // namespace Mumble
