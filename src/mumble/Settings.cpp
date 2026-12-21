@@ -422,6 +422,13 @@ OverlaySettings::OverlaySettings() {
 }
 
 void OverlaySettings::setPreset(const OverlayPresets preset) {
+#ifdef Q_OS_WIN
+	qfUserName = QFont(QStringLiteral("Microsoft YaHei UI"), 20, QFont::Bold);
+#else
+	qfUserName = QFont(QStringLiteral("Arial"), 20, QFont::Bold);
+#endif
+	qfChannel = qfUserName;
+
 	switch (preset) {
 		case LargeSquareAvatar:
 			uiColumns      = 2;
@@ -429,13 +436,6 @@ void OverlaySettings::setPreset(const OverlayPresets preset) {
 			fChannel       = 0.75f;
 			fMutedDeafened = 0.5f;
 			fAvatar        = 1.0f;
-
-#if defined(Q_OS_WIN)
-			qfUserName = QFont(QLatin1String("Verdana"), 20);
-#else
-			qfUserName = QFont(QLatin1String("Arial"), 20);
-#endif
-			qfChannel = qfUserName;
 
 			fUser[Settings::Passive]      = 0.5f;
 			fUser[Settings::MutedTalking] = 0.5f;
@@ -469,13 +469,6 @@ void OverlaySettings::setPreset(const OverlayPresets preset) {
 			fChannel       = (7.0f / 8.0f);
 			fMutedDeafened = (7.0f / 8.0f);
 			fAvatar        = 1.0f;
-
-#if defined(Q_OS_WIN)
-			qfUserName = QFont(QLatin1String("Verdana"), 20);
-#else
-			qfUserName = QFont(QLatin1String("Arial"), 20);
-#endif
-			qfChannel = qfUserName;
 
 			fUser[Settings::Passive]      = 0.5f;
 			fUser[Settings::MutedTalking] = 0.5f;

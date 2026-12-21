@@ -26,6 +26,10 @@ protected:
 	QGraphicsPathItem *qgpiBox;
 
 	OverlaySettings *os;
+	QRectF m_nameRect;
+	QRectF m_channelRect;
+	QRectF m_avatarRect;
+	QRectF m_muteRect;
 
 	unsigned int uiSize;
 	ClientUser *cuUser;
@@ -44,6 +48,7 @@ public:
 	void updateLayout();
 
 	int type() const Q_DECL_OVERRIDE;
+	static QRectF layoutBounds(const OverlaySettings &settings);
 	static QRectF scaledRect(const QRectF &qr, qreal scale);
 	static QPointF alignedPosition(const QRectF &box, const QRectF &item, Qt::Alignment a);
 };

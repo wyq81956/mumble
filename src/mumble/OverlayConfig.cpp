@@ -233,6 +233,15 @@ void OverlayConfig::setupUserControls() {
 		}
 	});
 	connect(resetZoom, &QPushButton::clicked, this, [this]() { zoom->setValue(100); });
+	connect(widthSlider, &QSlider::valueChanged, listWidth, &QSpinBox::setValue);
+	connect(listWidth, &QSpinBox::valueChanged, widthSlider, &QSlider::setValue);
+	connect(listWidth, &QSpinBox::valueChanged, this, [this](int percent) {
+		if (!m_syncing) {
+			s.os.fWidth = percent / 100.0;
+			oug->updateLayout();
+		}
+	});
+	connect(resetWidth, &QPushButton::clicked, this, [this]() { listWidth->setValue(100); });
 	connect(positionTarget, &QComboBox::activated, this, &OverlayConfig::refreshPosition);
 	auto move = [this](bool horizontal, double percent) {
 		if (m_syncing) {
@@ -285,6 +294,7 @@ void OverlayConfig::refreshControls() {
 	activeTimeLabel->setEnabled(activeTime->isEnabled());
 	columns->setValue(static_cast< int >(s.os.uiColumns));
 	zoom->setValue(s.os.fZoom * 100);
+	listWidth->setValue(qRound(s.os.fWidth * 100));
 	refreshPosition();
 	refreshAppearance();
 }
@@ -315,7 +325,6 @@ void OverlayConfig::setupAppearanceControls() {
 			refreshAppearance();
 		}
 	});
-	connect(editLayout, &QPushButton::clicked, this, [this]() { oug->editLayout(this); });
 	auto preset = [this](OverlaySettings::OverlayPresets type) {
 		s.os.setPreset(type);
 		refreshControls();

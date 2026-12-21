@@ -110,20 +110,21 @@ struct OverlaySettings {
 	enum OverlaySort { Alphabetical, LastStateChange };
 	enum OverlayExclusionMode { LauncherFilterExclusionMode, WhitelistExclusionMode, BlacklistExclusionMode };
 
-	bool bEnable = false;
+	bool bEnable = true;
 
 	QString qsStyle = {};
 
-	OverlayShow osShow = LinkedChannels;
+	OverlayShow osShow = HomeChannel;
 	bool bAlwaysSelf   = true;
 	// Time in seconds for a user to stay active after talking
 	int uiActiveTime   = 5;
 	OverlaySort osSort = Alphabetical;
 
 	float fX = 1.0f;
-	float fY = 0.0f;
+	float fY = 0.4f;
 
-	qreal fZoom            = 0.875f;
+	qreal fZoom            = 0.7;
+	qreal fWidth           = 1.0;
 	unsigned int uiColumns = 1;
 
 	std::array< QColor, 5 > qcUserName = {};

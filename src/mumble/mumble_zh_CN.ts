@@ -7891,8 +7891,12 @@ Prevents the client from sending potentially identifying information about the o
         <translation>大方形头像</translation>
     </message>
     <message>
-        <source>Edit positions and sizes…</source>
-        <translation>调整位置和大小…</translation>
+        <source>Overall width</source>
+        <translation>整体宽度</translation>
+    </message>
+    <message>
+        <source>Reset width</source>
+        <translation>重置宽度</translation>
     </message>
     <message>
         <source>Avatar</source>

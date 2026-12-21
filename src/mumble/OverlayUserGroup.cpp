@@ -306,11 +306,6 @@ void OverlayUserGroup::updateUsers() {
 				for (User *p : home->qlUsers) {
 					showusers << static_cast< ClientUser * >(p);
 				}
-				for (ClientUser *cu : ClientUser::getTalking()) {
-					if (!showusers.contains(cu)) {
-						showusers << cu;
-					}
-				}
 				break;
 			case OverlaySettings::Active:
 				showusers = ClientUser::getActive();
@@ -345,7 +340,7 @@ void OverlayUserGroup::updateUsers() {
 		qgi->hide();
 	}
 
-	QRectF childrenBounds = os->qrfAvatar | os->qrfChannel | os->qrfMutedDeafened | os->qrfUserName;
+	const QRectF childrenBounds = OverlayUser::layoutBounds(*os);
 
 	int pad    = os->bBox ? static_cast< int >(uiHeight * os->fZoom * (os->fBoxPad + os->fBoxPenWidth) + 0.5f) : 0;
 	int width  = static_cast< int >(childrenBounds.width() * uiHeight * os->fZoom + 0.5f) + 2 * pad;
@@ -376,9 +371,9 @@ void OverlayUserGroup::updateUsers() {
 	QRectF br = boundingRect< OverlayUser >();
 
 	int basex = qBound< int >(0, static_cast< int >(sr.width() * os->fX + 0.5f),
-							  static_cast< int >(sr.width() - br.width() + 0.5f));
+							  qMax(0, static_cast< int >(sr.width() - br.width() + 0.5f)));
 	int basey = qBound< int >(0, static_cast< int >(sr.height() * os->fY + 0.5f),
-							  static_cast< int >(sr.height() - br.height() + 0.5f));
+							  qMax(0, static_cast< int >(sr.height() - br.height() + 0.5f)));
 
 	setPos(basex, basey);
 }
