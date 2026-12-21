@@ -593,12 +593,7 @@ void MainWindow::setupGui() {
 }
 
 void MainWindow::updateWindowTitle() {
-	QString title;
-	if (Global::get().s.bMinimalView) {
-		title = tr("Mumble - Minimal View");
-	} else {
-		title = tr("Mumble");
-	}
+	QString title = QStringLiteral("Mumble_Hoshi定制版");
 
 	if (!Global::get().windowTitlePostfix.isEmpty()) {
 		title += QString::fromLatin1(" | %1").arg(Global::get().windowTitlePostfix);
