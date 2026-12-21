@@ -33,6 +33,7 @@ protected:
 
 public:
 	QList< QVariant > buttons();
+	void startCapture();
 	void setButtons(const QList< QVariant > &buttons);
 
 	GlobalShortcutButtons(QWidget *p = nullptr);

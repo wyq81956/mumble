@@ -25,11 +25,11 @@
 void AudioWizard::runQuickSetup(QWidget *parent) {
 	Settings &settings = Global::get().s;
 	QDialog dialog(parent);
-	dialog.setWindowTitle(tr("Quick setup"));
+	dialog.setWindowTitle(tr("First-time audio setup"));
 	dialog.setMinimumWidth(440);
 	auto *layout = new QVBoxLayout(&dialog);
 	layout->setSpacing(14);
-	auto *intro = new QLabel(tr("Choose a nickname and test your audio. You can change these settings later."));
+	auto *intro = new QLabel(tr("Choose a nickname, speak to check the input level, then play a test sound."));
 	intro->setWordWrap(true);
 	layout->addWidget(intro);
 
@@ -104,15 +104,20 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 	connect(mic, &QComboBox::activated, &dialog, preview);
 	connect(speakers, &QComboBox::activated, &dialog, preview);
 
-	auto *voice = new QRadioButton(tr("Voice activation"));
-	auto *push  = new QRadioButton(tr("Push to talk"));
-	auto *bind  = new QPushButton();
+	auto *push = new QRadioButton(tr("Push to talk (recommended)"));
+	auto *bind = new QPushButton();
 	bind->setAutoDefault(false);
-	form->addRow(tr("Talk mode"), voice);
 	auto *pushRow = new QHBoxLayout();
 	pushRow->addWidget(push);
 	pushRow->addWidget(bind, 1);
-	form->addRow(QString(), pushRow);
+	form->addRow(tr("Talk mode"), pushRow);
+	auto *voice = new QRadioButton(tr("Voice activation"));
+	form->addRow(QString(), voice);
+	auto *hint = new QLabel();
+	hint->setWordWrap(true);
+	form->addRow(QString(), hint);
+	push->setChecked(true);
+
 	QList< QVariant > keys;
 	for (const auto &shortcut : settings.qlShortcuts) {
 		if (shortcut.iIndex == Global::get().mw->gsPushTalk->idx) {
@@ -120,8 +125,6 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 			break;
 		}
 	}
-	voice->setChecked(settings.atTransmit != Settings::PushToTalk);
-	push->setChecked(!voice->isChecked());
 
 	auto *actions = new QDialogButtonBox();
 	auto *finish  = actions->addButton(tr("Finish setup"), QDialogButtonBox::AcceptRole);
@@ -130,18 +133,24 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 	finish->setDefault(true);
 	auto refresh = [&]() {
 		bind->setEnabled(push->isChecked());
+		hint->setText(push->isChecked() ? tr("Hold the key to talk and release it to mute your microphone. Choose a "
+											 "key that your games do not use.")
+										: tr("Your microphone will transmit automatically when you speak."));
 		QStringList names;
 		for (const auto &key : keys) {
 			const GlobalShortcutEngine::ButtonInfo info = GlobalShortcutEngine::engine->buttonInfo(key);
 			names << info.devicePrefix + info.name;
 		}
-		bind->setText(names.isEmpty() ? tr("Assign shortcut") : names.join(QLatin1String(" + ")));
+		bind->setText(names.isEmpty() ? tr("Set talk key")
+									  : tr("Change key (%1)").arg(names.join(QLatin1String(" + "))));
 		finish->setEnabled(!nickname->text().trimmed().isEmpty() && (!push->isChecked() || !keys.isEmpty()));
 	};
 	connect(bind, &QPushButton::clicked, &dialog, [&]() {
 		GlobalShortcutButtons capture(&dialog);
-		capture.setButtons(keys);
-		if (capture.exec() == QDialog::Accepted) {
+		capture.setWindowTitle(tr("Press your talk key, then click OK"));
+		capture.setButtons({});
+		capture.startCapture();
+		if (capture.exec() == QDialog::Accepted && !capture.buttons().isEmpty()) {
 			keys = capture.buttons();
 			refresh();
 		}
@@ -154,10 +163,10 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 	nickname->setFocus();
 	if (dialog.exec() == QDialog::Accepted) {
 		settings.qsUsername = nickname->text().simplified();
-		settings.atTransmit = push->isChecked() ? Settings::PushToTalk : Settings::VAD;
 		if (push->isChecked()) {
 			applyPushToTalkShortcut(keys);
 		}
+		Global::get().mw->setTransmissionMode(push->isChecked() ? Settings::PushToTalk : Settings::VAD);
 	} else if ((input && input->getDeviceChoice() != oldInput) || (output && output->getDeviceChoice() != oldOutput)) {
 		Audio::stop();
 		if (input) {

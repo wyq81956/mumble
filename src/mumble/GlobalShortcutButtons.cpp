@@ -126,6 +126,10 @@ void GlobalShortcutButtons::removeItem() {
 	}
 }
 
+void GlobalShortcutButtons::startCapture() {
+	m_ui->addButton->setChecked(true);
+}
+
 void GlobalShortcutButtons::toggleCapture(const bool enabled) {
 	if (enabled) {
 		installEventFilter(this);
@@ -147,6 +151,7 @@ void GlobalShortcutButtons::updateButtons(const bool last) {
 	}
 
 	if (last) {
+		m_ui->buttonTree->expandAll();
 		m_ui->addButton->setChecked(false);
 	}
 }

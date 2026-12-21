@@ -576,6 +576,14 @@ void GlobalShortcutWin::processMsgKeyboard(MsgKeyboard &msg) {
 		msg.scanCode = msg.virtualKey != VK_PAUSE ? MapVirtualKey(msg.virtualKey, MAPVK_VK_TO_VSC) : 0x45;
 	}
 
+	// Some virtual keyboards supply a virtual key without a hardware scan code.
+	if (!msg.scanCode) {
+		msg.scanCode = static_cast< USHORT >(MapVirtualKey(msg.virtualKey, MAPVK_VK_TO_VSC));
+		if (!msg.scanCode) {
+			return;
+		}
+	}
+
 	InputKeyboard input = {};
 	input.code          = msg.scanCode;
 	input.e0            = msg.flags & RI_KEY_E0;

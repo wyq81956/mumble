@@ -1878,12 +1878,12 @@ This value allows you to set the maximum number of users allowed in the channel.
 <context>
     <name>AudioWizard</name>
     <message>
-        <source>Quick setup</source>
-        <translation>快速设置</translation>
+        <source>First-time audio setup</source>
+        <translation>首次音频设置</translation>
     </message>
     <message>
-        <source>Choose a nickname and test your audio. You can change these settings later.</source>
-        <translation>设置昵称并测试音频。之后可随时在设置中调整。</translation>
+        <source>Choose a nickname, speak to check the input level, then play a test sound.</source>
+        <translation>填写昵称，对着麦克风说话，确认音量条有变化，再播放测试音检查扬声器。</translation>
     </message>
     <message>
         <source>Nickname</source>
@@ -1918,6 +1918,26 @@ This value allows you to set the maximum number of users allowed in the channel.
         <translation>说话方式</translation>
     </message>
     <message>
+        <source>Push to talk (recommended)</source>
+        <translation>按键发言（推荐）</translation>
+    </message>
+    <message>
+        <source>Hold the key to talk and release it to mute your microphone. Choose a key that your games do not use.</source>
+        <translation>按住发言键说话，松开即停止发送语音。建议选择游戏中不常用的按键。</translation>
+    </message>
+    <message>
+        <source>Your microphone will transmit automatically when you speak.</source>
+        <translation>检测到说话声时会自动发送语音，无需按键。</translation>
+    </message>
+    <message>
+        <source>Change key (%1)</source>
+        <translation>更改发言键（%1）</translation>
+    </message>
+    <message>
+        <source>Press your talk key, then click OK</source>
+        <translation>请按下发言键，松开后点击确定</translation>
+    </message>
+    <message>
         <source>Finish setup</source>
         <translation>完成设置</translation>
     </message>
@@ -1926,8 +1946,8 @@ This value allows you to set the maximum number of users allowed in the channel.
         <translation>跳过</translation>
     </message>
     <message>
-        <source>Assign shortcut</source>
-        <translation>设置快捷键</translation>
+        <source>Set talk key</source>
+        <translation>设置发言键</translation>
     </message>
     <message>
         <source>Audio Tuning Wizard</source>
