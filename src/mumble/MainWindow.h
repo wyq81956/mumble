@@ -89,7 +89,6 @@ public:
 
 	/// "Action" for when there are no actions available
 	QAction *qaEmpty;
-	QAction *qaDota2;
 
 	GlobalShortcut *gsPushTalk, *gsResetAudio, *gsMuteSelf, *gsDeafSelf;
 	GlobalShortcut *gsUnlink, *gsPushMute, *gsJoinChannel;

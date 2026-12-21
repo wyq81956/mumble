@@ -475,7 +475,6 @@ struct Settings {
 	bool bQoS         = true;
 	/// Disables the "Public Internet" section in the connect dialog if set.
 	bool bDisablePublicList    = true;
-	QString qsDota2Token       = {};
 	ProxyType ptProxyType      = NoProxy;
 	QString qsProxyHost        = {};
 	QString qsProxyUsername    = {};

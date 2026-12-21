@@ -18,7 +18,6 @@
 #include "Connection.h"
 #include "Database.h"
 #include "DeveloperConsole.h"
-#include "Dota2GSI.h"
 #include "Log.h"
 #include "MumbleConstants.h"
 #include "NetworkConfig.h"
@@ -169,7 +168,6 @@ MainWindow::MainWindow(QWidget *p)
 
 	qaEmpty = new QAction(tr("No action available..."), this);
 	qaEmpty->setEnabled(false);
-	qaDota2 = createDota2Action(this);
 
 	createActions();
 	setupUi(this);
@@ -2311,7 +2309,6 @@ void MainWindow::on_qmConfig_aboutToShow() {
 	}
 	qmConfig->addAction(qaAudioWizard);
 	qmConfig->addAction(qaConfigCert);
-	qmConfig->addAction(qaDota2);
 	qmConfig->addSeparator();
 	qaAudioTTS->setChecked(Global::get().s.bTTS);
 	qmConfig->addAction(qaAudioTTS);
