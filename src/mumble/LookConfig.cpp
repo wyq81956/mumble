@@ -31,6 +31,11 @@ static ConfigRegistrar registrar(1100, LookConfigNew);
 
 LookConfig::LookConfig(Settings &st) : ConfigWidget(st) {
 	setupUi(this);
+	qgbTalkingUI->hide();
+	qcbFilterHidesEmptyChannels->hide();
+	qcbAlwaysOnTop->removeItem(Settings::OnTopInNormal);
+	qcbAlwaysOnTop->removeItem(Settings::OnTopInMinimal);
+	qcbAlwaysOnTop->setWhatsThis(qcbAlwaysOnTop->toolTip());
 
 	if (!QSystemTrayIcon::isSystemTrayAvailable()) {
 		qgbTray->hide();
@@ -223,7 +228,11 @@ void LookConfig::load(const Settings &r) {
 		}
 	}
 
-	loadComboBox(qcbAlwaysOnTop, r.aotbAlwaysOnTop);
+	// Show the normal-view behavior, retaining an existing mode-specific value on save.
+	const bool onTop = r.aotbAlwaysOnTop == Settings::OnTopAlways || r.aotbAlwaysOnTop == Settings::OnTopInNormal;
+	qcbAlwaysOnTop->setItemData(Settings::OnTopNever, onTop ? Settings::OnTopNever : r.aotbAlwaysOnTop);
+	qcbAlwaysOnTop->setItemData(Settings::OnTopAlways, onTop ? r.aotbAlwaysOnTop : Settings::OnTopAlways);
+	loadComboBox(qcbAlwaysOnTop, onTop ? Settings::OnTopAlways : Settings::OnTopNever);
 
 	loadComboBox(qcbExpand, r.ceExpand);
 	loadComboBox(qcbChannelDrag, r.ceChannelDrag);
@@ -307,7 +316,7 @@ void LookConfig::save() const {
 		s.requireRestartToApply = true;
 	}
 
-	s.aotbAlwaysOnTop           = static_cast< Settings::AlwaysOnTopBehaviour >(qcbAlwaysOnTop->currentIndex());
+	s.aotbAlwaysOnTop           = static_cast< Settings::AlwaysOnTopBehaviour >(qcbAlwaysOnTop->currentData().toInt());
 	s.quitBehavior              = static_cast< QuitBehavior >(qcbQuitBehavior->currentIndex());
 	s.bEnableDeveloperMenu      = qcbEnableDeveloperMenu->isChecked();
 	s.bLockLayout               = qcbLockLayout->isChecked();

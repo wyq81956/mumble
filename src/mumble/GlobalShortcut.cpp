@@ -10,6 +10,7 @@
 #include "ClientUser.h"
 #include "Database.h"
 #include "EnvUtils.h"
+#include "GlobalShortcutTypes.h"
 #include "MainWindow.h"
 #include "MumbleConstants.h"
 #include "ServerHandler.h"
@@ -36,6 +37,10 @@ const QString GlobalShortcutConfig::name = QLatin1String("GlobalShortcutConfig")
  */
 GlobalShortcutEngine *GlobalShortcutEngine::engine = nullptr;
 
+static bool isHiddenShortcut(int index) {
+	return index == GlobalShortcutType::ToggleTalkingUI || index == GlobalShortcutType::ToggleMinimalView;
+}
+
 static ConfigWidget *GlobalShortcutConfigDialogNew(Settings &st) {
 	return new GlobalShortcutConfig(st);
 }
@@ -60,6 +65,9 @@ ShortcutActionWidget::ShortcutActionWidget(QWidget *p) : QWidget(p) {
 	int maxWidth             = m_comboBox->minimumWidth();
 
 	for (GlobalShortcut *gs : GlobalShortcutEngine::engine->qmShortcuts) {
+		if (isHiddenShortcut(gs->idx)) {
+			continue;
+		}
 		m_comboBox->insertItem(idx, gs->name);
 		m_comboBox->setItemData(idx, gs->idx);
 		if (!gs->qsToolTip.isEmpty()) {
@@ -861,6 +869,8 @@ void GlobalShortcutConfig::reload() {
 	for (const Shortcut &sc : qlShortcuts) {
 		QTreeWidgetItem *item = itemForShortcut(sc);
 		qtwShortcuts->addTopLevelItem(item);
+		// Keep row indices aligned with qlShortcuts and preserve existing bindings.
+		item->setHidden(isHiddenShortcut(sc.iIndex));
 		on_qtwShortcuts_itemChanged(item, 0);
 	}
 #ifdef Q_OS_MACOS

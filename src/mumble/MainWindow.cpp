@@ -2328,15 +2328,17 @@ void MainWindow::on_qmConfig_aboutToShow() {
 	qmConfig->addSeparator();
 	qaAudioTTS->setChecked(Global::get().s.bTTS);
 	qmConfig->addAction(qaAudioTTS);
-	qmConfig->addSeparator();
-	qmConfig->addAction(qaConfigMinimal);
-	qmConfig->addAction(qaFilterToggle);
 
-	qaTalkingUIToggle->setChecked(Global::get().talkingUI && Global::get().talkingUI->isVisible());
-
-	qmConfig->addAction(qaTalkingUIToggle);
-	if (Global::get().s.bMinimalView)
-		qmConfig->addAction(qaConfigHideFrame);
+	// Allow users with existing settings to leave either mode without exposing an enable action.
+	if (Global::get().s.bMinimalView || Global::get().s.bFilterActive) {
+		qmConfig->addSeparator();
+		if (Global::get().s.bMinimalView) {
+			qmConfig->addAction(qaConfigMinimal);
+		}
+		if (Global::get().s.bFilterActive) {
+			qmConfig->addAction(qaFilterToggle);
+		}
+	}
 }
 
 void MainWindow::qmChannel_aboutToShow() {
@@ -2367,13 +2369,6 @@ void MainWindow::qmChannel_aboutToShow() {
 	qmChannel->addSeparator();
 	qmChannel->addAction(qaChannelCopyURL);
 	qmChannel->addAction(qaChannelSendMessage);
-
-	// hiding the root is nonsense
-	if (c && c->cParent) {
-		qmChannel->addSeparator();
-		qmChannel->addAction(qaChannelHide);
-		qmChannel->addAction(qaChannelPin);
-	}
 
 #ifndef Q_OS_MACOS
 	if (Global::get().s.bMinimalView) {

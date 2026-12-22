@@ -192,8 +192,6 @@
    <addaction name="separator"/>
    <addaction name="qaConfigDialog"/>
    <addaction name="separator"/>
-   <addaction name="qaFilterToggle"/>
-   <addaction name="separator"/>
    <addaction name="qaSearch"/>
   </widget>
   <widget class="QDockWidget" name="qdwMinimalViewNote">
