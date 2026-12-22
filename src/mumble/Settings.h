@@ -434,7 +434,7 @@ struct Settings {
 	bool bEnableDeveloperMenu            = false;
 	bool bLockLayout                     = false;
 	bool bHideInTray                     = false;
-	bool bStateInTray                    = true;
+	bool bStateInTray                    = false;
 	bool bUsage                          = false;
 	bool bShowUserCount                  = false;
 	bool bShowVolumeAdjustments          = true;

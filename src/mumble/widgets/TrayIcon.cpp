@@ -87,7 +87,6 @@ void TrayIcon::on_icon_update() {
 				newIcon = Global::get().mw->qiTalkingShout;
 				break;
 			case Settings::Passive:
-				newIcon = Global::get().mw->qiTalkingOff;
 				break;
 		}
 	}
