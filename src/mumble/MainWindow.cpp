@@ -85,6 +85,7 @@
 #include "widgets/BanDialog.h"
 #include "widgets/ResponsiveImageDialog.h"
 #include "widgets/SemanticSlider.h"
+#include "widgets/TrayIcon.h"
 
 #ifdef Q_OS_WIN
 #	include <dbt.h>
@@ -666,6 +667,17 @@ void MainWindow::closeEvent(QCloseEvent *e) {
 	const bool askDueToConnected      = sh && sh->isRunning() && quitBehavior == QuitBehavior::ASK_WHEN_CONNECTED;
 	const bool alwaysMinimize         = quitBehavior == QuitBehavior::ALWAYS_MINIMIZE;
 	const bool minimizeDueToConnected = sh && sh->isRunning() && quitBehavior == QuitBehavior::MINIMIZE_WHEN_CONNECTED;
+
+	if (!forceQuit && quitBehavior == QuitBehavior::HIDE_IN_TRAY) {
+		e->ignore();
+		TrayIcon *tray = Global::get().trayIcon;
+		if (tray && tray->isVisible() && QSystemTrayIcon::isSystemTrayAvailable()) {
+			tray->on_hideAction_triggered();
+		} else {
+			showMinimized();
+		}
+		return;
+	}
 
 	if (!forceQuit && (alwaysAsk || askDueToConnected)) {
 		QMessageBox mb(QMessageBox::Warning, QLatin1String("Mumble"),

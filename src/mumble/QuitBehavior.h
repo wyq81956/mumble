@@ -12,7 +12,8 @@ enum class QuitBehavior {
 	ASK_WHEN_CONNECTED      = 1,
 	ALWAYS_MINIMIZE         = 2,
 	MINIMIZE_WHEN_CONNECTED = 3,
-	ALWAYS_QUIT             = 4
+	ALWAYS_QUIT             = 4,
+	HIDE_IN_TRAY            = 5
 };
 
 #endif // MUMBLE_QUITBEHAVIOR_H

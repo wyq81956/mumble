@@ -430,7 +430,7 @@ struct Settings {
 	bool bMinimalView                    = false;
 	bool bHideFrame                      = false;
 	AlwaysOnTopBehaviour aotbAlwaysOnTop = OnTopNever;
-	QuitBehavior quitBehavior            = QuitBehavior::ALWAYS_ASK;
+	QuitBehavior quitBehavior            = QuitBehavior::HIDE_IN_TRAY;
 	bool bEnableDeveloperMenu            = false;
 	bool bLockLayout                     = false;
 	bool bHideInTray                     = false;

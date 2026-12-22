@@ -5142,6 +5142,10 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>总是退出</translation>
     </message>
     <message>
+        <source>Hide in tray on close</source>
+        <translation>关闭时隐藏到托盘</translation>
+    </message>
+    <message>
         <source> seconds</source>
         <translation> 秒</translation>
     </message>

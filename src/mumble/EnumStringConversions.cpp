@@ -74,7 +74,8 @@
 	PROCESS(QuitBehavior, ASK_WHEN_CONNECTED, "AskWhenConnected")           \
 	PROCESS(QuitBehavior, ALWAYS_MINIMIZE, "AlwaysMinimize")                \
 	PROCESS(QuitBehavior, MINIMIZE_WHEN_CONNECTED, "MinimizeWhenConnected") \
-	PROCESS(QuitBehavior, ALWAYS_QUIT, "AlwaysQuit")
+	PROCESS(QuitBehavior, ALWAYS_QUIT, "AlwaysQuit")                        \
+	PROCESS(QuitBehavior, HIDE_IN_TRAY, "HideInTray")
 
 #define WINDOW_LAYOUT_VALUES                                  \
 	PROCESS(Settings::WindowLayout, LayoutClassic, "Classic") \
