@@ -264,14 +264,14 @@ struct Settings {
 	/// The setting is currently only supported by the speech-dispatcher
 	/// backend.
 	QString qsTTSLanguage = {};
-	int iQuality          = 40000;
-	int iMinLoudness      = 1000;
+	int iQuality          = 96000;
+	int iMinLoudness      = 10000; // Maximum amplification shown in the UI: 20000 / 10000 = 2.00.
 	/// Actual mic hold time is (iVoiceHold / 100) seconds, where iVoiceHold is specified in 'frames',
 	/// each of which is has a size of iFrameSize (see AudioInput.h)
 	int iVoiceHold                  = 20;
 	int iJitterBufferSize           = 1;
 	bool bAllowLowDelay             = true;
-	NoiseCancel noiseCancelMode     = NoiseCancelSpeex;
+	NoiseCancel noiseCancelMode     = NoiseCancelRNN;
 	int iSpeexNoiseCancelStrength   = -30;
 	quint64 uiAudioInputChannelMask = 0xffffffffffffffffULL;
 
@@ -346,7 +346,7 @@ struct Settings {
 
 	bool bExclusiveInput          = false;
 	bool bExclusiveOutput         = false;
-	EchoCancelOptionID echoOption = EchoCancelOptionID::SPEEX_MIXED;
+	EchoCancelOptionID echoOption = EchoCancelOptionID::DISABLED;
 	bool bPositionalAudio         = false;
 	bool bPositionalHeadphone     = false;
 	float fAudioMinDistance       = 1.0f;
