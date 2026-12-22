@@ -322,8 +322,6 @@ void Overlay::forceSettings() {
 }
 
 void Overlay::verifyTexture(ClientUser *cp, bool allowupdate) {
-	qsQueried.remove(cp->uiSession);
-
 	ClientUser *self = ClientUser::get(Global::get().uiSession);
 	allowupdate      = allowupdate && self && self->cChannel->isLinked(cp->cChannel);
 
@@ -434,9 +432,6 @@ void Overlay::verifyTexture(ClientUser *cp, bool allowupdate) {
 typedef QPair< QString, quint32 > qpChanCol;
 
 void Overlay::updateOverlay() {
-	if (!Global::get().uiSession)
-		qsQueried.clear();
-
 	if (qlClients.isEmpty())
 		return;
 
@@ -454,19 +449,25 @@ void Overlay::updateOverlay() {
 	if (!qsQuery.isEmpty()) {
 		MumbleProto::RequestBlob mprb;
 		for (unsigned int session : qsQuery) {
-			qsQueried.insert(session);
-			mprb.add_session_texture(session);
+			ClientUser *user = ClientUser::get(session);
+			if (user && !user->textureRequested && user->qbaTexture.isEmpty()) {
+				user->textureRequested = true;
+				mprb.add_session_texture(session);
+			}
 		}
-		Global::get().sh->sendMessage(mprb);
+		if (mprb.session_texture_size() > 0) {
+			Global::get().sh->sendMessage(mprb);
+		}
 	}
 }
 
 void Overlay::requestTexture(ClientUser *cu) {
-	if (cu->qbaTexture.isEmpty() && !qsQueried.contains(cu->uiSession)) {
+	if (cu->qbaTexture.isEmpty() && !cu->textureRequested) {
 		cu->qbaTexture = Global::get().db->blob(cu->qbaTextureHash);
-		if (cu->qbaTexture.isEmpty())
+		if (cu->qbaTexture.isEmpty()) {
 			qsQuery.insert(cu->uiSession);
-		else
+		} else {
 			verifyTexture(cu, false);
+		}
 	}
 }

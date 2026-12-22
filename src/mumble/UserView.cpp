@@ -9,17 +9,71 @@
 #include "ClientUser.h"
 #include "Log.h"
 #include "MainWindow.h"
+#include "RichTextEditor.h"
 #include "ServerHandler.h"
 #include "UserModel.h"
 #include "VolumeSliderWidgetAction.h"
 #include "Global.h"
 
+#include <QtCore/QBuffer>
 #include <QtGui/QDesktopServices>
 #include <QtGui/QHelpEvent>
+#include <QtGui/QImageReader>
 #include <QtGui/QPainter>
+#include <QtGui/QPainterPath>
+#include <QtGui/QPixmapCache>
 #include <QtWidgets/QWhatsThis>
 
+#include <algorithm>
+
+namespace {
+constexpr int avatarSize = 24;
+
+QPixmap userListAvatar(ClientUser *user) {
+	if (!user || user->qbaTextureHash.isEmpty()) {
+		return {};
+	}
+
+	const QString key = QLatin1String("user-list-avatar:") + QString::fromLatin1(user->qbaTextureHash.toHex());
+	QPixmap avatar;
+	if (QPixmapCache::find(key, &avatar)) {
+		return avatar;
+	}
+
+	UserModel::requestUserTexture(user);
+	QByteArray format;
+	if (user->qbaTexture.isEmpty() || !RichTextImage::isValidImage(user->qbaTexture, format)) {
+		return {};
+	}
+	QBuffer buffer(&user->qbaTexture);
+	buffer.open(QIODevice::ReadOnly);
+	QImageReader reader(&buffer, format);
+	const QSize size = reader.size();
+	if (size.isEmpty() || size.width() > 1024 || size.height() > 1024) {
+		return {};
+	}
+	const QImage image = reader.read();
+	if (image.isNull()) {
+		return {};
+	}
+
+	// Cache a high-resolution square crop. The talking ring is drawn separately on each state change.
+	const int side = std::min(image.width(), image.height());
+	const QRect crop((image.width() - side) / 2, (image.height() - side) / 2, side, side);
+	avatar = QPixmap::fromImage(
+		image.copy(crop).scaled(avatarSize * 4, avatarSize * 4, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+	QPixmapCache::insert(key, avatar);
+	return avatar;
+}
+} // namespace
+
 UserDelegate::UserDelegate(QObject *p) : QStyledItemDelegate(p) {
+}
+
+QSize UserDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const {
+	QSize size = QStyledItemDelegate::sizeHint(option, index);
+	size.setHeight(std::max(size.height(), avatarSize + 4));
+	return size;
 }
 
 void UserDelegate::adjustIcons(int iconTotalDimension, int iconIconPadding, int iconIconDimension) {
@@ -44,6 +98,13 @@ void UserDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
 
 	QStyleOptionViewItem o = option;
 	initStyleOption(&o, index);
+
+	const auto *users = qobject_cast< const UserModel * >(m);
+	ClientUser *user  = users && !users->isChannelListener(index) ? users->getUser(index) : nullptr;
+	const QPixmap avatar = userListAvatar(user);
+	if (!avatar.isNull()) {
+		o.decorationSize = QSize(avatarSize, avatarSize);
+	}
 
 	QStyle *style        = o.widget->style();
 	QIcon::Mode iconMode = QIcon::Normal;
@@ -70,7 +131,25 @@ void UserDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option, 
 
 	// draw icon
 	QRect decorationRect = style->subElementRect(QStyle::SE_ItemViewItemDecoration, &o, o.widget);
-	o.icon.paint(painter, decorationRect, o.decorationAlignment, iconMode, QIcon::On);
+	if (avatar.isNull()) {
+		o.icon.paint(painter, decorationRect, o.decorationAlignment, iconMode, QIcon::On);
+	} else {
+		painter->save();
+		painter->setRenderHint(QPainter::Antialiasing);
+		painter->setRenderHint(QPainter::SmoothPixmapTransform);
+		QPainterPath circle;
+		circle.addEllipse(QRectF(decorationRect));
+		painter->setClipPath(circle, Qt::IntersectClip);
+		painter->drawPixmap(decorationRect, avatar);
+		const bool speaking = user->tsState == Settings::Talking || user->tsState == Settings::Whispering
+							  || user->tsState == Settings::Shouting;
+		if (speaking && !(user->uiSession == Global::get().uiSession && user->bSelfMute)) {
+			painter->setPen(QPen(QColor(50, 255, 105), 2));
+			painter->setBrush(Qt::NoBrush);
+			painter->drawEllipse(QRectF(decorationRect).adjusted(1, 1, -1, -1));
+		}
+		painter->restore();
+	}
 
 	// draw text
 	QRect textRect   = style->subElementRect(QStyle::SE_ItemViewItemText, &o, o.widget);

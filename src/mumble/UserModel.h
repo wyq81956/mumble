@@ -127,6 +127,7 @@ public:
 
 	ClientUser *addUser(unsigned int id, const QString &name);
 	ClientUser *getUser(const QModelIndex &idx) const;
+	static void requestUserTexture(ClientUser *user);
 	ClientUser *getUser(const QString &hash) const;
 	/// @returns A pointer to the currently selected User or nullptr if there is none
 	ClientUser *getSelectedUser() const;

@@ -615,6 +615,24 @@ Qt::ItemFlags UserModel::flags(const QModelIndex &idx) const {
 	return Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsDragEnabled | Qt::ItemIsDropEnabled;
 }
 
+void UserModel::requestUserTexture(ClientUser *user) {
+	if (user->qbaTextureHash.isEmpty() || !user->qbaTexture.isEmpty() || user->textureRequested) {
+		return;
+	}
+
+	user->qbaTexture = Global::get().db->blob(user->qbaTextureHash);
+	if (user->qbaTexture.isEmpty()) {
+		user->textureRequested = true;
+		MumbleProto::RequestBlob request;
+		request.add_session_texture(user->uiSession);
+		Global::get().sh->sendMessage(request);
+	} else {
+#ifdef USE_OVERLAY
+		Global::get().o->verifyTexture(user, false);
+#endif
+	}
+}
+
 QVariant UserModel::otherRoles(const QModelIndex &idx, int role) const {
 	ModelItem *item = static_cast< ModelItem * >(idx.internalPointer());
 	ClientUser *p   = item->pUser;
@@ -632,18 +650,7 @@ QVariant UserModel::otherRoles(const QModelIndex &idx, int role) const {
 					if (isUser) {
 						QString qsImage;
 						if (!p->qbaTextureHash.isEmpty()) {
-							if (p->qbaTexture.isEmpty()) {
-								p->qbaTexture = Global::get().db->blob(p->qbaTextureHash);
-								if (p->qbaTexture.isEmpty()) {
-									MumbleProto::RequestBlob mprb;
-									mprb.add_session_texture(p->uiSession);
-									Global::get().sh->sendMessage(mprb);
-								} else {
-#ifdef USE_OVERLAY
-									Global::get().o->verifyTexture(p);
-#endif
-								}
-							}
+							requestUserTexture(p);
 							if (!p->qbaTexture.isEmpty()) {
 								QBuffer qb(&p->qbaTexture);
 								qb.open(QIODevice::ReadOnly);

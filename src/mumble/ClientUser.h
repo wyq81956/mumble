@@ -38,6 +38,7 @@ public:
 	int iSequence;
 
 	QByteArray qbaTextureFormat;
+	bool textureRequested = false;
 	QString qsFriendName;
 
 	QString getFlagsString() const;

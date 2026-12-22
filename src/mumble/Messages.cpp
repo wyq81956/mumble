@@ -783,6 +783,10 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 		}
 	}
 
+	if (msg.has_texture_hash() || msg.has_texture()) {
+		pDst->textureRequested = false;
+		pDst->qbaTextureFormat.clear();
+	}
 	if (msg.has_texture_hash()) {
 		pDst->qbaTextureHash = blob(msg.texture_hash());
 		pDst->qbaTexture     = QByteArray();
@@ -801,6 +805,9 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 #ifdef USE_OVERLAY
 		Global::get().o->verifyTexture(pDst);
 #endif
+	}
+	if (msg.has_texture_hash() || msg.has_texture()) {
+		qtvUsers->update(pmModel->index(pDst));
 	}
 	if (msg.has_comment_hash())
 		pmModel->setCommentHash(pDst, blob(msg.comment_hash()));
