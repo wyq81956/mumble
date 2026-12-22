@@ -665,10 +665,23 @@ static void dllmainThreadAttach() {
 
 extern "C" BOOL WINAPI DllMain(HINSTANCE, DWORD fdwReason, LPVOID) {
 	char procname[PROCNAMEFILEPATH_EXTENDED_BUFFER_BUFLEN];
-	GetModuleFileNameA(nullptr, procname, ARRAY_NUM_ELEMENTS(procname));
+	if (!GetModuleFileNameA(nullptr, procname, ARRAY_NUM_ELEMENTS(procname))) {
+		procname[0] = '\0';
+	}
 	// Fix for windows XP; on length nSize does not include null-termination
 	// @see http://msdn.microsoft.com/en-us/library/windows/desktop/ms683197%28v=vs.85%29.aspx
 	procname[ARRAY_NUM_ELEMENTS(procname) - 1] = '\0';
+
+	// The normal exclusion list skips overlay setup but still lets Windows map the DLL.
+	// Reject long-lived non-game hosts and skip cleanup after the failed attach.
+	if (fdwReason == DLL_PROCESS_ATTACH || fdwReason == DLL_PROCESS_DETACH) {
+		const char *base = strrchr(procname, '\\');
+		base             = base ? base + 1 : procname;
+		if (_stricmp(base, "steamwebhelper.exe") == 0 || _stricmp(base, "svchost.exe") == 0
+			|| _stricmp(base, "DataExchangeHost.exe") == 0 || _stricmp(base, "explorer.exe") == 0) {
+			return fdwReason != DLL_PROCESS_ATTACH;
+		}
+	}
 
 	switch (fdwReason) {
 		case DLL_PROCESS_ATTACH: {
