@@ -405,10 +405,37 @@ std::size_t qHash(const ChannelTarget &target) {
 	return qHash(target.channelID);
 }
 
-const QString Settings::cqsDefaultPushClickOn  = QLatin1String(":/on.ogg");
-const QString Settings::cqsDefaultPushClickOff = QLatin1String(":/off.ogg");
+QMap< int, QString > Settings::channelSoundPack(const QString &name) {
+	const QString base = QStringLiteral("soundpack:%1/").arg(name);
+	const QString join = base + QStringLiteral("user_join.wav");
+	const QString leave = base + QStringLiteral("user_leave.wav");
+	return { { Log::ChannelJoin, join }, { Log::ChannelJoinConnect, join },
+			 { Log::ChannelLeave, leave }, { Log::ChannelLeaveDisconnect, leave } };
+}
 
-const QString Settings::cqsDefaultMuteCue = QLatin1String(":/off.ogg");
+void Settings::migrateLegacySounds() {
+	// Old profiles can store the entire sound map, including removed Qt resources.
+	const auto defaults = channelSoundPack(QStringLiteral("Discord"));
+	for (auto it = qmMessageSounds.begin(); it != qmMessageSounds.end(); ++it) {
+		if (it.value().startsWith(QLatin1String(":/"))) {
+			it.value() = defaults.value(it.key());
+			if (it.value().isEmpty()) {
+				qmMessages[it.key()] &= ~static_cast< quint32 >(LogSoundfile);
+			}
+		}
+	}
+	for (QString *cue : { &qsTxAudioCueOn, &qsTxAudioCueOff, &qsTxMuteCue }) {
+		if (cue->startsWith(QLatin1String(":/"))) {
+			cue->clear();
+		}
+	}
+	if (qsTxAudioCueOn.isEmpty() && qsTxAudioCueOff.isEmpty()) {
+		audioCueEnabledPTT = audioCueEnabledVAD = false;
+	}
+	if (qsTxMuteCue.isEmpty()) {
+		bTxMuteCue = false;
+	}
+}
 
 OverlaySettings::OverlaySettings() {
 	qcUserName[Settings::Passive]      = QColor(170, 170, 170);
@@ -545,28 +572,11 @@ Settings::Settings() {
 	}
 
 	// Keep current-channel arrivals and departures audible even on large servers.
-	for (const auto type : { Log::ChannelJoin, Log::ChannelLeave, Log::ChannelJoinConnect, Log::ChannelLeaveDisconnect }) {
-		qmMessages[type] = Settings::LogConsole | Settings::LogBalloon | Settings::LogSoundfile;
+	const auto sounds = channelSoundPack(QStringLiteral("Discord"));
+	for (auto it = sounds.cbegin(); it != sounds.cend(); ++it) {
+		qmMessages[it.key()]      = Settings::LogConsole | Settings::LogBalloon | Settings::LogSoundfile;
+		qmMessageSounds[it.key()] = it.value();
 	}
-
-	qmMessageSounds[Log::CriticalError]          = QLatin1String(":/Critical.ogg");
-	qmMessageSounds[Log::PermissionDenied]       = QLatin1String(":/PermissionDenied.ogg");
-	qmMessageSounds[Log::SelfMute]               = QLatin1String(":/SelfMutedDeafened.ogg");
-	qmMessageSounds[Log::SelfUnmute]             = QLatin1String(":/SelfMutedDeafened.ogg");
-	qmMessageSounds[Log::SelfDeaf]               = QLatin1String(":/SelfMutedDeafened.ogg");
-	qmMessageSounds[Log::SelfUndeaf]             = QLatin1String(":/SelfMutedDeafened.ogg");
-	qmMessageSounds[Log::ServerConnected]        = QLatin1String(":/ServerConnected.ogg");
-	qmMessageSounds[Log::ServerDisconnected]     = QLatin1String(":/ServerDisconnected.ogg");
-	qmMessageSounds[Log::TextMessage]            = QLatin1String(":/TextMessage.ogg");
-	qmMessageSounds[Log::PrivateTextMessage]     = qmMessageSounds[Log::TextMessage];
-	qmMessageSounds[Log::ChannelJoin]            = QLatin1String(":/UserJoinedChannel.ogg");
-	qmMessageSounds[Log::ChannelLeave]           = QLatin1String(":/UserLeftChannel.ogg");
-	qmMessageSounds[Log::ChannelJoinConnect]     = qmMessageSounds[Log::ChannelJoin];
-	qmMessageSounds[Log::ChannelLeaveDisconnect] = qmMessageSounds[Log::ChannelLeave];
-	qmMessageSounds[Log::YouMutedOther]          = QLatin1String(":/UserMutedYouOrByYou.ogg");
-	qmMessageSounds[Log::YouMuted]               = QLatin1String(":/UserMutedYouOrByYou.ogg");
-	qmMessageSounds[Log::YouKicked]              = QLatin1String(":/UserKickedYouOrByYou.ogg");
-	qmMessageSounds[Log::Recording]              = QLatin1String(":/RecordingStateChanged.ogg");
 
 	qmMessages[Log::DebugInfo]       = Settings::LogConsole;
 	qmMessages[Log::Warning]         = Settings::LogConsole | Settings::LogBalloon;

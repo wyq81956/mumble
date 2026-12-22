@@ -4387,6 +4387,38 @@ This field describes the size of an LCD device. The size is given either in pixe
 <context>
     <name>LogConfig</name>
     <message>
+        <source>Channel sound pack</source>
+        <translation>频道音效包</translation>
+    </message>
+    <message>
+        <source>Custom or unavailable</source>
+        <translation>自定义或音效包不可用</translation>
+    </message>
+    <message>
+        <source>Each pack folder needs user_join.wav and user_leave.wav. Selecting a pack enables only channel arrival and departure sounds.</source>
+        <translation>每个音效包文件夹应包含 user_join.wav 和 user_leave.wav。选择后，仅在其他用户进入或离开你所在的频道时播放提示音。</translation>
+    </message>
+    <message>
+        <source>Open sound packs folder</source>
+        <translation>打开音效包目录</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <translation>刷新</translation>
+    </message>
+    <message>
+        <source>Could not open the sound packs folder: %1</source>
+        <translation>无法打开音效包目录：%1</translation>
+    </message>
+    <message>
+        <source>Silent</source>
+        <translation>关闭提示音</translation>
+    </message>
+    <message>
+        <source>Cannot play sound file: %1</source>
+        <translation>无法播放音效文件：%1</translation>
+    </message>
+    <message>
         <source>Toggle console for %1 events</source>
         <translation>开关“%1”事件的控制台输出</translation>
     </message>

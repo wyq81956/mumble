@@ -483,8 +483,8 @@ void AudioInputDialog::continuePlayback() {
 }
 
 void AudioInputDialog::on_qpbPushClickReset_clicked() {
-	qlePushClickPathOn->setText(Settings::cqsDefaultPushClickOn);
-	qlePushClickPathOff->setText(Settings::cqsDefaultPushClickOff);
+	qlePushClickPathOn->clear();
+	qlePushClickPathOff->clear();
 }
 
 void AudioInputDialog::on_qcbTransmit_currentIndexChanged(int v) {

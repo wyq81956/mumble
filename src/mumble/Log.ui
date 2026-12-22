@@ -15,6 +15,33 @@
   </property>
   <layout class="QVBoxLayout">
    <item>
+    <layout class="QHBoxLayout" name="soundPackLayout">
+     <item>
+      <widget class="QLabel" name="soundPackLabel">
+       <property name="text"><string>Channel sound pack</string></property>
+       <property name="buddy"><cstring>soundPack</cstring></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="soundPack">
+       <property name="sizePolicy"><sizepolicy hsizetype="Expanding" vsizetype="Fixed"/></property>
+       <property name="placeholderText"><string>Custom or unavailable</string></property>
+       <property name="toolTip"><string>Each pack folder needs user_join.wav and user_leave.wav. Selecting a pack enables only channel arrival and departure sounds.</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="openSoundPacks">
+       <property name="text"><string>Open sound packs folder</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="refreshSoundPacks">
+       <property name="text"><string>Refresh</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
     <widget class="MultiColumnTreeWidget" name="qtwMessages">
      <property name="accessibleName">
       <string>Log message types and actions</string>

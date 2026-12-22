@@ -713,6 +713,12 @@ int main(int argc, char **argv) {
 	if (portable) {
 		Global::get().s.qsDatabaseLocation.clear();
 	}
+	QStringList soundRoots{ appDir.filePath(QStringLiteral("SoundPacks")) };
+	if (!portable) {
+		soundRoots.prepend(Global::get().qdBasePath.filePath(QStringLiteral("SoundPacks")));
+	}
+	QDir::setSearchPaths(QStringLiteral("soundpack"), soundRoots);
+	Global::get().s.migrateLegacySounds();
 	// Ignore opt-ins inherited from the upstream client.
 	Global::get().s.bUpdateCheck = false;
 	Global::get().s.bUsage       = false;

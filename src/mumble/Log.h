@@ -28,6 +28,8 @@ private:
 	Q_DISABLE_COPY(LogConfig)
 
 	QTreeWidgetItem *allMessagesItem;
+	void reloadSoundPacks();
+	void applySoundPack(int index);
 
 protected:
 	void updateSelectAllButtons();

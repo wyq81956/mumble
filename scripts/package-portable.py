@@ -69,7 +69,7 @@ def package(build: Path, output: Path) -> None:
         with ZipFile(archive, "w", ZIP_DEFLATED, compresslevel=6) as package_zip:
             for name, source in files.items():
                 package_zip.write(source, NAME + "/" + name)
-            for folder in ("Data", "Themes"):
+            for folder in ("Data", "Themes", "SoundPacks"):
                 package_zip.writestr(f"{NAME}/{folder}/", b"")
         with ZipFile(archive) as check:
             bad = check.testzip()

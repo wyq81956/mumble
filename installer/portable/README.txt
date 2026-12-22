@@ -13,6 +13,12 @@ Mumble_Hoshi 定制版 · Windows x64 便携测试包
 游戏内界面组件位于 Overlay 目录，运行时使用系统临时目录中的副本。若有应用尚未释放副本，临时文件可能留到稍后清理。
 旧版根目录的 mumble_ol 开头的文件已不再使用。如旧文件仍被占用，可将新版解压到新目录，仅迁移原 Data 文件夹。
 
+频道音效包
+在「设置 → 消息」中打开音效包目录。每个音效包使用独立子目录，目录名就是音效包名。
+例如默认使用 SoundPacks\Discord\user_join.wav（进入）和 SoundPacks\Discord\user_leave.wav（离开）。
+将两个 WAV 文件放好后，点击「刷新」，选择音效包并应用。缺少音频文件时对应提示保持静音。
+升级时请保留 Data 和 SoundPacks 目录。
+
 基于 Mumble 的非官方修改版
 https://github.com/wyq81956/mumble
 https://github.com/mumble-voip/mumble

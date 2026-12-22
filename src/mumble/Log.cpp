@@ -25,15 +25,21 @@
 #include <limits>
 #include <type_traits>
 
+#include <memory>
 #include <QSignalBlocker>
+#include <QtCore/QFileInfo>
 #include <QtCore/QBuffer>
+#include <QtCore/QDir>
 #include <QtCore/QMutexLocker>
 #include <QtCore/QRegularExpression>
+#include <QtGui/QDesktopServices>
 #include <QtGui/QImageWriter>
 #include <QtGui/QScreen>
 #include <QtGui/QTextBlock>
 #include <QtGui/QTextDocumentFragment>
 #include <QtNetwork/QNetworkReply>
+#include <QtWidgets/QMessageBox>
+#include <QtWidgets/QScrollBar>
 
 const QString LogConfig::name = QLatin1String("LogConfig");
 
@@ -45,6 +51,15 @@ static ConfigRegistrar registrarLog(4000, LogConfigDialogNew);
 
 LogConfig::LogConfig(Settings &st) : ConfigWidget(st) {
 	setupUi(this);
+
+	connect(soundPack, &QComboBox::activated, this, &LogConfig::applySoundPack);
+	connect(refreshSoundPacks, &QPushButton::clicked, this, &LogConfig::reloadSoundPacks);
+	connect(openSoundPacks, &QPushButton::clicked, this, [this]() {
+		const QString path = QDir::searchPaths(QStringLiteral("soundpack")).value(0);
+		if (path.isEmpty() || !QDir().mkpath(path) || !QDesktopServices::openUrl(QUrl::fromLocalFile(path))) {
+			QMessageBox::warning(this, title(), tr("Could not open the sound packs folder: %1").arg(path));
+		}
+	});
 
 #ifdef USE_NO_TTS
 	qgbTTS->setDisabled(true);
@@ -150,6 +165,79 @@ LogConfig::LogConfig(Settings &st) : ConfigWidget(st) {
 				.arg(messageName));
 #endif
 	}
+
+	// Reserve six full rows before ConfigDialog decides whether the page needs scrolling.
+	qtwMessages->ensurePolished();
+	const int rowHeight = qtwMessages->visualItemRect(allMessagesItem).height();
+	const int chromeHeight = qtwMessages->header()->sizeHint().height() + 2 * qtwMessages->frameWidth()
+							 + qtwMessages->horizontalScrollBar()->sizeHint().height();
+	qtwMessages->setMinimumHeight(chromeHeight + 6 * rowHeight);
+}
+
+void LogConfig::reloadSoundPacks() {
+	soundPack->clear();
+	soundPack->addItem(tr("Silent"));
+	QStringList names;
+	for (const auto &root : QDir::searchPaths(QStringLiteral("soundpack"))) {
+		const QDir dir(root);
+		for (const auto &packName : dir.entryList(QDir::Dirs | QDir::NoDotAndDotDot | QDir::NoSymLinks)) {
+			const QDir pack(dir.filePath(packName));
+			if (QFileInfo(pack.filePath(QStringLiteral("user_join.wav"))).isFile()
+				&& QFileInfo(pack.filePath(QStringLiteral("user_leave.wav"))).isFile()) {
+				names.append(packName);
+			}
+		}
+	}
+	names.removeDuplicates();
+	names.sort(Qt::CaseInsensitive);
+	soundPack->addItems(names);
+
+	QMap< int, QString > active;
+	for (int row = 0; row < qtwMessages->topLevelItemCount(); ++row) {
+		const auto *item = qtwMessages->topLevelItem(row);
+		if (item != allMessagesItem && item->checkState(ColStaticSound) == Qt::Checked) {
+			active.insert(item->data(ColMessage, Qt::UserRole).toInt(), item->text(ColStaticSoundPath));
+		}
+	}
+	soundPack->setCurrentIndex(active.isEmpty() ? 0 : -1);
+	for (int i = 1; i < soundPack->count(); ++i) {
+		if (active == Settings::channelSoundPack(soundPack->itemText(i))) {
+			soundPack->setCurrentIndex(i);
+			break;
+		}
+	}
+}
+
+void LogConfig::applySoundPack(int index) {
+	QMap< int, QString > sounds;
+	if (index > 0) {
+		sounds = Settings::channelSoundPack(soundPack->itemText(index));
+		QStringList files = sounds.values();
+		files.removeDuplicates();
+		for (const auto &path : files) {
+			std::unique_ptr< SoundFile > file(AudioOutputSample::loadSndfile(path));
+			if (!file) {
+				QMessageBox::warning(this, title(), tr("Cannot play sound file: %1").arg(path));
+				reloadSoundPacks();
+				return;
+			}
+		}
+	}
+	const QSignalBlocker blocker(qtwMessages);
+	for (int row = 0; row < qtwMessages->topLevelItemCount(); ++row) {
+		auto *item = qtwMessages->topLevelItem(row);
+		if (item == allMessagesItem) {
+			continue;
+		}
+		const int event = item->data(ColMessage, Qt::UserRole).toInt();
+		item->setCheckState(ColTTS, Qt::Unchecked);
+		item->setCheckState(ColStaticSound, sounds.contains(event) ? Qt::Checked : Qt::Unchecked);
+		if (sounds.contains(event)) {
+			item->setText(ColStaticSoundPath, sounds.value(event));
+			item->setCheckState(ColMessageLimit, Qt::Unchecked);
+		}
+	}
+	updateSelectAllButtons();
 }
 
 void LogConfig::updateSelectAllButtons() {
@@ -223,6 +311,7 @@ QIcon LogConfig::icon() const {
 }
 
 void LogConfig::load(const Settings &r) {
+	const QSignalBlocker blocker(qtwMessages);
 	QList< QTreeWidgetItem * > qlItems = qtwMessages->findItems(QString(), Qt::MatchContains);
 
 	for (QTreeWidgetItem *i : qlItems) {
@@ -264,6 +353,8 @@ void LogConfig::load(const Settings &r) {
 	loadSlider(qsCueVolume, VolumeAdjustment::toIntegerDBAdjustment(r.cueVolume));
 	qcbWhisperFriends->setChecked(r.bWhisperFriends);
 	qsbMessageLimitUsers->setValue(r.iMessageLimitUserThreshold);
+	updateSelectAllButtons();
+	reloadSoundPacks();
 }
 
 void LogConfig::save() const {
@@ -319,6 +410,9 @@ void LogConfig::accept() const {
 }
 
 void LogConfig::on_qtwMessages_itemChanged(QTreeWidgetItem *i, int column) {
+	if (column == ColStaticSound || column == ColStaticSoundPath || column == ColTTS) {
+		soundPack->setCurrentIndex(-1);
+	}
 	if (i->isSelected() && i != allMessagesItem) {
 		switch (column) {
 			case ColTTS:
@@ -361,7 +455,8 @@ void LogConfig::on_qtwMessages_itemClicked(QTreeWidgetItem *item, int column) {
 	if (item && item != allMessagesItem && column == ColStaticSoundPath) {
 		AudioOutputPtr ao = Global::get().ao;
 		if (ao) {
-			if (!ao->playSample(item->text(ColStaticSoundPath), Global::get().s.notificationVolume)) {
+			const float previewVolume = VolumeAdjustment::toFactor(qsNotificationVolume->value());
+			if (!ao->playSample(item->text(ColStaticSoundPath), previewVolume)) {
 				browseForAudioFile();
 			}
 		}
@@ -894,7 +989,13 @@ void Log::log(MsgType mt, const QString &console, const QString &terse, bool own
 			QString sSound    = Global::get().s.qmMessageSounds.value(mt);
 			AudioOutputPtr ao = Global::get().ao;
 
+			if (sSound.isEmpty() || (sSound.startsWith(QLatin1String("soundpack:")) && !QFile::exists(sSound))) {
+				return;
+			}
 			if (!ao || !ao->playSample(sSound, Global::get().s.notificationVolume)) {
+				if (sSound.startsWith(QLatin1String("soundpack:"))) {
+					return;
+				}
 				qWarning() << "Sound file" << sSound << "is not a valid audio file, fallback to TTS.";
 				flags ^= Settings::LogSoundfile | Settings::LogTTS; // Fallback to TTS
 			}

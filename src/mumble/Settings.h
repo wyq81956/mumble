@@ -6,6 +6,8 @@
 #ifndef MUMBLE_MUMBLE_SETTINGS_H_
 #define MUMBLE_MUMBLE_SETTINGS_H_
 
+#include "VolumeAdjustment.h"
+
 #include <QByteArray>
 #include <QColor>
 #include <QFont>
@@ -222,9 +224,8 @@ struct Settings {
 
 	typedef QPair< QList< QSslCertificate >, QSslKey > KeyPair;
 
-	static const QString cqsDefaultPushClickOn;
-	static const QString cqsDefaultPushClickOff;
-	static const QString cqsDefaultMuteCue;
+	static QMap< int, QString > channelSoundPack(const QString &name);
+	void migrateLegacySounds();
 	static const QPoint UNSPECIFIED_POSITION;
 
 	AudioTransmit atTransmit = VAD;
@@ -233,12 +234,12 @@ struct Settings {
 
 	bool audioCueEnabledPTT = false;
 	bool audioCueEnabledVAD = false;
-	QString qsTxAudioCueOn  = cqsDefaultPushClickOn;
-	QString qsTxAudioCueOff = cqsDefaultPushClickOff;
+	QString qsTxAudioCueOn;
+	QString qsTxAudioCueOff;
 
 	bool bTxMuteCue     = false;
 	bool muteCueShown   = false;
-	QString qsTxMuteCue = cqsDefaultMuteCue;
+	QString qsTxMuteCue;
 
 	bool bTransmitPosition         = false;
 	bool unmuteOnUndeaf            = false;
@@ -246,7 +247,7 @@ struct Settings {
 	bool bDeaf                     = false;
 	bool bTTS                      = false;
 	bool bUserTop                  = true;
-	float notificationVolume       = 1.0f;
+	float notificationVolume       = VolumeAdjustment::toFactor(-15);
 	float cueVolume                = 1.0f;
 	bool bWhisperFriends           = false;
 	int iMessageLimitUserThreshold = 20;
