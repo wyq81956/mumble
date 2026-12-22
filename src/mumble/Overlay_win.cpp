@@ -16,6 +16,9 @@
 
 #include "../../overlay/overlay_exe/overlay_exe.h"
 
+#include <QDir>
+#include <QFile>
+
 // Used by the overlay to detect whether we injected into ourselves.
 extern "C" __declspec(dllexport) void mumbleSelfDetection(){};
 
@@ -138,6 +141,32 @@ OverlayPrivateWin::~OverlayPrivateWin() {
 	m_helper64_process->waitForFinished();
 }
 
+bool OverlayPrivateWin::preparePortableRuntime() {
+	// Other applications can retain the DLL after the helper exits. Keep the portable
+	// files replaceable by running each helper alongside a private copy of its DLL.
+	QDir source(MumbleApplication::instance()->applicationVersionRootPath());
+	if (!source.cd(QStringLiteral("Overlay"))) {
+		return false;
+	}
+	auto runtime = std::make_unique< QTemporaryDir >(QDir::temp().filePath(QStringLiteral("Mumble_Hoshi-XXXXXX")));
+	if (!runtime->isValid()) {
+		return false;
+	}
+	const auto copy = [&](const QString &name) {
+		return QFile::copy(source.filePath(name), runtime->filePath(name));
+	};
+	const QString x86 = QStringLiteral("mumble_ol_helper.exe");
+	const QString x64 = QStringLiteral("mumble_ol_helper_x64.exe");
+	if ((m_helper_enabled && (!copy(x86) || !copy(QStringLiteral("mumble_ol.dll"))))
+		|| (m_helper64_enabled && (!copy(x64) || !copy(QStringLiteral("mumble_ol_x64.dll"))))) {
+		return false;
+	}
+	m_helper_exe_path   = runtime->filePath(x86);
+	m_helper64_exe_path = runtime->filePath(x64);
+	m_portableRuntime   = std::move(runtime);
+	return true;
+}
+
 void OverlayPrivateWin::startHelper(QProcess *helper) {
 	if (helper->state() == QProcess::NotRunning) {
 		if (helper == m_helper_process) {
@@ -159,6 +188,11 @@ void OverlayPrivateWin::setActive(bool active) {
 		m_active = active;
 
 		if (m_active) {
+			if (Global::get().portable && !m_portableRuntime && !preparePortableRuntime()) {
+				qWarning("Overlay: Could not prepare portable runtime. Check the Overlay folder and TEMP permissions.");
+				m_active = false;
+				return;
+			}
 			if (m_helper_enabled) {
 				startHelper(m_helper_process);
 			}

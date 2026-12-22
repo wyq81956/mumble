@@ -11,9 +11,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "Mumble_Hoshi_Portable_x64"
 RUNTIME = (
-    "speexdsp.dll", "rnnoise.dll", "mumble_ol.dll", "mumble_ol_x64.dll",
-    "mumble_ol_helper.exe", "mumble_ol_helper_x64.exe", "msvcp140.dll",
+    "speexdsp.dll", "rnnoise.dll", "msvcp140.dll",
     "msvcp140_1.dll", "vcruntime140.dll", "vcruntime140_1.dll",
+)
+OVERLAY = (
+    "mumble_ol.dll", "mumble_ol_x64.dll",
+    "mumble_ol_helper.exe", "mumble_ol_helper_x64.exe",
 )
 # Never copy user-installed plugins or settings from a working installation.
 PLUGINS = """
@@ -40,6 +43,8 @@ def package(build: Path, output: Path) -> None:
     }
     for name in RUNTIME:
         files[name] = build / name
+    for name in OVERLAY:
+        files["Overlay/" + name] = build / name
     for plugin in PLUGINS:
         dll = build / "plugins" / (plugin + ".dll")
         if dll.is_file():

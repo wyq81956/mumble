@@ -14,7 +14,10 @@
 #include <QProcess>
 #include <QString>
 #include <QStringList>
+#include <QTemporaryDir>
 #include <QTimer>
+
+#include <memory>
 
 class OverlayPrivateWin : public OverlayPrivate {
 private:
@@ -50,6 +53,8 @@ protected:
 	HANDLE m_mumble_handle;
 	bool m_active;
 
+	std::unique_ptr< QTemporaryDir > m_portableRuntime;
+	bool preparePortableRuntime();
 	void startHelper(QProcess *helper);
 };
 
