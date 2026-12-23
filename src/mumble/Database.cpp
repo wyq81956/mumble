@@ -254,6 +254,13 @@ Database::Database(const QString &dbname) {
 		query,
 		QLatin1String("CREATE UNIQUE INDEX IF NOT EXISTS `pingcache_host_port` ON `pingcache`(`hostname`,`port`)"));
 
+	execQueryAndLogFailure(query,
+						   QLatin1String("CREATE TABLE IF NOT EXISTS `self_register_prompt` (`hostname` TEXT NOT NULL, "
+										 "`port` INTEGER NOT NULL, `cert_hash` TEXT NOT NULL)"));
+	execQueryAndLogFailure(query,
+						   QLatin1String("CREATE UNIQUE INDEX IF NOT EXISTS `self_register_prompt_entry` ON "
+										 "`self_register_prompt`(`hostname`,`port`,`cert_hash`)"));
+
 	execQueryAndLogFailure(query, QLatin1String("DELETE FROM `comments` WHERE `seen` < datetime('now', '-1 years')"));
 	execQueryAndLogFailure(query, QLatin1String("DELETE FROM `blobs` WHERE `seen` < datetime('now', '-1 months')"));
 
@@ -526,6 +533,31 @@ void Database::setPingCache(const QMap< UnresolvedServerAddress, unsigned int > 
 	}
 
 	db.commit();
+}
+
+bool Database::isSelfRegisterPromptShown(const QString &hostname, unsigned short port, const QString &certHash) {
+	QSqlQuery query(db);
+
+	query.prepare(QLatin1String("SELECT COUNT(*) FROM `self_register_prompt` WHERE `hostname` = ? AND `port` = ? "
+								"AND `cert_hash` = ?"));
+	query.addBindValue(hostname);
+	query.addBindValue(port);
+	query.addBindValue(certHash);
+	if (!execQueryAndLogFailure(query)) {
+		return true;
+	}
+	return query.next() && query.value(0).toInt() > 0;
+}
+
+void Database::setSelfRegisterPromptShown(const QString &hostname, unsigned short port, const QString &certHash) {
+	QSqlQuery query(db);
+
+	query.prepare(QLatin1String("INSERT OR IGNORE INTO `self_register_prompt` (`hostname`, `port`, `cert_hash`) "
+								"VALUES (?, ?, ?)"));
+	query.addBindValue(hostname);
+	query.addBindValue(port);
+	query.addBindValue(certHash);
+	execQueryAndLogFailure(query);
 }
 
 bool Database::seenComment(const QString &hash, const QByteArray &commenthash) {

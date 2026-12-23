@@ -5345,6 +5345,32 @@ The setting only applies for new messages, the already shown ones will retain th
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Register on this server?</source>
+        <translation>注册到当前服务器？</translation>
+    </message>
+    <message>
+        <source>Server: %1
+Username: %2
+
+Your username is fixed after registration and cannot be changed. Your current certificate is used for identity verification.
+
+On servers that support nicknames, you can change your public nickname after registration; your username remains the same.</source>
+        <translation>服务器：%1
+用户名：%2
+
+注册后用户名固定，无法更改。身份验证将使用当前证书。
+
+在支持昵称的服务器上，注册后可修改公开昵称；用户名保持不变。</translation>
+    </message>
+    <message>
+        <source>Register now</source>
+        <translation>立即注册</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>暂不注册</translation>
+    </message>
+    <message>
         <source>Change nickname...</source>
         <translation>修改昵称…</translation>
     </message>

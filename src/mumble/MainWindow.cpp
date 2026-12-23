@@ -1661,6 +1661,19 @@ void MainWindow::on_Reconnect_timeout() {
 	Global::get().sh->start(QThread::TimeCriticalPriority);
 }
 
+bool MainWindow::canSelfRegister(const ClientUser *user) const {
+	return user && (user->iId < 0) && !user->qsHash.isEmpty()
+		   && (Global::get().pPermissions & (ChanACL::SelfRegister | ChanACL::Write));
+}
+
+void MainWindow::closeSelfRegisterPrompt() {
+	if (m_selfRegisterPrompt) {
+		m_selfRegisterPrompt->close();
+		m_selfRegisterPrompt->deleteLater();
+		m_selfRegisterPrompt = nullptr;
+	}
+}
+
 void MainWindow::on_qmSelf_aboutToShow() {
 	ClientUser *user = ClientUser::get(Global::get().uiSession);
 
@@ -1669,8 +1682,7 @@ void MainWindow::on_qmSelf_aboutToShow() {
 
 	qaServerTextureRemove->setEnabled(user && !user->qbaTextureHash.isEmpty());
 
-	qaSelfRegister->setEnabled(user && (user->iId < 0) && !user->qsHash.isEmpty()
-							   && (Global::get().pPermissions & (ChanACL::SelfRegister | ChanACL::Write)));
+	qaSelfRegister->setEnabled(canSelfRegister(user));
 
 	qmSelf->setToolTipsVisible(true);
 	const bool canChangeNickname = user && user->iId > 0 && m_serverSupportsDisplayNickname;
@@ -3590,6 +3602,7 @@ void MainWindow::viewCertificate(bool) {
  * connection to the server is established but before the server Sync is complete.
  */
 void MainWindow::serverConnected() {
+	closeSelfRegisterPrompt();
 	m_reconnectSoundBlocker.reset();
 
 	Global::get().uiSession         = 0;
@@ -3646,6 +3659,8 @@ void MainWindow::serverConnected() {
 }
 
 void MainWindow::serverDisconnected(QAbstractSocket::SocketError err, QString reason) {
+	closeSelfRegisterPrompt();
+
 	// clear ChannelListener
 	Global::get().channelListenerManager->clear();
 
@@ -4121,6 +4136,8 @@ void MainWindow::openServerConnectDialog(bool autoconnect) {
 }
 
 void MainWindow::disconnectFromServer() {
+	closeSelfRegisterPrompt();
+
 	if (qtReconnect->isActive()) {
 		qtReconnect->stop();
 		qaServerDisconnect->setEnabled(false);

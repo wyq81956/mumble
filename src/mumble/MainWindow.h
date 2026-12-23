@@ -48,6 +48,7 @@ class SearchDialog;
 
 class MenuLabel;
 class ListenerVolumeSlider;
+class QMessageBox;
 class UserLocalVolumeSlider;
 
 struct ShortcutTarget;
@@ -196,7 +197,8 @@ protected:
 	QAction *qaTransmitModeSeparator;
 
 	Search::SearchDialog *m_searchDialog = nullptr;
-	bool m_serverSupportsDisplayNickname   = false;
+	QPointer< QMessageBox > m_selfRegisterPrompt;
+	bool m_serverSupportsDisplayNickname = false;
 
 	qt_unique_ptr< MenuLabel > m_localVolumeLabel;
 	qt_unique_ptr< UserLocalVolumeSlider > m_userLocalVolumeSlider;
@@ -219,6 +221,9 @@ protected:
 	void updateFavoriteButton();
 	void customEvent(QEvent *evt) Q_DECL_OVERRIDE;
 	void findDesiredChannel();
+	bool canSelfRegister(const ClientUser *user) const;
+	void closeSelfRegisterPrompt();
+	void showSelfRegisterPromptIfNeeded();
 	void setupView(bool toggle_minimize = true);
 	void closeEvent(QCloseEvent *e) Q_DECL_OVERRIDE;
 	void hideEvent(QHideEvent *e) Q_DECL_OVERRIDE;

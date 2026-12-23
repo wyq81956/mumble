@@ -68,6 +68,9 @@ public:
 	bool seenComment(const QString &hash, const QByteArray &commenthash);
 	void setSeenComment(const QString &hash, const QByteArray &commenthash);
 
+	bool isSelfRegisterPromptShown(const QString &hostname, unsigned short port, const QString &certHash);
+	void setSelfRegisterPromptShown(const QString &hostname, unsigned short port, const QString &certHash);
+
 	QByteArray blob(const QByteArray &hash);
 	void setBlob(const QByteArray &hash, const QByteArray &blob);
 

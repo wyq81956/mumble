@@ -41,7 +41,13 @@
 #include "crypto/CryptStateOCB2.h"
 #include "Global.h"
 
+#include <QtNetwork/QHostAddress>
 #include <QTextDocumentFragment>
+#include <QtWidgets/QMessageBox>
+#include <QtWidgets/QPushButton>
+
+#include <atomic>
+#include <memory>
 
 #define ACTOR_INIT                           \
 	ClientUser *pSrc = nullptr;              \
@@ -191,8 +197,122 @@ void MainWindow::msgServerSync(const MumbleProto::ServerSync &msg) {
 
 
 	Global::get().sh->setServerSynchronized(true);
+	showSelfRegisterPromptIfNeeded();
 
 	emit serverSynchronized();
+}
+
+namespace {
+
+QString normalizedServerHost(const QString &host) {
+	QString normalized = host.trimmed().toLower();
+	if (normalized.startsWith(QLatin1Char('[')) && normalized.endsWith(QLatin1Char(']'))) {
+		normalized = normalized.mid(1, normalized.size() - 2);
+	}
+
+	const QHostAddress address(normalized);
+	if (!address.isNull()) {
+		return address.toString();
+	}
+
+	while (normalized.endsWith(QLatin1Char('.'))) {
+		normalized.chop(1);
+	}
+	return normalized;
+}
+
+} // namespace
+
+void MainWindow::showSelfRegisterPromptIfNeeded() {
+	if (m_selfRegisterPrompt) {
+		return;
+	}
+
+	const ServerHandlerPtr handler = Global::get().sh;
+	ClientUser *user               = ClientUser::get(Global::get().uiSession);
+	if (!handler || !Global::get().db || !handler->isConnected() || !handler->hasSynchronized()
+		|| !canSelfRegister(user) || user->uiSession != Global::get().uiSession || Global::get().uiSession == 0) {
+		return;
+	}
+
+	QString host, username, password;
+	unsigned short port = 0;
+	handler->getConnectionInfo(host, port, username, password);
+	const QString normalizedHost = normalizedServerHost(host);
+	if (normalizedHost.isEmpty()) {
+		return;
+	}
+
+	const QString certHash     = user->qsHash;
+	const unsigned int session = user->uiSession;
+	const int connectionID     = handler->getConnectionID();
+	if (Global::get().db->isSelfRegisterPromptShown(normalizedHost, port, certHash)) {
+		return;
+	}
+
+	QString displayHost = host.trimmed();
+	if (displayHost.startsWith(QLatin1Char('[')) && displayHost.endsWith(QLatin1Char(']'))) {
+		displayHost = displayHost.mid(1, displayHost.size() - 2);
+	}
+	const QString serverAddress =
+		(displayHost.contains(QLatin1Char(':'))
+			 ? QStringLiteral("[%1]:%2")
+			 : QStringLiteral("%1:%2"))
+			.arg(displayHost, QString::number(port));
+
+	const QString message =
+		tr("Server: %1\nUsername: %2\n\nYour username is fixed after registration and cannot be changed. Your current "
+		   "certificate is used for identity verification.\n\nOn servers that support nicknames, you can change your "
+		   "public nickname after registration; your username remains the same.")
+			.arg(serverAddress, user->qsName);
+
+	QMessageBox *box =
+		new QMessageBox(QMessageBox::Question, tr("Register on this server?"), message, QMessageBox::NoButton, this);
+	box->setTextFormat(Qt::PlainText);
+	QPushButton *registerButton = box->addButton(tr("Register now"), QMessageBox::AcceptRole);
+	QPushButton *notNowButton   = box->addButton(tr("Not now"), QMessageBox::RejectRole);
+	box->setDefaultButton(notNowButton);
+	box->setEscapeButton(notNowButton);
+	box->setAttribute(Qt::WA_DeleteOnClose);
+
+	const auto disconnectStarted = std::make_shared< std::atomic_bool >(false);
+	QObject::connect(handler.get(), &ServerHandler::aboutToDisconnect, box,
+					 [disconnectStarted](QAbstractSocket::SocketError, const QString &) {
+						 *disconnectStarted = true;
+					 },
+					 Qt::DirectConnection);
+	QObject::connect(handler.get(), &ServerHandler::aboutToDisconnect, box,
+					 [box](QAbstractSocket::SocketError, const QString &) { box->close(); }, Qt::QueuedConnection);
+
+	const QPointer< ClientUser > watchedUser = user;
+	QObject::connect(box, &QMessageBox::buttonClicked, box,
+					 [this, box, registerButton, handler, connectionID, session, watchedUser, certHash, normalizedHost,
+					  port, disconnectStarted](QAbstractButton *button) {
+						 if (button != registerButton) {
+							 return;
+						 }
+						 if (m_selfRegisterPrompt == box) {
+							 m_selfRegisterPrompt = nullptr;
+						 }
+
+						 QString currentHost, currentUsername, currentPassword;
+						 unsigned short currentPort = 0;
+						 handler->getConnectionInfo(currentHost, currentPort, currentUsername, currentPassword);
+						 ClientUser *currentUser = ClientUser::get(session);
+						 if (Global::get().sh != handler || handler->getConnectionID() != connectionID
+							 || *disconnectStarted || !handler->isConnected() || !handler->hasSynchronized()
+							 || Global::get().uiSession != session || currentUser != watchedUser.data()
+							 || !canSelfRegister(currentUser) || currentUser->qsHash != certHash
+							 || normalizedServerHost(currentHost) != normalizedHost || currentPort != port) {
+							 return;
+						 }
+
+						 handler->registerUser(session);
+					 });
+
+	m_selfRegisterPrompt = box;
+	box->open();
+	Global::get().db->setSelfRegisterPromptShown(normalizedHost, port, certHash);
 }
 
 /// This message is being received when the server informs this client about server configuration details. This contains
