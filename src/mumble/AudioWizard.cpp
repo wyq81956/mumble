@@ -373,7 +373,7 @@ void AudioWizard::playChord() {
 		return;
 	}
 
-	m_chord = ao->playSample(QLatin1String(":/wb_male.oga"), 1.0f, true);
+	m_chord = ao->playSample(QLatin1String(":/si_voice_test.wav"), 1.0f, true);
 }
 
 void AudioWizard::restartAudio(bool restartChord) {

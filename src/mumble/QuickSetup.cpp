@@ -82,7 +82,7 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 	form->addRow(QString(), test);
 	connect(test, &QPushButton::clicked, &dialog, []() {
 		if (AudioOutputPtr ao = Global::get().ao) {
-			ao->playSample(QLatin1String(":/wb_male.oga"), 1.0f);
+			ao->playSample(QLatin1String(":/si_voice_test.wav"), 1.0f);
 		}
 	});
 
