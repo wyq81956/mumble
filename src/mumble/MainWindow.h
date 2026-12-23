@@ -196,6 +196,7 @@ protected:
 	QAction *qaTransmitModeSeparator;
 
 	Search::SearchDialog *m_searchDialog = nullptr;
+	bool m_serverSupportsDisplayNickname   = false;
 
 	qt_unique_ptr< MenuLabel > m_localVolumeLabel;
 	qt_unique_ptr< UserLocalVolumeSlider > m_userLocalVolumeSlider;
@@ -246,6 +247,7 @@ public slots:
 	void on_qaServerTokens_triggered();
 	void on_qmSelf_aboutToShow();
 	void on_qaSelfComment_triggered();
+	void on_qaSelfDisplayNickname_triggered();
 	void on_qaSelfRegister_triggered();
 	void qcbTransmitMode_activated(int index);
 	void updateTransmitModeComboBox(Settings::AudioTransmit newMode);

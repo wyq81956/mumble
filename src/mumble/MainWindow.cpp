@@ -18,6 +18,7 @@
 #include "Connection.h"
 #include "Database.h"
 #include "DeveloperConsole.h"
+#include "DisplayNicknameDialog.h"
 #include "Log.h"
 #include "MumbleConstants.h"
 #include "NetworkConfig.h"
@@ -1670,6 +1671,23 @@ void MainWindow::on_qmSelf_aboutToShow() {
 
 	qaSelfRegister->setEnabled(user && (user->iId < 0) && !user->qsHash.isEmpty()
 							   && (Global::get().pPermissions & (ChanACL::SelfRegister | ChanACL::Write)));
+
+	qmSelf->setToolTipsVisible(true);
+	const bool canChangeNickname = user && user->iId > 0 && m_serverSupportsDisplayNickname;
+	QString nicknameHint;
+	if (!user) {
+		nicknameHint = tr("Not connected to a server.");
+	} else if (user->iId <= 0) {
+		nicknameHint = tr("Only registered users can change their nickname. Register on the server first.");
+	} else if (!m_serverSupportsDisplayNickname) {
+		nicknameHint = tr("This server does not support display nicknames.");
+	} else {
+		nicknameHint = tr("Change your public display nickname on this server");
+	}
+	qaSelfDisplayNickname->setEnabled(canChangeNickname);
+	qaSelfDisplayNickname->setToolTip(nicknameHint);
+	qaSelfDisplayNickname->setStatusTip(nicknameHint);
+
 	if (Global::get().sh && Global::get().sh->m_version >= Version::fromComponents(1, 2, 3)) {
 		qaSelfPrioritySpeaker->setEnabled(user && Global::get().pPermissions & (ChanACL::Write | ChanACL::MuteDeafen));
 		qaSelfPrioritySpeaker->setChecked(user && user->bPrioritySpeaker);
@@ -1681,6 +1699,35 @@ void MainWindow::on_qmSelf_aboutToShow() {
 
 void MainWindow::on_qaSelfComment_triggered() {
 	openSelfCommentDialog();
+}
+
+void MainWindow::on_qaSelfDisplayNickname_triggered() {
+	QPointer< ClientUser > self = ClientUser::get(Global::get().uiSession);
+	const ServerHandlerPtr handler = Global::get().sh;
+	if (!self || self->iId <= 0 || !m_serverSupportsDisplayNickname || !handler || !handler->isConnected()) {
+		return;
+	}
+
+	const unsigned int session = self->uiSession;
+	const int userId           = self->iId;
+	DisplayNicknameDialog dialog(DisplayNicknameDialog::EditServerNickname, self->qsName, self->qsDisplayNickname, this);
+	if (dialog.exec() != QDialog::Accepted) {
+		return;
+	}
+
+	if (!self || Global::get().sh != handler || !handler->isConnected() || !m_serverSupportsDisplayNickname
+		|| Global::get().uiSession != session || ClientUser::get(session) != self.data() || self->iId != userId) {
+		return;
+	}
+
+	Global::get().s.qsPendingDisplayNickname.clear();
+	Global::get().s.qsPendingNicknameUsername.clear();
+	Global::get().s.save();
+
+	MumbleProto::UserState update;
+	update.set_session(session);
+	update.set_display_nickname(u8(dialog.nickname()));
+	handler->sendMessage(update);
 }
 
 void MainWindow::on_qaSelfRegister_triggered() {
@@ -3545,8 +3592,9 @@ void MainWindow::viewCertificate(bool) {
 void MainWindow::serverConnected() {
 	m_reconnectSoundBlocker.reset();
 
-	Global::get().uiSession    = 0;
-	Global::get().pPermissions = ChanACL::None;
+	Global::get().uiSession         = 0;
+	Global::get().pPermissions      = ChanACL::None;
+	m_serverSupportsDisplayNickname = false;
 
 #ifdef Q_OS_MACOS
 	// Suppress AppNap while we're connected to a server.
@@ -3606,9 +3654,10 @@ void MainWindow::serverDisconnected(QAbstractSocket::SocketError err, QString re
 	m_previousChannels = {};
 	m_movedBackFromChannel.reset();
 
-	Global::get().uiSession        = 0;
-	Global::get().pPermissions     = ChanACL::None;
-	Global::get().bAttenuateOthers = false;
+	Global::get().uiSession         = 0;
+	Global::get().pPermissions      = ChanACL::None;
+	Global::get().bAttenuateOthers  = false;
+	m_serverSupportsDisplayNickname = false;
 	qaServerDisconnect->setEnabled(false);
 	qaServerAddToFavorites->setEnabled(false);
 	qaServerInformation->setEnabled(false);

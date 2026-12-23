@@ -557,6 +557,11 @@ struct Settings {
 	/// Whether startup audio setup has been shown, including the legacy wizard.
 	bool audioWizardShown = false;
 
+	/// Locally staged initial display nickname, applied once after a successful registration on a supporting server.
+	QString qsPendingDisplayNickname = {};
+	/// Initial username the staged display nickname is bound to.
+	QString qsPendingNicknameUsername = {};
+
 	/// Path to SQLite-DB
 	QString qsDatabaseLocation = {};
 

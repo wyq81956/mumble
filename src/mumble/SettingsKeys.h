@@ -227,7 +227,8 @@ const SettingsKey IMAGE_DIRECTORY_KEY                    = { "image_directory" }
 const SettingsKey SERVER_PING_CONSENT_MESSAGE_VIEWED_KEY = { "viewed_server_ping_consent_message" };
 const SettingsKey AUDIO_WIZARD_SHOWN_KEY                 = { "audio_wizard_has_been_shown" };
 const SettingsKey CRASH_EMAIL_ADDRESS_KEY                = { "crash_report_email_address" };
-
+const SettingsKey PENDING_DISPLAY_NICKNAME_KEY           = { "pending_display_nickname" };
+const SettingsKey PENDING_NICKNAME_USERNAME_KEY          = { "pending_nickname_username" };
 
 // TalkingUI
 const SettingsKey TALKINGUI_POSITION_KEY                   = { "talkingui_position" };

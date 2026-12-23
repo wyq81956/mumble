@@ -61,7 +61,7 @@ QVariant UserListModel::headerData(int section, Qt::Orientation orientation, int
 	if (role == Qt::DisplayRole) {
 		switch (section) {
 			case COL_NICK:
-				return tr("Nick");
+				return tr("Username");
 			case COL_INACTIVEDAYS:
 				return tr("Inactive days");
 			case COL_LASTCHANNEL:

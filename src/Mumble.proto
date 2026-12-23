@@ -245,6 +245,16 @@ message UserState {
 	repeated uint32 listening_channel_remove = 22;
 	// A list of volume adjustments the user has applied to listeners
 	repeated VolumeAdjustment listening_volume_adjustment = 23;
+	// Server-public display nickname of a registered user, UTF-8 encoded.
+	// Distinct from name (the fixed username) and never used for identity or
+	// authentication. The server sends this field explicitly (including when
+	// empty) for registered users during initial synchronization and on
+	// nickname changes, so its presence advertises server support. Clients
+	// wishing to change their own nickname send a UserState containing only
+	// session (their own) and display_nickname; an empty string clears the
+	// nickname and falls back to the username. Limited to 32 Unicode code
+	// points. Clients must not send it to servers that do not advertise it.
+	optional string display_nickname = 1001;
 }
 
 // Relays information on the bans. The client may send the BanList message to

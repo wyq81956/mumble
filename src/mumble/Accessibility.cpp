@@ -49,7 +49,7 @@ namespace Accessibility {
 			name   = user->getLocalNickname();
 		} else {
 			prefix = QObject::tr("user");
-			name   = user->qsName;
+			name   = user->displayName();
 		}
 
 		return QString("%1 %2").arg(prefix).arg(name);

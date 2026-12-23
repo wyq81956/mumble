@@ -18,6 +18,7 @@
 #endif
 #include "ChannelListenerManager.h"
 #include "ServerHandler.h"
+#include "TalkingUI.h"
 #include "Usage.h"
 #include "User.h"
 #include "VolumeAdjustment.h"
@@ -669,11 +670,22 @@ QVariant UserModel::otherRoles(const QModelIndex &idx, int role) const {
 							}
 						}
 
+						QString identityHtml = tr("Username: %1").arg(p->qsName.toHtmlEscaped());
+						if (!p->qsDisplayNickname.isEmpty() && p->qsDisplayNickname != p->qsName) {
+							identityHtml +=
+								QStringLiteral("<br/>") + tr("Nickname: %1").arg(p->qsDisplayNickname.toHtmlEscaped());
+						}
+						if (!p->getLocalNickname().isEmpty()) {
+							identityHtml += QStringLiteral("<br/>")
+											+ tr("Local nickname: %1").arg(p->getLocalNickname().toHtmlEscaped());
+						}
+						identityHtml = QStringLiteral("<div>%1</div>").arg(identityHtml);
+
 						if (p->qbaCommentHash.isEmpty()) {
 							if (!qsImage.isEmpty())
-								return qsImage;
+								return QString(identityHtml + QStringLiteral("<br/>") + qsImage);
 							else
-								return p->qsName;
+								return identityHtml;
 						} else {
 							if (p->qsComment.isEmpty()) {
 								p->qsComment = QString::fromUtf8(Global::get().db->blob(p->qbaCommentHash));
@@ -689,10 +701,10 @@ QVariant UserModel::otherRoles(const QModelIndex &idx, int role) const {
 							const_cast< UserModel * >(this)->seenComment(idx);
 							QString base = Log::validHtml(p->qsComment);
 							if (!qsImage.isEmpty())
-								return QString::fromLatin1(
+								base = QString::fromLatin1(
 										   "<table><tr><td valign=\"top\">%1</td><td>%2</td></tr></table>")
-									.arg(qsImage, base);
-							return base;
+										   .arg(qsImage, base);
+							return QString(identityHtml + QStringLiteral("<br/>") + base);
 						}
 					} else {
 						if (c->qbaDescHash.isEmpty()) {
@@ -1172,9 +1184,38 @@ void UserModel::renameUser(ClientUser *p, const QString &name) {
 }
 
 void UserModel::setUserId(ClientUser *p, int id) {
-	p->iId          = id;
+	p->iId = id;
+	if (id < 0) {
+		p->qsDisplayNickname.clear();
+	}
 	QModelIndex idx = index(p, 0);
 	emit dataChanged(idx, idx);
+	updateOverlay();
+}
+
+void UserModel::setDisplayNickname(ClientUser *p, const QString &nickname) {
+	if (p->qsDisplayNickname == nickname) {
+		return;
+	}
+
+	p->qsDisplayNickname = nickname;
+
+	const QModelIndex idx = index(p, 0);
+	if (idx.isValid()) {
+		emit dataChanged(idx, idx.siblingAtColumn(qMax(0, columnCount(idx.parent()) - 1)));
+	}
+
+	for (ModelItem *proxy : ModelItem::s_userProxies.value(p)) {
+		if (proxy && proxy->isListener) {
+			const QModelIndex proxyIdx = createIndex(proxy->rowOfSelf(), 0, proxy);
+			emit dataChanged(proxyIdx, proxyIdx.siblingAtColumn(qMax(0, columnCount(proxyIdx.parent()) - 1)));
+		}
+	}
+
+	updateOverlay();
+	if (Global::get().talkingUI) {
+		Global::get().talkingUI->updateUserDisplayName(p);
+	}
 }
 
 void UserModel::setHash(ClientUser *p, const QString &hash) {
@@ -2022,13 +2063,15 @@ QString UserModel::createDisplayString(const ClientUser &user, bool isChannelLis
 	// Transform the adjustment into dB
 	int localVolumeDecibel = VolumeAdjustment::toIntegerDBAdjustment(volumeAdjustment);
 
+	const QString publicName = user.displayName();
+
 	// Create a friend-tag
 	QString friendTag;
-	if (!user.qsFriendName.isEmpty() && user.qsName.compare(user.qsFriendName, Qt::CaseInsensitive) != 0) {
+	if (!user.qsFriendName.isEmpty() && publicName.compare(user.qsFriendName, Qt::CaseInsensitive) != 0) {
 		friendTag = QString::fromLatin1("(%2)").arg(user.qsFriendName);
 	}
 
-	// Create a nickname-tag
+	// Create a local nickname-tag
 	QString nickname = user.getLocalNickname();
 
 	// Create a tag that indicates the volume adjustments
@@ -2039,7 +2082,7 @@ QString UserModel::createDisplayString(const ClientUser &user, bool isChannelLis
 
 	QString displayString;
 	if (!Global::get().s.bShowNicknamesOnly || nickname.isEmpty()) {
-		displayString += user.qsName;
+		displayString += publicName;
 	} else {
 		displayString += nickname;
 	}
@@ -2049,7 +2092,7 @@ QString UserModel::createDisplayString(const ClientUser &user, bool isChannelLis
 	}
 
 	if (!Global::get().s.bShowNicknamesOnly && !nickname.isEmpty()
-		&& user.qsName.compare(nickname, Qt::CaseInsensitive) != 0) {
+		&& publicName.compare(nickname, Qt::CaseInsensitive) != 0) {
 		displayString += " " + QString::fromLatin1("[%1]").arg(nickname);
 	}
 

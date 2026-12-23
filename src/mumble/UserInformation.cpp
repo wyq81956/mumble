@@ -93,8 +93,13 @@ void UserInformation::update(const MumbleProto::UserStats &msg) {
 	bool showcon = false;
 
 	ClientUser *cu = ClientUser::get(uiSession);
-	if (cu)
-		setWindowTitle(cu->qsName);
+	if (cu) {
+		if (!cu->qsDisplayNickname.isEmpty() && cu->qsDisplayNickname != cu->qsName) {
+			setWindowTitle(tr("User Information - Username: %1, Nickname: %2").arg(cu->qsName, cu->qsDisplayNickname));
+		} else {
+			setWindowTitle(tr("User Information - Username: %1").arg(cu->qsName));
+		}
+	}
 
 	if (msg.certificates_size() > 0) {
 		showcon = true;

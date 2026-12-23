@@ -90,7 +90,7 @@ static const int USER_CONTAINER_VERTICAL_MARGIN   = 3;
 
 TalkingUIUser::TalkingUIUser(const ClientUser &user)
 	: TalkingUIEntry(user.uiSession), m_backgroundWidget(new QWidget()),
-	  m_backgroundWidgetStyleWrapper(m_backgroundWidget), m_name(user.qsName), m_timer() {
+	  m_backgroundWidgetStyleWrapper(m_backgroundWidget), m_name(user.displayName()), m_timer() {
 	// Create background widget and its layout that we'll use to place all other
 	// components on
 	m_backgroundWidget->setProperty("selected", false);
@@ -254,11 +254,12 @@ void TalkingUIUser::setIconSize(int size) {
 }
 
 void TalkingUIUser::setDisplayString(const QString &displayString) {
+	const QString escaped = displayString.toHtmlEscaped();
 	if (Global::get().uiSession == getAssociatedUserSession()) {
 		// Display own name in bold
-		m_nameLabel->setText(QString::fromLatin1("<b>%1</b>").arg(displayString));
+		m_nameLabel->setText(QString::fromLatin1("<b>%1</b>").arg(escaped));
 	} else {
-		m_nameLabel->setText(displayString);
+		m_nameLabel->setText(QString::fromLatin1("<span>%1</span>").arg(escaped));
 	}
 }
 
@@ -335,7 +336,7 @@ void TalkingUIUser::setStatus(UserStatus status) {
 
 TalkingUIChannelListener::TalkingUIChannelListener(const ClientUser &user, const Channel &channel)
 	: TalkingUIEntry(user.uiSession), m_backgroundWidget(new QWidget()),
-	  m_backgroundWidgetStyleWrapper(m_backgroundWidget), m_channelID(channel.iId), m_name(user.qsName) {
+	  m_backgroundWidgetStyleWrapper(m_backgroundWidget), m_channelID(channel.iId), m_name(user.displayName()) {
 	// Create background widget and its layout that we'll use to place all other
 	// components on
 	m_backgroundWidget->setProperty("selected", false);
@@ -393,7 +394,7 @@ void TalkingUIChannelListener::setIconSize(int size) {
 }
 
 void TalkingUIChannelListener::setDisplayString(const QString &displayString) {
-	m_nameLabel->setText(QString::fromLatin1("<i>%1</i>").arg(displayString));
+	m_nameLabel->setText(QString::fromLatin1("<i>%1</i>").arg(displayString.toHtmlEscaped()));
 }
 
 int TalkingUIChannelListener::getAssociatedChannelID() const {

@@ -655,7 +655,7 @@ QString Log::formatClientUser(ClientUser *cu, LogColorType t, const QString &dis
 	}
 
 	if (cu) {
-		QString name = (displayName.isNull() ? cu->qsName : displayName).toHtmlEscaped();
+		QString name = (displayName.isNull() ? cu->displayName() : displayName).toHtmlEscaped();
 		if (cu->qsHash.isEmpty()) {
 			return QString::fromLatin1("<a href='clientid://id.%2/%4' class='log-user log-%1'>%3</a>")
 				.arg(className)

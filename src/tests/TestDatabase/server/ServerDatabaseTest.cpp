@@ -246,6 +246,7 @@ private slots:
 	void channelPropertyTable_general();
 	void userTable_general();
 	void userPropertyTable_general();
+	void userDisplayNicknameProperty();
 	void groupTable_general();
 	void groupMemberTable_general();
 	void aclTable_general();
@@ -887,6 +888,73 @@ void ServerDatabaseTest::userPropertyTable_general() {
 
 	QVERIFY(!table.isPropertySet(user, ::msdb::UserProperty::CertificateHash));
 	QVERIFY(!table.isPropertySet(user, ::msdb::UserProperty::kdfIterations));
+
+	MUMBLE_END_TEST_CASE
+}
+
+void ServerDatabaseTest::userDisplayNicknameProperty() {
+	MUMBLE_BEGIN_TEST_CASE
+
+	// Existing property keys are persisted as integers and must never change their numeric values.
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::Name), 0u);
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::Email), 1u);
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::Comment), 2u);
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::CertificateHash), 3u);
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::Password), 4u);
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::LastActive), 5u);
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::kdfIterations), 6u);
+	QCOMPARE(static_cast< unsigned int >(::msdb::UserProperty::DisplayNickname), 7u);
+
+	const unsigned int serverID1 = 1;
+	const unsigned int serverID2 = 2;
+	for (unsigned int serverID : { serverID1, serverID2 }) {
+		db.getServerTable().addServer(serverID);
+		::msdb::DBChannel rootChannel;
+		rootChannel.channelID = Mumble::ROOT_CHANNEL_ID;
+		rootChannel.parentID  = rootChannel.channelID;
+		rootChannel.serverID  = serverID;
+		rootChannel.name      = "Root";
+		db.getChannelTable().addChannel(rootChannel);
+	}
+
+	::msdb::UserPropertyTable &table = db.getUserPropertyTable();
+	const ::msdb::DBUser userA1(serverID1, 1);
+	const ::msdb::DBUser userB1(serverID1, 2);
+	const ::msdb::DBUser userA2(serverID2, 1); // Same numeric user ID, different server
+
+	db.getUserTable().addUser(userA1, "Alice");
+	db.getUserTable().addUser(userB1, "Bob");
+	db.getUserTable().addUser(userA2, "Carol");
+
+	table.setProperty(userA1, ::msdb::UserProperty::Comment, "existing comment");
+	table.setProperty(userA1, ::msdb::UserProperty::DisplayNickname, "Nick");
+
+	QVERIFY(table.isPropertySet(userA1, ::msdb::UserProperty::DisplayNickname));
+	QCOMPARE(table.getProperty< std::string >(userA1, ::msdb::UserProperty::DisplayNickname), std::string("Nick"));
+	// Other users and other servers (even with the same numeric user ID) are isolated.
+	QVERIFY(!table.isPropertySet(userB1, ::msdb::UserProperty::DisplayNickname));
+	QVERIFY(!table.isPropertySet(userA2, ::msdb::UserProperty::DisplayNickname));
+
+	table.setProperty(userA1, ::msdb::UserProperty::DisplayNickname, "NewNick");
+	QCOMPARE(table.getProperty< std::string >(userA1, ::msdb::UserProperty::DisplayNickname), std::string("NewNick"));
+	QCOMPARE(table.getProperty< std::string >(userA1, ::msdb::UserProperty::Comment), std::string("existing comment"));
+
+	// Clearing the nickname removes only that property.
+	table.clearProperty(userA1, ::msdb::UserProperty::DisplayNickname);
+	QVERIFY(!table.isPropertySet(userA1, ::msdb::UserProperty::DisplayNickname));
+	const std::string clearedNickname =
+		table.getProperty< std::string, false >(userA1, ::msdb::UserProperty::DisplayNickname, "");
+	QCOMPARE(clearedNickname, std::string(""));
+	QCOMPARE(table.getProperty< std::string >(userA1, ::msdb::UserProperty::Comment), std::string("existing comment"));
+
+	// Unregistering via removeUser cascades to user_properties so a reused user ID cannot inherit an old nickname.
+	table.setProperty(userA1, ::msdb::UserProperty::DisplayNickname, "ShouldNotSurvive");
+	db.getUserTable().removeUser(userA1);
+	QVERIFY(!table.isPropertySet(userA1, ::msdb::UserProperty::DisplayNickname));
+	QVERIFY(!table.isPropertySet(userA1, ::msdb::UserProperty::Comment));
+	db.getUserTable().addUser(userA1, "ReplacementUser");
+	QVERIFY(!table.isPropertySet(userA1, ::msdb::UserProperty::DisplayNickname));
+	QCOMPARE(db.getUserTable().getData(userA1).name, std::string("ReplacementUser"));
 
 	MUMBLE_END_TEST_CASE
 }

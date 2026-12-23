@@ -23,6 +23,7 @@ public:
 	unsigned int uiSession;
 	int iId;
 	QString qsName;
+	QString qsDisplayNickname;
 	QString qsComment;
 	QByteArray qbaCommentHash;
 	QString qsHash;
@@ -36,6 +37,10 @@ public:
 
 	User();
 	virtual ~User(){};
+
+	QString displayName() const {
+		return qsDisplayNickname.isEmpty() ? qsName : qsDisplayNickname;
+	}
 
 	static bool lessThan(const User *, const User *);
 };

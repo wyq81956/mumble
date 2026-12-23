@@ -143,6 +143,22 @@ currently on the server, including the user that is currently connecting.
 | `texture_hash`     | `bytes`  |
 | `priority_speaker` | `bool`   |
 | `recording`        | `bool`   |
+| `display_nickname` | `string` (field 1001) |
+
+For registered users (`user_id` set), the server always includes `display_nickname`
+explicitly, even when empty. Its presence serves as the capability marker for the
+feature. `name` remains the fixed username used for authentication, certificates
+and permissions; `display_nickname` is only a public display label (maximum 32
+Unicode code points, no control characters, line breaks or bidirectional formatting
+characters). An empty nickname falls back to displaying `name`.
+
+Only a registered user may change their own nickname, by sending a `UserState`
+message containing `session` equal to their own session and `display_nickname`
+(and no reliance on any other fields in that message, which are ignored). The
+server validates and normalizes the value, persists it in the registered user
+properties (keyed by server and user ID), and broadcasts only a server-constructed
+authoritative `UserState` update. Clients must not send `display_nickname` to
+servers that do not advertise the field.
 
 ## Server sync
 

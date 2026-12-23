@@ -75,7 +75,7 @@
          <string>Username to ban</string>
         </property>
         <property name="placeholderText">
-         <string>No nickname</string>
+         <string>No username</string>
         </property>
        </widget>
       </item>

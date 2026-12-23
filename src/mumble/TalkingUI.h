@@ -120,6 +120,8 @@ private:
 public:
 	TalkingUI(QWidget *parent = nullptr);
 
+	void updateUserDisplayName(const ClientUser *user);
+
 	void setVisible(bool visible) Q_DECL_OVERRIDE;
 	QSize sizeHint() const Q_DECL_OVERRIDE;
 	QSize minimumSizeHint() const Q_DECL_OVERRIDE;

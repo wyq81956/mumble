@@ -21,6 +21,8 @@ namespace server {
 			Password,
 			LastActive,
 			kdfIterations,
+			// Appended at the end: numeric values are stored in the database and must remain stable.
+			DisplayNickname,
 		};
 
 	} // namespace db

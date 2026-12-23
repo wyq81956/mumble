@@ -15,6 +15,8 @@
 	PROCESS(misc, DATABASE_LOCATION_KEY, qsDatabaseLocation)                        \
 	PROCESS(misc, IMAGE_DIRECTORY_KEY, qsImagePath)                                 \
 	PROCESS(misc, AUDIO_WIZARD_SHOWN_KEY, audioWizardShown)                         \
+	PROCESS(misc, PENDING_DISPLAY_NICKNAME_KEY, qsPendingDisplayNickname)           \
+	PROCESS(misc, PENDING_NICKNAME_USERNAME_KEY, qsPendingNicknameUsername)         \
 	PROCESS(misc, SERVER_PING_CONSENT_MESSAGE_VIEWED_KEY, bPingServersDialogViewed) \
 	PROCESS(misc, CRASH_EMAIL_ADDRESS_KEY, crashReportEmail)
 

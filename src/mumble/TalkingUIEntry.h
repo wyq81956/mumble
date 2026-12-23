@@ -104,6 +104,9 @@ public:
 	virtual EntryType getType() const override;
 
 	virtual QString getName() const;
+	void setName(const QString &name) {
+		m_name = name;
+	}
 
 	virtual int compare(const TalkingUIEntry &other) const override;
 

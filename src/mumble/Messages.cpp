@@ -17,6 +17,7 @@
 #include "ConnectDialog.h"
 #include "Connection.h"
 #include "Database.h"
+#include "DisplayNickname.h"
 #include "Log.h"
 #include "MainWindow.h"
 #include "MumbleConstants.h"
@@ -127,6 +128,7 @@ void MainWindow::msgServerSync(const MumbleProto::ServerSync &msg) {
 		return;
 	}
 	Global::get().uiSession = msg.session();
+	m_serverSupportsDisplayNickname = (user->iId >= 0 && user->bHasDisplayNicknameField);
 
 	// Send an initial ping and establish the UDP connection unless TCP mode is forced
 	Global::get().sh->sendPing();
@@ -348,6 +350,7 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 	}
 
 	// User just connected
+	const bool userExisted = (pDst != nullptr);
 	if (!pDst) {
 		if (!msg.has_name()) {
 			return;
@@ -365,20 +368,33 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 		if (msg.has_hash()) {
 			pmModel->setHash(pDst, u8(msg.hash()));
 		}
-
-		if (pSelf) {
-			if (pDst->cChannel == pSelf->cChannel) {
-				Global::get().l->log(
-					Log::ChannelJoinConnect,
-					tr("%1 connected and entered channel.").arg(Log::formatClientUser(pDst, Log::Source)));
-			} else {
-				Global::get().l->log(Log::UserJoin, tr("%1 connected.").arg(Log::formatClientUser(pDst, Log::Source)));
-			}
-		}
 	}
+
+	const bool wasRegistered = (pDst->iId >= 0);
 
 	if (msg.has_user_id()) {
 		pmModel->setUserId(pDst, static_cast< int >(msg.user_id()));
+	}
+
+	if (msg.has_display_nickname()) {
+		pDst->bHasDisplayNicknameField = true;
+		QString nickname;
+		if (Mumble::DisplayNickname::normalize(u8(msg.display_nickname()), nickname)) {
+			pmModel->setDisplayNickname(pDst, pDst->iId >= 0 ? nickname : QString());
+		}
+	}
+
+	if (pSelf && pDst == pSelf) {
+		m_serverSupportsDisplayNickname = (pSelf->iId >= 0 && pSelf->bHasDisplayNicknameField);
+	}
+
+	if (!userExisted && pSelf) {
+		if (pDst->cChannel == pSelf->cChannel) {
+			Global::get().l->log(Log::ChannelJoinConnect,
+								 tr("%1 connected and entered channel.").arg(Log::formatClientUser(pDst, Log::Source)));
+		} else {
+			Global::get().l->log(Log::UserJoin, tr("%1 connected.").arg(Log::formatClientUser(pDst, Log::Source)));
+		}
 	}
 
 	if (channel) {
@@ -813,6 +829,26 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 		pmModel->setCommentHash(pDst, blob(msg.comment_hash()));
 	if (msg.has_comment())
 		pmModel->setComment(pDst, u8(msg.comment()));
+
+	// Apply the staged initial nickname once on own first registration on a supporting server,
+	// only for the bound initial username and when the message carries the display nickname field.
+	if (userExisted && pSelf && pDst == pSelf && Global::get().uiSession != 0 && !wasRegistered && pDst->iId >= 0
+		&& msg.has_user_id() && msg.has_display_nickname() && m_serverSupportsDisplayNickname
+		&& pDst->bHasDisplayNicknameField) {
+		const QString pending         = Global::get().s.qsPendingDisplayNickname;
+		const QString pendingUsername = Global::get().s.qsPendingNicknameUsername;
+		if (!pending.isEmpty() && pDst->qsName == pendingUsername) {
+			if (pDst->qsDisplayNickname.isEmpty() && Global::get().sh && Global::get().sh->isConnected()) {
+				MumbleProto::UserState update;
+				update.set_session(pDst->uiSession);
+				update.set_display_nickname(u8(pending));
+				Global::get().sh->sendMessage(update);
+			}
+			Global::get().s.qsPendingDisplayNickname.clear();
+			Global::get().s.qsPendingNicknameUsername.clear();
+			Global::get().s.save();
+		}
+	}
 }
 
 /// This message is being received when a user was removed. This might be because the user disconnected or because
@@ -1008,7 +1044,7 @@ void MainWindow::msgTextMessage(const MumbleProto::TextMessage &msg) {
 	if (pSrc && pSrc->bLocalIgnore)
 		return;
 
-	const QString &plainName = pSrc ? pSrc->qsName : tr("Server", "message from");
+	const QString plainName = pSrc ? pSrc->displayName() : tr("Server", "message from");
 	const QString &name      = pSrc ? Log::formatClientUser(pSrc, Log::Source) : tr("Server", "message from");
 	bool privateMessage      = false;
 

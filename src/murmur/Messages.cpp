@@ -8,6 +8,7 @@
 #include "ChannelListenerManager.h"
 #include "ClientType.h"
 #include "Connection.h"
+#include "DisplayNickname.h"
 #include "Group.h"
 #include "Meta.h"
 #include "MumbleConstants.h"
@@ -495,6 +496,11 @@ void Server::msgAuthenticate(ServerUser *uSource, MumbleProto::Authenticate &msg
 			mpus.set_comment(u8(uSource->qsComment));
 		}
 	}
+	loadDisplayNickname(*uSource);
+	if (uSource->iId >= 0) {
+		// Explicitly sent even when empty: clients use field presence as capability marker.
+		mpus.set_display_nickname(u8(uSource->qsDisplayNickname));
+	}
 	if (!uSource->qsHash.isEmpty())
 		mpus.set_hash(u8(uSource->qsHash));
 
@@ -521,8 +527,10 @@ void Server::msgAuthenticate(ServerUser *uSource, MumbleProto::Authenticate &msg
 		mpus.Clear();
 		mpus.set_session(u->uiSession);
 		mpus.set_name(u8(u->qsName));
-		if (u->iId >= 0)
+		if (u->iId >= 0) {
 			mpus.set_user_id(static_cast< unsigned int >(u->iId));
+			mpus.set_display_nickname(u8(u->qsDisplayNickname));
+		}
 		if (uSource->m_version >= Version::fromComponents(1, 2, 2)) {
 			if (!u->qbaTextureHash.isEmpty())
 				mpus.set_texture_hash(blob(u->qbaTextureHash));
@@ -793,6 +801,55 @@ void Server::msgUserState(ServerUser *uSource, MumbleProto::UserState &msg) {
 	ZoneScoped;
 
 	MSG_SETUP(ServerUser::Authenticated);
+
+	if (msg.has_display_nickname()) {
+		// Handle display nickname updates strictly independently and return immediately so
+		// mixed messages cannot modify other users or bypass the regular checks below.
+		if (!msg.has_session() || msg.session() != uSource->uiSession) {
+			PERM_DENIED_TYPE(Permission);
+			return;
+		}
+
+		RATELIMIT(uSource);
+
+		if (uSource->iId <= 0) {
+			MumbleProto::PermissionDenied mppd;
+			mppd.set_type(MumbleProto::PermissionDenied_DenyType_Text);
+			mppd.set_reason("Only registered users can change their display nickname");
+			sendMessage(uSource, mppd);
+			return;
+		}
+
+		QString nickname;
+		if (!Mumble::DisplayNickname::fromUtf8(msg.display_nickname(), nickname)) {
+			MumbleProto::PermissionDenied mppd;
+			mppd.set_type(MumbleProto::PermissionDenied_DenyType_Text);
+			mppd.set_reason(
+				"Invalid display nickname (max 32 Unicode code points; no control characters, line breaks, or bidirectional formatting)");
+			sendMessage(uSource, mppd);
+			return;
+		}
+
+		if (!setDisplayNickname(*uSource, nickname)) {
+			MumbleProto::PermissionDenied mppd;
+			mppd.set_type(MumbleProto::PermissionDenied_DenyType_Text);
+			mppd.set_reason("Failed to store display nickname");
+			sendMessage(uSource, mppd);
+			return;
+		}
+
+		// Broadcast only server-constructed authoritative state, never the client's message.
+		MumbleProto::UserState authoritative;
+		authoritative.set_session(uSource->uiSession);
+		authoritative.set_actor(uSource->uiSession);
+		authoritative.set_user_id(static_cast< unsigned int >(uSource->iId));
+		authoritative.set_display_nickname(u8(uSource->qsDisplayNickname));
+		sendAll(authoritative);
+
+		emit userStateChanged(uSource);
+		return;
+	}
+
 	VICTIM_SETUP;
 
 	Channel *root = qhChannels.value(0);
@@ -813,6 +870,7 @@ void Server::msgUserState(ServerUser *uSource, MumbleProto::UserState &msg) {
 	msg.clear_comment_hash();
 	msg.clear_texture_hash();
 	msg.clear_hash();
+	msg.clear_display_nickname();
 
 	if (msg.has_name()) {
 		PERM_DENIED_TYPE(UserName);
@@ -1202,6 +1260,8 @@ void Server::msgUserState(ServerUser *uSource, MumbleProto::UserState &msg) {
 		if (registerUser(*pDstServerUser)) {
 			assert(pDstServerUser->iId >= 0);
 			msg.set_user_id(static_cast< unsigned int >(pDstServerUser->iId));
+			loadDisplayNickname(*pDstServerUser);
+			msg.set_display_nickname(u8(pDstServerUser->qsDisplayNickname));
 			bDstAclChanged = true;
 		} else {
 			// Registration failed

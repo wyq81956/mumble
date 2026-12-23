@@ -365,7 +365,7 @@ TalkingUIUser *TalkingUI::findOrAddUser(const ClientUser *user) {
 		// We also verify whether the name for that user matches up (if it is contained in m_entries) in case
 		// a user didn't get removed from the map but its ID got reused by a new client.
 
-		nameMatches = oldUserEntry->getName() == user->qsName;
+		nameMatches = oldUserEntry->getName() == user->displayName();
 
 		if (!nameMatches) {
 			// Hide and remove the stale user
@@ -869,6 +869,17 @@ void TalkingUI::on_muteDeafStateChanged() {
 	if (user) {
 		// Update icons for local user only
 		updateStatusIcons(user);
+	}
+}
+
+void TalkingUI::updateUserDisplayName(const ClientUser *user) {
+	if (!user) {
+		return;
+	}
+
+	if (TalkingUIUser *userEntry = findUser(user->uiSession)) {
+		userEntry->setName(user->displayName());
+		userEntry->setDisplayString(UserModel::createDisplayString(*user, false, nullptr));
 	}
 }
 

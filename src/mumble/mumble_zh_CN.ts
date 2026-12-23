@@ -1882,12 +1882,8 @@ This value allows you to set the maximum number of users allowed in the channel.
         <translation>首次音频设置</translation>
     </message>
     <message>
-        <source>Choose a nickname, speak to check the input level, then play a test sound.</source>
-        <translation>填写昵称，对着麦克风说话，确认音量条有变化，再播放测试音检查扬声器。</translation>
-    </message>
-    <message>
-        <source>Nickname</source>
-        <translation>昵称</translation>
+        <source>Check your microphone and talk key, speak to see the input level, then play a test sound.</source>
+        <translation>检查麦克风和发言按键，说话确认音量条变化，再播放测试音检查扬声器。</translation>
     </message>
     <message>
         <source>No device available</source>
@@ -2484,8 +2480,8 @@ Speak loudly, as when you are annoyed or excited. Decrease the volume in the sou
         <translation>您在找谁？</translation>
     </message>
     <message>
-        <source>No nickname</source>
-        <translation>无昵称</translation>
+        <source>No username</source>
+        <translation>无用户名</translation>
     </message>
     <message>
         <source>IP address</source>
@@ -5111,11 +5107,11 @@ The setting only applies for new messages, the already shown ones will retain th
     </message>
     <message>
         <source>Hide the username for each user if they have a nickname.</source>
-        <translation>如果有昵称则隐藏用户名。</translation>
+        <translation>如果设置了本地备注，则隐藏用户名，仅显示本地备注。</translation>
     </message>
     <message>
         <source>Show nicknames only</source>
-        <translation>仅显示昵称</translation>
+        <translation>仅显示本地备注</translation>
     </message>
     <message>
         <source>Channel Hierarchy String</source>
@@ -5348,6 +5344,26 @@ The setting only applies for new messages, the already shown ones will retain th
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>Change nickname...</source>
+        <translation>修改昵称…</translation>
+    </message>
+    <message>
+        <source>Change your public display nickname on this server</source>
+        <translation>修改你在本服务器的公开显示昵称</translation>
+    </message>
+    <message>
+        <source>Not connected to a server.</source>
+        <translation>未连接到服务器。</translation>
+    </message>
+    <message>
+        <source>Only registered users can change their nickname. Register on the server first.</source>
+        <translation>仅已注册用户可修改昵称，请先注册。</translation>
+    </message>
+    <message>
+        <source>This server does not support display nicknames.</source>
+        <translation>当前服务器不支持昵称功能（服务器版本过旧）。</translation>
+    </message>
     <message>
         <source>Root</source>
         <translation>Root</translation>
@@ -6793,11 +6809,11 @@ the channel&apos;s context menu.</source>
     </message>
     <message>
         <source>Set a local nickname</source>
-        <translation>设置本地昵称</translation>
+        <translation>设置本地备注（仅自己可见）</translation>
     </message>
     <message>
         <source>Sets a local nickname for another user.</source>
-        <translation>为另一名用户设置本地昵称。</translation>
+        <translation>为另一名用户设置本地备注（仅自己可见，不影响公开昵称）。</translation>
     </message>
     <message>
         <source>Directory %1 does not exist.
@@ -7119,7 +7135,7 @@ the channel&apos;s context menu.</source>
     </message>
     <message>
         <source>Set Ni&amp;ckname...</source>
-        <translation>设置昵称(&amp;C)...</translation>
+        <translation>设置本地备注(&amp;C)...</translation>
     </message>
     <message>
         <source>L&amp;ink</source>
@@ -8908,7 +8924,7 @@ To upgrade these files to their latest versions, click the button below.</source
     </message>
     <message>
         <source>Local Nickname Adjustment...</source>
-        <translation>本地昵称调整...</translation>
+        <translation>本地备注调整...</translation>
     </message>
     <message>
         <source>&lt;b&gt;Blocked URL scheme &quot;%1&quot;&lt;/b&gt;</source>
@@ -9740,6 +9756,14 @@ An access token is a text string, which can be used as a password for very simpl
         <translation>用户信息</translation>
     </message>
     <message>
+        <source>User Information - Username: %1</source>
+        <translation>用户信息 - 用户名：%1</translation>
+    </message>
+    <message>
+        <source>User Information - Username: %1, Nickname: %2</source>
+        <translation>用户信息 - 用户名：%1，昵称：%2</translation>
+    </message>
+    <message>
         <source>Connection Information</source>
         <translation>连接信息</translation>
     </message>
@@ -9926,8 +9950,8 @@ An access token is a text string, which can be used as a password for very simpl
 <context>
     <name>UserListModel</name>
     <message>
-        <source>Nick</source>
-        <translation>昵称</translation>
+        <source>Username</source>
+        <translation>用户名</translation>
     </message>
     <message>
         <source>Inactive days</source>
@@ -9954,23 +9978,35 @@ An access token is a text string, which can be used as a password for very simpl
     <name>UserLocalNicknameDialog</name>
     <message>
         <source>Local nickname for other users</source>
-        <translation>其他用户本地昵称</translation>
+        <translation>其他用户的本地备注</translation>
     </message>
     <message>
         <source>&lt;b&gt;Adjust the nickname of other users locally&lt;/b&gt;&lt;br /&gt;</source>
-        <translation>&lt;b&gt;在本地调整其他用户的昵称&lt;/b&gt;&lt;br /&gt;</translation>
+        <translation>&lt;b&gt;在本地调整其他用户的备注（仅自己可见，与服务器公开昵称无关）&lt;/b&gt;&lt;br /&gt;</translation>
     </message>
     <message>
         <source>User nickname</source>
-        <translation>用户昵称</translation>
+        <translation>本地备注</translation>
     </message>
     <message>
         <source>Adjusting local nickname for %1</source>
-        <translation>调整 %1 的本地昵称</translation>
+        <translation>调整 %1 的本地备注</translation>
     </message>
 </context>
 <context>
     <name>UserModel</name>
+    <message>
+        <source>Username: %1</source>
+        <translation>用户名：%1</translation>
+    </message>
+    <message>
+        <source>Nickname: %1</source>
+        <translation>昵称：%1</translation>
+    </message>
+    <message>
+        <source>Local nickname: %1</source>
+        <translation>本地备注：%1</translation>
+    </message>
     <message>
         <source>This is a user connected to the server. The icon to the left of the user indicates whether or not they are talking:</source>
         <translation>这是一名已连接到服务器的用户。用户左侧的图标表明他们是否正在说话：</translation>
@@ -10442,6 +10478,45 @@ Please contact your server administrator for further information.</source>
     <message>
         <source>Push to talk</source>
         <translation>按键发言</translation>
+    </message>
+</context>
+<context>
+    <name>DisplayNicknameDialog</name>
+    <message>
+        <source>Set username and nickname</source>
+        <translation>设置用户名和昵称</translation>
+    </message>
+    <message>
+        <source>Change nickname</source>
+        <translation>修改昵称</translation>
+    </message>
+    <message>
+        <source>Choose a username and an optional public nickname. The nickname becomes public after registration and can be left empty. Your username is fixed after registration.</source>
+        <translation>设置用户名和昵称，用户名在注册后固定。</translation>
+    </message>
+    <message>
+        <source>Change your public display nickname on this server. Your username cannot be changed.</source>
+        <translation>修改本服务器的昵称，用户名不可更改。</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>用户名</translation>
+    </message>
+    <message>
+        <source>Nickname</source>
+        <translation>昵称</translation>
+    </message>
+    <message>
+        <source>Same as username if left empty</source>
+        <translation>不写的话就和用户名一样</translation>
+    </message>
+    <message>
+        <source>If left empty, your username is shown. Your local remarks for other users are separate and unaffected.</source>
+        <translation>昵称公开可见，不影响本地备注。</translation>
+    </message>
+    <message>
+        <source>Nickname must be at most 32 characters and must not contain control characters, line breaks, or bidirectional formatting characters.</source>
+        <translation>昵称最多 32 个字符，不能包含控制字符、换行或双向排版符。</translation>
     </message>
 </context>
 </TS>

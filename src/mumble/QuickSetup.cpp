@@ -16,7 +16,6 @@
 #include <QFormLayout>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QLineEdit>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QRadioButton>
@@ -30,15 +29,14 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 	dialog.setMinimumWidth(440);
 	auto *layout = new QVBoxLayout(&dialog);
 	layout->setSpacing(14);
-	auto *intro = new QLabel(tr("Choose a nickname, speak to check the input level, then play a test sound."));
+	auto *intro = new QLabel(
+		tr("Check your microphone and talk key, speak to see the input level, then play a test sound."));
 	intro->setWordWrap(true);
 	layout->addWidget(intro);
 
 	auto *form = new QFormLayout();
 	form->setFieldGrowthPolicy(QFormLayout::AllNonFixedFieldsGrow);
 	layout->addLayout(form);
-	auto *nickname = new QLineEdit(settings.qsUsername);
-	form->addRow(tr("Nickname"), nickname);
 
 	AudioInputRegistrar *input =
 		AudioInputRegistrar::qmNew ? AudioInputRegistrar::qmNew->value(AudioInputRegistrar::current) : nullptr;
@@ -144,7 +142,7 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 		}
 		bind->setText(names.isEmpty() ? tr("Set talk key")
 									  : tr("Change key (%1)").arg(names.join(QLatin1String(" + "))));
-		finish->setEnabled(!nickname->text().trimmed().isEmpty() && (!push->isChecked() || !keys.isEmpty()));
+		finish->setEnabled(!push->isChecked() || !keys.isEmpty());
 	};
 	connect(bind, &QPushButton::clicked, &dialog, [&]() {
 		GlobalShortcutButtons capture(&dialog);
@@ -157,15 +155,12 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 		}
 	});
 	connect(push, &QRadioButton::toggled, &dialog, refresh);
-	connect(nickname, &QLineEdit::textChanged, &dialog, refresh);
 	connect(actions, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
 	connect(actions, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
 	refresh();
 	dialog.adjustSize();
 	Mumble::Screen::centerOnScreen(dialog);
-	nickname->setFocus();
 	if (dialog.exec() == QDialog::Accepted) {
-		settings.qsUsername = nickname->text().simplified();
 		if (push->isChecked()) {
 			applyPushToTalkShortcut(keys);
 		}

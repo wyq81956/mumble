@@ -415,6 +415,8 @@ public:
 	QByteArray getTexture(int userID);
 	bool setComment(ServerUser &user, const QString &comment);
 	void loadComment(ServerUser &user);
+	bool setDisplayNickname(ServerUser &user, const QString &nickname);
+	void loadDisplayNickname(ServerUser &user);
 
 	void addChannelListener(const ServerUser &user, const Channel &channel);
 	void setChannelListenerVolume(const ServerUser &user, const Channel &channel, float volume);

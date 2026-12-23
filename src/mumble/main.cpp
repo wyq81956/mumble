@@ -12,6 +12,7 @@
 #include "Cert.h"
 #include "Database.h"
 #include "DeveloperConsole.h"
+#include "DisplayNicknameDialog.h"
 #ifdef Q_OS_WIN
 #	include "GlobalShortcut_win.h"
 #endif
@@ -805,6 +806,19 @@ int main(int argc, char **argv) {
 
 	Mumble::Translations::LifetimeGuard translationGuard =
 		Mumble::Translations::installTranslators(settingsLocale, a, extraTranslationDirs);
+
+	if (!options.startHiddenInTray && !Global::get().s.audioWizardShown
+		&& Global::get().s.qsUsername.trimmed().isEmpty()) {
+		Settings &settings = Global::get().s;
+		DisplayNicknameDialog dialog(DisplayNicknameDialog::InitialIdentity, settings.qsUsername, QString(), nullptr);
+		if (dialog.exec() != QDialog::Accepted) {
+			return 0;
+		}
+		settings.qsUsername                = dialog.username();
+		settings.qsPendingDisplayNickname  = dialog.nickname();
+		settings.qsPendingNicknameUsername = settings.qsUsername;
+		settings.save();
+	}
 
 	// Initialize proxy settings
 	NetworkConfig::SetupProxy();

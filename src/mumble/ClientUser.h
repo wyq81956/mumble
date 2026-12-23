@@ -28,6 +28,8 @@ public:
 	bool bLocalIgnore;
 	bool bLocalIgnoreTTS;
 	bool bLocalMute;
+	// Set when a UserState for this user carried the explicit display_nickname field.
+	bool bHasDisplayNicknameField = false;
 	// Whether or not the user's effective output is inaudible due to volume settings, positional audio etc.
 	bool volumeMute;
 

@@ -10,6 +10,7 @@
 #include "ClientType.h"
 #include "Connection.h"
 #include "DBState.h"
+#include "DisplayNickname.h"
 #include "EnvUtils.h"
 #include "Group.h"
 #include "HTMLFilter.h"
@@ -52,6 +53,7 @@
 #include <algorithm>
 #include <cassert>
 #include <chrono>
+#include <exception>
 #include <functional>
 #include <limits>
 #include <optional>
@@ -2145,9 +2147,11 @@ bool Server::unregisterUser(int id) {
 			// value of -1. This is not ideal, but given it has seemingly worked for this long, it is not likely to
 			// start breaking now.
 			mpus.set_user_id(static_cast< unsigned int >(-1));
+			mpus.set_display_nickname(u8(QString()));
 			sendAll(mpus);
 
 			u->iId = -1;
+			u->qsDisplayNickname.clear();
 			break;
 		}
 	}
@@ -2992,6 +2996,48 @@ void Server::loadComment(ServerUser &user) {
 	}
 
 	hashAssign(user.qsComment, user.qbaCommentHash, comment);
+}
+
+bool Server::setDisplayNickname(ServerUser &user, const QString &nickname) {
+	if (user.iId <= 0) {
+		return false;
+	}
+
+	try {
+		if (!m_dbWrapper.registeredUserExists(iServerNum, static_cast< unsigned int >(user.iId))) {
+			return false;
+		}
+		m_dbWrapper.storeUserProperty(iServerNum, static_cast< unsigned int >(user.iId),
+									  ::mumble::server::db::UserProperty::DisplayNickname, u8(nickname));
+	} catch (const std::exception &e) {
+		qWarning("Failed to store display nickname for user %d: %s", user.iId, e.what());
+		return false;
+	}
+
+	user.qsDisplayNickname = nickname;
+	return true;
+}
+
+void Server::loadDisplayNickname(ServerUser &user) {
+	user.qsDisplayNickname.clear();
+
+	if (user.iId <= 0) {
+		return;
+	}
+
+	try {
+		if (!m_dbWrapper.registeredUserExists(iServerNum, static_cast< unsigned int >(user.iId))) {
+			return;
+		}
+		const QString stored = u8(m_dbWrapper.getUserProperty(
+			iServerNum, static_cast< unsigned int >(user.iId), ::mumble::server::db::UserProperty::DisplayNickname));
+		QString normalized;
+		if (Mumble::DisplayNickname::normalize(stored, normalized)) {
+			user.qsDisplayNickname = normalized;
+		}
+	} catch (const std::exception &e) {
+		qWarning("Failed to load display nickname for user %d: %s", user.iId, e.what());
+	}
 }
 
 void Server::addChannelListener(const ServerUser &user, const Channel &channel) {

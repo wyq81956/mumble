@@ -269,9 +269,9 @@ void LCD::updateUserView() {
 		}
 
 		for (User *p : me->cChannel->qlUsers) {
+			qmNameCache.insert(p->uiSession, p->displayName());
 			if (!qmNew.contains(p->uiSession)) {
 				qmNew.insert(p->uiSession, Timer());
-				qmNameCache.insert(p->uiSession, p->qsName);
 				qmOld.remove(p->uiSession);
 			}
 		}
@@ -321,10 +321,10 @@ void LCD::updateUserView() {
 				}
 				if (bTalk) {
 					alert = true;
-					entries << ListEntry(p->qsName, true, (p->cChannel != me->cChannel));
+					entries << ListEntry(p->displayName(), true, (p->cChannel != me->cChannel));
 				} else if (c == me->cChannel) {
 					if (qmNew.value(p->uiSession).elapsed() < std::chrono::seconds(3)) {
-						entries << ListEntry(QLatin1String("+") + p->qsName, false, false);
+						entries << ListEntry(QLatin1String("+") + p->displayName(), false, false);
 						hasnew = true;
 					}
 				}
