@@ -24,6 +24,7 @@
 #include "NetworkConfig.h"
 #include "GlobalShortcut.h"
 #include "GlobalShortcutTypes.h"
+#include "HoshiClientVersion.h"
 #ifdef USE_OVERLAY
 #	include "OverlayClient.h"
 #endif
@@ -586,7 +587,7 @@ void MainWindow::setupGui() {
 }
 
 void MainWindow::updateWindowTitle() {
-	QString title = QStringLiteral("Mumble_Hoshi定制版");
+	QString title = hoshi::hoshiClientTitle();
 
 	if (!Global::get().windowTitlePostfix.isEmpty()) {
 		title += QString::fromLatin1(" | %1").arg(Global::get().windowTitlePostfix);
