@@ -200,9 +200,14 @@ void OverlayUser::updateLayout() {
 void OverlayUser::updateUser() {
 	const double scaleFactor = uiSize * os->fZoom;
 
-	if (os->bUserName && (qgpiName[0]->pixmap().isNull() || (cuUser && (qsName != cuUser->displayName())))) {
-		if (cuUser)
-			qsName = cuUser->displayName();
+	QString name = qsName;
+	if (cuUser) {
+		const QString localNickname = cuUser->getLocalNickname();
+		name                        = localNickname.isEmpty() ? cuUser->displayName() : localNickname;
+	}
+
+	if (os->bUserName && (qgpiName[0]->pixmap().isNull() || qsName != name)) {
+		qsName = name;
 
 		OverlayTextLine tl(qsName, os->qfUserName);
 		for (std::size_t i = 0; i < qgpiName.size(); ++i) {
