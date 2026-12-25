@@ -116,8 +116,8 @@ struct OverlaySettings {
 
 	QString qsStyle = {};
 
-	OverlayShow osShow = HomeChannel;
-	bool bAlwaysSelf   = true;
+	OverlayShow osShow = Talking;
+	bool bAlwaysSelf   = false;
 	// Time in seconds for a user to stay active after talking
 	int uiActiveTime   = 5;
 	OverlaySort osSort = Alphabetical;
