@@ -33,7 +33,6 @@ class BanEditor;
 class UserEdit;
 class ServerHandler;
 class GlobalShortcut;
-class TextToSpeech;
 class UserModel;
 class Tokens;
 class Channel;
@@ -109,7 +108,6 @@ public:
 	GlobalShortcut *gsSelfComment, *gsServerTexture, *gsServerTextureRemove;
 	GlobalShortcut *gsSelfRegister, *gsAudioStats;
 	GlobalShortcut *gsConfigDialog, *gsAudioWizard, *gsConfigCert;
-	GlobalShortcut *gsAudioTTS;
 	GlobalShortcut *gsHelpAbout, *gsHelpAboutQt;
 	GlobalShortcut *gsTogglePositionalAudio;
 	GlobalShortcut *gsMoveBack;
@@ -142,7 +140,6 @@ public:
 
 	QPoint qpContextPosition;
 
-	void recheckTTS();
 	void msgBox(QString msg);
 	void setOnTop(bool top);
 	void setShowDockTitleBars(bool doShow);
@@ -268,7 +265,6 @@ public slots:
 	void on_qaSelfPrioritySpeaker_triggered();
 	void on_qaUserPrioritySpeaker_triggered();
 	void on_qaUserLocalIgnore_triggered();
-	void on_qaUserLocalIgnoreTTS_triggered();
 	void on_qaUserLocalMute_triggered();
 	void on_qaUserLocalNickname_triggered();
 	void on_qaUserTextMessage_triggered();
@@ -296,7 +292,6 @@ public slots:
 	void on_qaAudioMute_triggered();
 	void on_qaAudioDeaf_triggered();
 	void on_qaRecording_triggered();
-	void on_qaAudioTTS_triggered();
 	void on_qaAudioUnlink_triggered();
 	void on_qaAudioStats_triggered();
 	void on_qaConfigDialog_triggered();
@@ -353,7 +348,6 @@ public slots:
 	void on_gsConfigDialog_triggered(bool, QVariant);
 	void on_gsAudioWizard_triggered(bool, QVariant);
 	void on_gsConfigCert_triggered(bool, QVariant);
-	void on_gsAudioTTS_triggered(bool, QVariant);
 	void on_gsHelpAbout_triggered(bool, QVariant);
 	void on_gsHelpAboutQt_triggered(bool, QVariant);
 	void on_gsTogglePositionalAudio_triggered(bool, QVariant);
@@ -477,7 +471,6 @@ public:
 	void openConfigDialog();
 	void openAudioWizardDialog();
 	void openCertWizardDialog();
-	void enableAudioTTS(bool enable);
 	void openAboutDialog();
 	void openAboutQtDialog();
 	void enablePositionalAudio(bool enable);

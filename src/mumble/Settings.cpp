@@ -8,6 +8,7 @@
 #include "Cert.h"
 #include "EnumStringConversions.h"
 #include "EnvUtils.h"
+#include "GlobalShortcutTypes.h"
 #include "JSONSerialization.h"
 #include "Log.h"
 #include "QtUtils.h"
@@ -906,14 +907,6 @@ void Settings::legacyLoad(const QString &path) {
 	LOAD(iPortAudioInput, "portaudio/input");
 	LOAD(iPortAudioOutput, "portaudio/output");
 
-	LOAD(bTTS, "tts/enable");
-	LOAD(iTTSVolume, "tts/volume");
-	LOAD(iTTSThreshold, "tts/threshold");
-	LOAD(bTTSMessageReadBack, "tts/readback");
-	LOAD(bTTSNoScope, "tts/noscope");
-	LOAD(bTTSNoAuthor, "tts/noauthor");
-	LOAD(qsTTSLanguage, "tts/language");
-
 	// Network settings
 	LOAD(bTCPCompat, "net/tcponly");
 	LOAD(bQoS, "net/qos");
@@ -1069,7 +1062,8 @@ void Settings::legacyLoad(const QString &path) {
 		LOAD(s.qlButtons, "keys");
 		LOAD(s.bSuppress, "suppress");
 		s.qvData = settings_ptr->value(QLatin1String("data"));
-		if (s.iIndex >= -1)
+		// Index 40 belonged to the removed TTS shortcut; ignore its stored bindings.
+		if (s.iIndex >= -1 && s.iIndex != GlobalShortcutType::AudioTTS)
 			qlShortcuts << s;
 	}
 	settings_ptr->endArray();
@@ -1080,6 +1074,9 @@ void Settings::legacyLoad(const QString &path) {
 		LOAD(qmMessages[it.key()], "log");
 	}
 	settings_ptr->endArray();
+	for (auto it = qmMessages.begin(); it != qmMessages.end(); ++it) {
+		it.value() &= ~Settings::LegacyLogTTSMask;
+	}
 
 	settings_ptr->beginReadArray(QLatin1String("messagesounds"));
 	for (QMap< int, QString >::const_iterator it = qmMessageSounds.constBegin(); it != qmMessageSounds.constEnd();

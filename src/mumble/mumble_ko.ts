@@ -2128,14 +2128,6 @@ Mumble은 지속해서 개발 중이며 개발팀은 대부분의 유저에게 �
         <translation>알림 설정</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>음성합성을 사용하여 알림과 메시지를 읽습니다.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>음성합성을 비활성화하고 사운드를 사용합니다.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble은 지속해서 개발 중이며 개발팀은 대부분의 유저에게 �
     <message>
         <source>Use high contrast graphics</source>
         <translation>고대비 그래픽 사용</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>커스텀 음성합성 설정을 유지합니다.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3094,10 +3082,6 @@ Are you sure you wish to replace your certificate?
     <message>
         <source>Deafened (self)</source>
         <translation>오디오 음소거됨 (자신)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>로컬 무시 (음성합성)</translation>
     </message>
 </context>
 <context>
@@ -4232,26 +4216,6 @@ This field describes the size of an LCD device. The size is given either in pixe
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>%1의 링크</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>%1의 FTP 링크</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>플레이어 링크</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>채널 링크</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 링크</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>서버 연결됨</translation>
     </message>
@@ -4319,10 +4283,6 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>%1 이벤트의 팝업 알림 전환</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>%1 이벤트의 음성합성 전환</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>%1 이벤트의 사운드 알림을 전환하려면 여기를 클릭</translation>
     </message>
@@ -4352,12 +4312,7 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>%1 이벤트의 경우 사운드 알림에 사용되는 사운드 파일의 경로입니다.&lt;br /&gt;한 번 클릭하여 재생&lt;br /&gt;두 번 클릭하여 변경&lt;br /&gt;이러한 이벤트의 사운드 알림이 활성화되어있지 않으면 이 필드가 아무런 영향도 미치지 않습니다.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>%1 이벤트의 음성합성을 전환하려면 여기를 클릭하세요.&lt;br /&gt;Mumble이 음성합성을 사용하여 %1 이벤트를 읽어줍니다. 음성합성은 사운드 파일에 적용되지 않는 이벤트 내용을 읽을 수 있습니다. 음성합성과 사운드 파일을 동시에 사용할 수 없습니다.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>%1 이벤트의 사운드 알림을 전환하려면 여기를 클릭하세요.&lt;br /&gt;Mumble은 %1 이벤트의 미리 정의한 사운드 파일을 사용합니다. 사운드 파일과 음성합성은 동시에 사용할 수 없습니다.</translation>
     </message>
@@ -4378,40 +4333,12 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>알림</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>음성합성</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>사운드 파일</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>경로</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>음성합성</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>음성합성 엔진의 볼륨</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;음성 합성에 사용되는 볼륨입니다.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>길이 임계값</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>음성합성 엔진의 메시지 길이 임계값</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;음성합성 엔진에 사용되는 길이 임계값입니다.&lt;/b&gt;&lt;br /&gt;이 제한보다 긴 메시지는 전체 길이로 읽지 않습니다.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4424,14 +4351,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Only accept whispers from friends</source>
         <translation>친구의 귓속말만 받기</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>활성화된 경우 보내는 텍스트 메시지를 음성합성으로 읽기</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>자신의 메시지 읽기</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4452,22 +4371,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Highlight</source>
         <translation>강조</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>활성화된 경우 음성합성은 메시지 범위를 지시하지 않습니다.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>메시지 범위 생략</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>활성화된 경우 음성합성은 메시지 작성자를 포함하지 않습니다.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>메시지 작성자 생략</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4522,14 +4425,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>%1 이벤트의 메시지 제한 동작 전환 </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>텍스트 음성 변환을 사용하려면 클릭</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>텍스트 음성 변환 사용</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>%1 이벤트에 대한 제한을 전환하려면 여기를 클릭하십시오.&lt;br /&gt;선택하면, 서버의 사용자 수가 설정된 임계값을 초과할 때 이 이벤트 유형에 대한 알림이 재생되지 않습니다.</translation>
     </message>
@@ -4548,10 +4443,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source> dB</source>
         <translation type="unfinished"> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4586,14 +4477,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>키를 사용하여 메시지 유형을 탐색합니다. 왼쪽 및 오른쪽 키를 사용하여 단일 메시지 유형에 대한 알림 가능성을 탐색합니다.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4616,10 +4499,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>가격 확인을위한 하이라이트 창 확인란</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>확인을 보는 방법에 대한 메시지 읽기</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5425,10 +5304,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>%1 유저의 댓글 보기</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>%1 채널의 메시지</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>연결되었습니다.</translation>
     </message>
@@ -5589,10 +5464,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>(나) %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>%1에게 메시지</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>정말 %1 유저의 댓글을 초기화하시겠습니까?</translation>
     </message>
@@ -5607,10 +5478,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Sending message to channel %1</source>
         <translation>%1 채널에게 메시지 보내는 중</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>%1 목록에게 메시지</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5898,18 +5765,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>나의 오디오를 음소거하거나 해제합니다. 오디오 음소거가 되면 아무 소리도 들리지 않습니다. 자신의 오디오 음소거가 되면 마이크 음소거도 됩니다.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>음성합성(&amp;T)</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>음성합성 전환</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>음성합성 엔진을 활성화 또는 비활성화합니다. 구성 대화 상자에서 음성합성에 활성화된 메시지만 말해줍니다.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6403,10 +6258,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>%1이(가) 채널에서 퇴장되고 연결이 끊어졌습니다.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>%1의 메시지</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>유저를 이동하지 않도록 유저 드래그가 &quot;아무것도 안 함&quot;으로 설정되어 있습니다.</translation>
     </message>
@@ -6639,14 +6490,6 @@ the channel&apos;s context menu.</source>
     <message>
         <source>Activity log</source>
         <translation>활동 로그</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>유저의 텍스트 채팅 메시지의 음성합성을 로컬에서 비활성화합니다.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>유저의 모든 텍스트 메시지의 음성합성 기능을 자동으로 비활성화합니다.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6938,15 +6781,6 @@ the channel&apos;s context menu.</source>
         <translation>이는 인증서 마법사 대화 상자를 엽니 다</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>이 텍스트를 활성화 / 비활성화</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation type="unfinished"></translation>
@@ -7120,10 +6954,6 @@ the channel&apos;s context menu.</source>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>미국 사용자를 현재 채널로 이동합니다.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8531,10 +8361,6 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>메시지 무시</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>음성합성 비활성화</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>%2에 인증서가 없기 때문에 &quot;%1&quot;을(를) 영구적으로 저장할 수 없으며 다시 시작할 때 손실됩니다.</translation>
     </message>
@@ -8569,10 +8395,6 @@ To upgrade these files to their latest versions, click the button below.</source
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>모든 이벤트의 사운드 알림을 전환하려면 여기를 클릭하세요</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>모든 이벤트의 음성합성 전환</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

@@ -220,11 +220,7 @@ Database::Database(const QString &dbname) {
 	execQueryAndLogFailure(query,
 						   QLatin1String("CREATE UNIQUE INDEX IF NOT EXISTS `ignored_hash` ON `ignored`(`hash`)"));
 
-	execQueryAndLogFailure(
-		query, QLatin1String(
-				   "CREATE TABLE IF NOT EXISTS `ignored_tts` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `hash` TEXT)"));
-	execQueryAndLogFailure(
-		query, QLatin1String("CREATE UNIQUE INDEX IF NOT EXISTS `ignored_tts_hash` ON `ignored_tts`(`hash`)"));
+	// Existing ignored_tts tables from older versions are left untouched in place.
 
 	execQueryAndLogFailure(
 		query,
@@ -370,26 +366,6 @@ void Database::setLocalIgnored(const QString &hash, bool ignored) {
 		query.prepare(QLatin1String("INSERT INTO `ignored` (`hash`) VALUES (?)"));
 	else
 		query.prepare(QLatin1String("DELETE FROM `ignored` WHERE `hash` = ?"));
-	query.addBindValue(hash);
-	execQueryAndLogFailure(query);
-}
-
-bool Database::isLocalIgnoredTTS(const QString &hash) {
-	QSqlQuery query(db);
-
-	query.prepare(QLatin1String("SELECT `hash` FROM `ignored_tts` WHERE `hash` = ?"));
-	query.addBindValue(hash);
-	execQueryAndLogFailure(query);
-	return query.next();
-}
-
-void Database::setLocalIgnoredTTS(const QString &hash, bool ignoredTTS) {
-	QSqlQuery query(db);
-
-	if (ignoredTTS)
-		query.prepare(QLatin1String("INSERT INTO `ignored_tts` (`hash`) VALUES (?)"));
-	else
-		query.prepare(QLatin1String("DELETE FROM `ignored_tts` WHERE `hash` = ?"));
 	query.addBindValue(hash);
 	execQueryAndLogFailure(query);
 }
@@ -667,6 +643,11 @@ QList< Shortcut > Database::getShortcuts(const QByteArray &digest) {
 			sc.iIndex = GlobalShortcutType::Whisper_Shout;
 		} else {
 			sc.iIndex = type.toInt();
+		}
+
+		// Ignore stored bindings for the removed TTS shortcut slot (40).
+		if (sc.iIndex == GlobalShortcutType::AudioTTS) {
+			continue;
 		}
 
 		QByteArray a = query.value(1).toByteArray();

@@ -2123,14 +2123,6 @@ Mumble 尚在持續開發中，開發人員希望知道使用者的需求。Mumb
         <translation>通知設定</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>使用文字轉語音功能讀取給您的通知與訊息。</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>停用文字轉語音並使用音效代替。</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 毫秒</translation>
     </message>
@@ -2165,10 +2157,6 @@ Mumble 尚在持續開發中，開發人員希望知道使用者的需求。Mumb
     <message>
         <source>Use high contrast graphics</source>
         <translation>使用高對比圖形</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>維持文字轉語音的自訂方案。</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3075,10 +3063,6 @@ Are you sure you wish to replace your certificate?
     <message>
         <source>Deafened (self)</source>
         <translation>關閉喇叭 (自己)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4205,26 +4189,6 @@ This field describes the size of an LCD device. The size is given either in pixe
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>連接到 %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>玩家連結</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>頻道連結</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 連結</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4292,10 +4256,6 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>%1 事件跳出通知視窗</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>%1 事件使用文本語音轉換</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>點擊這里為 %1 事件啟用聲音通知</translation>
     </message>
@@ -4325,12 +4285,7 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>點擊這裡為 %1 事件啟用聲音通知。&lt;br /&gt;如果選中， Mumble 會使用一個你預先定義的聲音文件來標示 %1 事件。聲音文件和文本語音轉換不能同時被使用。</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation type="unfinished"></translation>
     </message>
@@ -4351,40 +4306,12 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>通知</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>文本語音轉換</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>聲音文件</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>路徑</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>文本語音轉換</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>文本語音轉換引擎的音量</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;這是用於語音合成的音量。&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>長度閾值</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>用于文本語音轉換的消息長度閾值</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;這是用于文本語音轉換引擎的消息長度閾值。&lt;/b&gt;&lt;br /&gt;消息長于此值時將不會被全部讀出來。</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4397,14 +4324,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Only accept whispers from friends</source>
         <translation>只接受好友的悄悄話</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>啟此功能啟用後將使用文本轉語音讀出回傳的訊息。</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>回送訊息</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4424,22 +4343,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     </message>
     <message>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4493,14 +4396,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4519,10 +4414,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source> dB</source>
         <translation> 分貝</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4557,14 +4448,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4586,10 +4469,6 @@ The setting only applies for new messages, the already shown ones will retain th
     </message>
     <message>
         <source>Highlight window for message checkbox</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5396,10 +5275,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>檢視使用者 %1 的註解</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>發送文字訊息到 %1 頻道</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>已連線。</translation>
     </message>
@@ -5560,10 +5435,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>發送給 %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>發送訊息給 %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>你確定要重製使用者 %1 的註解?</translation>
     </message>
@@ -5578,10 +5449,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Sending message to channel %1</source>
         <translation>發送訊息給頻道 %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>發送消息給樹 %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5869,18 +5736,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>使自己關閉喇叭或取消關閉喇叭。當關閉喇叭時，你將聽不到聲音。自我關閉喇叭時亦關閉麥克風。</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>文字轉語音(&amp;T)</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>切換文字轉語音</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>使用或庭用文字轉語音引擎。只有在設定對話框裡啟用了文字轉語音時英文文字訊息才會被讀出來。</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6374,10 +6229,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>%1 離開頻道且離線。</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>來至 %1 的消息</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6606,14 +6457,6 @@ the channel&apos;s context menu.</source>
     </message>
     <message>
         <source>Activity log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6904,15 +6747,6 @@ the channel&apos;s context menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation type="unfinished"></translation>
@@ -7085,10 +6919,6 @@ the channel&apos;s context menu.</source>
     </message>
     <message>
         <source>Moves this user to your current channel.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8495,10 +8325,6 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation type="unfinished">忽略訊息</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8532,10 +8358,6 @@ To upgrade these files to their latest versions, click the button below.</source
     </message>
     <message>
         <source>Click here to toggle sound notifications for all events</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

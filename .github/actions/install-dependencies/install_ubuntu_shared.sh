@@ -56,7 +56,6 @@ sudo apt -y install \
 	libogg-dev \
 	libsndfile1-dev \
 	libopus-dev \
-	libspeechd-dev \
 	libavahi-compat-libdnssd-dev \
 	libzeroc-ice-dev \
 	zsync \

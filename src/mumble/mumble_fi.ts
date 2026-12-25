@@ -2128,14 +2128,6 @@ Mumblea kehitetään jatkuvasti, ja kehitystiimi haluaa keskittyä useampia käy
         <translation>Ilmoitusasetukset</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Käytä Teksti-puheeksi -toimintoa lukeaksesi ilmoitukset ja viestit.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Älä käytä Teksti-puheeksi -toimintoa vaan käytä äänimerkkejä.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumblea kehitetään jatkuvasti, ja kehitystiimi haluaa keskittyä useampia käy
     <message>
         <source>Use high contrast graphics</source>
         <translation>Käytä korkean kontrastin grafiikoita</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Pidä kustomoidut Teksti-puheeksi -asetukset.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3095,10 +3083,6 @@ Haluatko varmasti korvata varmenteen?
     <message>
         <source>Deafened (self)</source>
         <translation>Hiljennetty (itse)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Jätä huomiotta paikallisessa teksti-puheeksi toiminnossa</translation>
     </message>
 </context>
 <context>
@@ -4233,26 +4217,6 @@ Kenttä kuvaa LCD-laitteen koon. Koko annetaan joko pikseleinä (graafinen LCD) 
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>%1 menevä linkki</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>FTP-linkki kohteeseen %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>pelaaja linkki</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>kanava linkki</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 linkki</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Yhdistetty palvelimeen</translation>
     </message>
@@ -4320,10 +4284,6 @@ Kenttä kuvaa LCD-laitteen koon. Koko annetaan joko pikseleinä (graafinen LCD) 
         <translation>Käytä ponnahdusilmoitusta tapahtumalle %1</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Käytä Teksti-puheeksi -toimintoa %1 toiminnolle</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Valitse käyttääksesi äänimerkkiä tapahtumalle %1</translation>
     </message>
@@ -4353,12 +4313,7 @@ Kenttä kuvaa LCD-laitteen koon. Koko annetaan joko pikseleinä (graafinen LCD) 
         <translation>Polku äänitiedostoon jota käytetään tapahtuman %1 yhteydessä.&lt;br /&gt;Paina kerran toistaaksesi&lt;br /&gt;Tuplaklikkaa vaihtaaksesi&lt;br /&gt;Varmista että tämän tapahtuman äänimerkki on valittu, tai tällä kentällä ei ole vaikutusta.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Valitse käyttääksesi Teksti-puheeksi -toimintoa %1 tapahtumille.&lt;br /&gt;Mumble käyttää Teksti-puheeksi -toimintoa lukeakseen ääneen %1 tapahtumat, jos tämä on valittuna. Teksti-puheeksi -toiminto voi myös lukea tapahtumat joihin ei käytetä äänimerkkiä. Teksti-puheeksi -toimintoa ja äänimerkkejä ei voida käyttää samaan aikaan.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Valitse käyttääksesi äänimerkkiä tapahtumalle %1.&lt;br /&gt;Valittuna Mumble käyttää määritettyä äänimerkkiä tapahtuman %1 yhteydessä. Äänimerkkejä ja Teksti-puheeksi -toimintoa ei voida käyttää samaan aikaan.</translation>
     </message>
@@ -4379,40 +4334,12 @@ Kenttä kuvaa LCD-laitteen koon. Koko annetaan joko pikseleinä (graafinen LCD) 
         <translation>Ilmoitus</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Teksti-puheeksi</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Äänitiedosto</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Äänitiedoston polku</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Teksti-puheeksi</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Teksti-puheeksi -toiminnon äänenvoimakkuus</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Puhesynteesin äänenvoimakkuus&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Pituuden raja</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Teksti-puheeksi -toiminnon viestin pituuden raja</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Teksti-puheeksi -toiminnon pituuden raja.&lt;/b&gt;&lt;br /&gt;Viesteistä luetaan vain määritelty määrä merkkejä.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4425,14 +4352,6 @@ Kenttä kuvaa LCD-laitteen koon. Koko annetaan joko pikseleinä (graafinen LCD) 
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Ota vastaan kuiskauksia vain kavereilta</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Jos valittuna, lähettämäsi viestit luetaan sinulle teksti puheeksi -toiminnolla</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Lue omat viestit takaisin</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4453,22 +4372,6 @@ Kenttä kuvaa LCD-laitteen koon. Koko annetaan joko pikseleinä (graafinen LCD) 
     <message>
         <source>Highlight</source>
         <translation>Korosta</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Jos käytössä, teksti-puheeksi ei sanele viestin kohdetta.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Jätä viestin näkyvyysalue huomiotta</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Jos käytössä, teksti-puheeksi ei sanele viestin kirjoittajaa.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Jätä viestin kirjoittaja huomiotta</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4523,14 +4426,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
         <translation>Vaihda viestirajoitukset %1 tapahtumaan </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Napsauta kytkeäksesi tekstistä puheeksi -ominaisuuden käyttöön</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Kytke teksti-puheeksi -ominaisuus päälle</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Viestirajoitukset %1-tapahtumille.&lt;br /&gt;Kun tämä on valittuna, tämäntyyppisiä ilmoituksia ei esitetä, kun palvelimen käyttäjämäärä ylittää annetun rajan.</translation>
     </message>
@@ -4549,10 +4444,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Tekstistä puheeksi -äänenvoimakkuus</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4587,14 +4478,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
         <translation>Käytä ylös- ja alas-näppäimiä valitaksesi viestityyppin. Käytä oikealle- ja vasemmalle-näppäimiä valitaksesi ilmoitustavan tälle viestityypille.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>Aseta pituudelle kynnys</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>Teksti puheeksi -äänenvoimakkuus</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>Viestihistorian pituuden yläraja</translation>
     </message>
@@ -4617,10 +4500,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>Korosta viestin ikkuna valintaruutu</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>Lue viesti käyttäen teksti puheeksi -toimintoa valintaruutu</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5426,10 +5305,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
         <translation>Käyttäjän %1 kommentti</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Viesti kanavalle %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Yhdistetty.</translation>
     </message>
@@ -5590,10 +5465,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
         <translation>-&gt; %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Viesti käyttäjälle %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Haluatko varmasti poistaa käyttäjän %1 kommentin?</translation>
     </message>
@@ -5608,10 +5479,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
     <message>
         <source>Sending message to channel %1</source>
         <translation>Viesti kanavalle %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Viesti puuhun %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5899,18 +5766,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Hiljentää itsesi tai poistaa hiljennyksen. Hiljennettynä et kuule mitään. Hiljennys myös mykistää.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Teksti-puheeksi</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Käytä Teksti-puheeksi -toimintoa</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Ottaa käyttöön tai poistaa käytöstä teksti-puheeksi -toiminnon. Vain viestit jotka on valittu luettavaksi asetuksissa luetaan.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6404,10 +6259,6 @@ Tämä vaikuttaa vain uusiin viesteihin, vanhojen viestien aikaleima ei muutu.</
         <translation>%1 lähti kanavalta ja katkaisi yhteyden.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Viesti käyttäjältä %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Käyttäjän vetäminen -asetuksesi on asetettu muotoon &quot;Älä tee mitään&quot;, joten käyttäjää ei liikutettu.</translation>
     </message>
@@ -6640,14 +6491,6 @@ kanavien alivalikosta.</translation>
     <message>
         <source>Activity log</source>
         <translation>Aktiviteettilogi</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Poista paikallisesti teksti-puheeksi -ominaisuus käytöstä tämän käyttäjän viesteihin.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Poistaa hiljaa teksti-puheeksi -ominaisuuden käytöstä kaikkiin tämän käyttäjän viesteihin.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6939,15 +6782,6 @@ kanavien alivalikosta.</translation>
         <translation>Tämä avaa varmennevelhodialogin</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>Käytä teksti-puheeksi -toimintoa</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>Tämä laittaa päälle/pois teksti-puheeksi -toiminnon</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>Avaa tietoja-dialogi</translation>
@@ -7121,10 +6955,6 @@ kanavien alivalikosta.</translation>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>Siirtää tämän käyttäjän tämänhetkiselle kanavallesi.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>&amp;Poista teksti puheeksi -toiminnallisuus käytöstä</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8532,10 +8362,6 @@ Paina alapuolen napista päivittääksesi Overlayn tiedostot viimeisimpään ver
         <translation>Älä huomioi viestejä</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Poista teksti-puheeksi -ominaisuus käytöstä</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>&quot;%1&quot; ei voitu tallentaa pysyvästi ja häviää uudelleenkäynnistyksessä koska %2 ei ole varmennetta.</translation>
     </message>
@@ -8570,10 +8396,6 @@ Paina alapuolen napista päivittääksesi Overlayn tiedostot viimeisimpään ver
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Paina tästä vaihtaaksesi ilmoitusäänten tilaa kaikissa tapahtumissa</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Ota käyttöön / poista käytöstä teksti-puheeksi kaikissa tapahtumissa</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

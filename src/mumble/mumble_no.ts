@@ -2141,14 +2141,6 @@ Ingen snakking. Rødt (Definitivt ikke tale)</translation>
         <translation>Merknadsinnstillinger</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation type="unfinished">Les merknader og meldinger til deg med talesyntese.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Skru av talesyntese og bruk lyder istedenfor.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2183,10 +2175,6 @@ Ingen snakking. Rødt (Definitivt ikke tale)</translation>
     <message>
         <source>Use high contrast graphics</source>
         <translation>Bruk høykontrastsgrafikk</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Behold brukerdefinerte talesyntese-innstillinger.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3109,10 +3097,6 @@ Er du sikker på at du vil erstatte ditt sertifikat?
     <message>
         <source>Deafened (self)</source>
         <translation>Gjord døv (selv)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation type="unfinished">Lokal ignorering (talesyntese)</translation>
     </message>
 </context>
 <context>
@@ -4247,26 +4231,6 @@ Dette feltet beskriver størrelsen på en LCD-enhet. Enten gitt i piksler (for g
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>lenk til %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>FTP-lenke til %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>bruker-lenke</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>kanal-lenke</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 lenk</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation type="unfinished">Tjener tilkoblet</translation>
     </message>
@@ -4334,10 +4298,6 @@ Dette feltet beskriver størrelsen på en LCD-enhet. Enten gitt i piksler (for g
         <translation>Veksle oppsprettsmerknader for %1-hendelser</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Veksle talesyntese for %1-hendelser</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Klikk her for å veksle lydmerknader for %1-hendelser</translation>
     </message>
@@ -4367,12 +4327,7 @@ Dette feltet beskriver størrelsen på en LCD-enhet. Enten gitt i piksler (for g
         <translation>Sti til lydfil brukt for lydmerknader i fall %1-hendelser inntreffer.&lt;br /&gt;Enkeltklikk for avspilling&lt;br /&gt;Dobbeltklikk for å endre&lt;br /&gt;Forsikre deg om at lydmerknader for disse hendelsene er påskrudd, ellers vil ikke dette feltet ha noen effekt.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Klikk her for å veksle talesyntese for %1-hendelser.&lt;br /&gt;Hvis valgt, vil Mumble bruke tekst-til-tale til opplesning av %1-hendelser for deg. Tekst-til-taler er også i stand til å lese innholdet av hendelsen, noe som ikke er tilfelle for lydfiler. Tekst-til-tale og lydfiler kan ikke brukes samtidig.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Klikk her for å veksle lydmerknader for %1-hendelser.&lt;br /&gt;Hvis valgt vil Mumble bruke ei lydfil oppgitt av deg for å indikere %1-hendelser. Lydfiler og talesyntese kan ikke brukes samtidig.</translation>
     </message>
@@ -4393,40 +4348,12 @@ Dette feltet beskriver størrelsen på en LCD-enhet. Enten gitt i piksler (for g
         <translation>Merknad</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Talesyntese</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Lydfil</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Sti</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Tekst til tale</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Lydstyrke for talesyntese-motor</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Lydstyrke brukt for talesyntese.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Lengdeterskel</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Maksimal lengdeterskel for talesyntese-motor</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Dette er varighetsterskelen brukt for talesyntese-motoren.&lt;/b&gt;&lt;br /&gt;Meldinger lenger enn denne grensen vil ikke bli lest høyt i deres fulle lengde.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4439,14 +4366,6 @@ Dette feltet beskriver størrelsen på en LCD-enhet. Enten gitt i piksler (for g
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Kun aksepter hvisken fra venner</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Hvis påskrudd vil tekstmeldinger du sender bli lest opp for deg med talesyntese</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Les opp egne meldinger</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4467,22 +4386,6 @@ Dette feltet beskriver størrelsen på en LCD-enhet. Enten gitt i piksler (for g
     <message>
         <source>Highlight</source>
         <translation>Framhev</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation type="unfinished">Forhindrer talesyntese i å diktere meldingens rekkevidde.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation type="unfinished">Unngå meldingsrekkevidde</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation type="unfinished">Forhindre TFT fra å diktere meldingsforfatter.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Utelat meldingsforfatter</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4537,14 +4440,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
         <translation type="unfinished">Veksle meldingsgrenseoppførsel for %1- begivenheter </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation type="unfinished">Klikk for å skru på tekst-til-tale</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation type="unfinished">Skru på tekst-til-tale</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation type="unfinished">Klikk her for å veksle begrensning for %1-hendelser.&lt;br /&gt;Merknader av denne hendelsestypen vil ikke spilles når antall brukere på tjeneren overskrider angitt terskel.</translation>
     </message>
@@ -4563,10 +4458,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
     <message>
         <source> dB</source>
         <translation type="unfinished"> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Tekst-til-tale -lydstyrke</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4601,14 +4492,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4630,10 +4513,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
     </message>
     <message>
         <source>Highlight window for message checkbox</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5441,10 +5320,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
         <translation>Vis kommentar på bruker %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Melding til kanal %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Tilkoblet.</translation>
     </message>
@@ -5605,10 +5480,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
         <translation>Til %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Melding til %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Bekreft nullstilling av kommentar på bruker %1.</translation>
     </message>
@@ -5623,10 +5494,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
     <message>
         <source>Sending message to channel %1</source>
         <translation>Sender melding til kanalen %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Melding til treet %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5915,18 +5782,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation type="unfinished">Legg til eller fjern døvhet for deg selv. Når gjort døv, vil du ikke høre noe.
 Å gjøre deg selv døv gjør deg også stum.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Talesyntese</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Veksle talesyntese</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Skru på eller av talesyntese-motoren. Bare meldinger ment for tekst-til-tale i oppsettsdialogen vil bli uttalt.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6420,10 +6275,6 @@ Har kun innvirkning for nye meldinger. Gamle meldinger vises i foregående tidsf
         <translation>%1 forlot kanalen og koblet fra.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Melding fra %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Du har brukerdraging satt til &quot;Gjør ingenting&quot; så brukeren ble ikke flyttet.</translation>
     </message>
@@ -6655,14 +6506,6 @@ Du kan markere ytterligere kanaler fra filtrering fra kanalens bindeleddsmeny.</
     <message>
         <source>Activity log</source>
         <translation>Aktivitetslogg</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation type="unfinished">Skru av talesyntese av denne brukerens tekstsludringsmeldinger.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Skrur av talesyntese for denne brukerens tekstmeldinger uten varsel.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6954,15 +6797,6 @@ Du kan markere ytterligere kanaler fra filtrering fra kanalens bindeleddsmeny.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation type="unfinished"></translation>
@@ -7135,10 +6969,6 @@ Du kan markere ytterligere kanaler fra filtrering fra kanalens bindeleddsmeny.</
     </message>
     <message>
         <source>Moves this user to your current channel.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8547,10 +8377,6 @@ Trykk på knappen nedefor for å oppgradere.</translation>
         <translation>Ignorer meldinger</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Skru av talesyntese</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>«%1» kunne ikke lagres permanent, og går tapt ved omstart fordi %2 ikke har et sertifikat.</translation>
     </message>
@@ -8585,10 +8411,6 @@ Trykk på knappen nedefor for å oppgradere.</translation>
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Klikk her for å veksle lydmerknader for alle begivenheter</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Veksle talesyntese for alle begivenheter</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

@@ -209,11 +209,6 @@ Build support for PulseAudio.
 Build support for custom Diffie-Hellman parameters.
 (Default: ON)
 
-### qtspeech
-
-Use Qt's text-to-speech system (part of the Qt Speech module) instead of Mumble's own OS-specific text-to-speech implementations.
-(Default: OFF)
-
 ### retracted-plugins
 
 Build redacted (outdated) plugins as well
@@ -233,11 +228,6 @@ Build the server (Murmur)
 
 Prevent rebuilding installer MSI files from source. Used to be able to include signed MSI files in the bundle.
 (Default: OFF)
-
-### speechd
-
-Build support for Speech Dispatcher.
-(Default: ON)
 
 ### static
 

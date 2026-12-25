@@ -87,27 +87,6 @@ AudioWizard::AudioWizard(QWidget *p) : QWizard(p) {
 	else
 		qrbQualityCustom->setChecked(true);
 
-#ifdef USE_NO_TTS
-	qrbNotificationCustom->setChecked(false);
-	qrbNotificationCustom->setDisabled(true);
-	qrbNotificationTTS->setChecked(false);
-	qrbNotificationTTS->setDisabled(true);
-	qrbNotificationSounds->setChecked(true);
-#else
-	quint32 iMessage = Settings::LogNone;
-	for (int i = Log::firstMsgType; i <= Log::lastMsgType; ++i) {
-		iMessage |= (Global::get().s.qmMessages[i] & (Settings::LogSoundfile | Settings::LogTTS));
-	}
-
-	if (iMessage == Settings::LogTTS && Global::get().s.bTTS)
-		qrbNotificationTTS->setChecked(true);
-	else if (iMessage == Settings::LogSoundfile)
-		qrbNotificationSounds->setChecked(true);
-	else // If we find mixed message types or only tts with main tts disable assume custom
-		qrbNotificationCustom->setChecked(true);
-	qrbNotificationCustom->setVisible(qrbNotificationCustom->isChecked());
-#endif
-
 	qrbQualityCustom->setVisible(qrbQualityCustom->isChecked());
 	qlQualityCustom->setVisible(qrbQualityCustom->isChecked());
 
@@ -430,21 +409,6 @@ void AudioWizard::accept() {
 	Global::get().s.bMute      = sOldSettings.bMute;
 	Global::get().s.bDeaf      = sOldSettings.bDeaf;
 	Global::get().s.lmLoopMode = Settings::None;
-
-	// Switch TTS<->Sounds according to user selection
-	if (!qrbNotificationCustom->isChecked()) {
-		Settings::MessageLog mlReplace = qrbNotificationTTS->isChecked() ? Settings::LogSoundfile : Settings::LogTTS;
-
-		for (int i = Log::firstMsgType; i <= Log::lastMsgType; ++i) {
-			if (Global::get().s.qmMessages[i] & static_cast< unsigned int >(mlReplace))
-				Global::get().s.qmMessages[i] ^= Settings::LogSoundfile | Settings::LogTTS;
-		}
-
-		if (qrbNotificationTTS->isChecked()) {
-			Global::get().s.bTTS = true;
-			Global::get().mw->qaAudioTTS->setChecked(true);
-		}
-	}
 
 	Global::get().bPosTest = false;
 	restartAudio(false);

@@ -414,10 +414,6 @@ void MainWindow::createActions() {
 	gsConfigCert->setObjectName(QLatin1String("gsConfigCert"));
 	gsConfigCert->qsWhatsThis = tr("This will open the certificate wizard dialog");
 
-	gsAudioTTS = new GlobalShortcut(this, GlobalShortcutType::AudioTTS, tr("Toggle text to speech", "Global Shortcut"));
-	gsAudioTTS->setObjectName(QLatin1String("gsAudioTTS"));
-	gsAudioTTS->qsWhatsThis = tr("This will enable/disable the text to speech");
-
 	gsHelpAbout = new GlobalShortcut(this, GlobalShortcutType::HelpAbout, tr("Open about dialog", "Global Shortcut"));
 	gsHelpAbout->setObjectName(QLatin1String("gsHelpAbout"));
 	gsHelpAbout->qsWhatsThis = tr("This will open the about dialog");
@@ -514,12 +510,6 @@ void MainWindow::setupGui() {
 
 	updateAudioToolTips();
 
-#ifdef USE_NO_TTS
-	qaAudioTTS->setChecked(false);
-	qaAudioTTS->setDisabled(true);
-#else
-	qaAudioTTS->setChecked(Global::get().s.bTTS);
-#endif
 	qaFilterToggle->setChecked(Global::get().s.bFilterActive);
 	on_qaFilterToggle_triggered();
 
@@ -1851,8 +1841,6 @@ void MainWindow::qmUser_aboutToShow() {
 		qmUser->addAction(qaUserPrioritySpeaker);
 	qmUser->addAction(qaUserLocalMute);
 	qmUser->addAction(qaUserLocalIgnore);
-	if (Global::get().s.bTTS)
-		qmUser->addAction(qaUserLocalIgnoreTTS);
 
 	if (p && !isSelf) {
 		qmUser->addSeparator();
@@ -1923,7 +1911,6 @@ void MainWindow::qmUser_aboutToShow() {
 		qaUserLocalNickname->setEnabled(false);
 		qaUserLocalMute->setEnabled(false);
 		qaUserLocalIgnore->setEnabled(false);
-		qaUserLocalIgnoreTTS->setEnabled(false);
 		qaUserCommentReset->setEnabled(false);
 		qaUserTextureReset->setEnabled(false);
 		qaUserCommentView->setEnabled(false);
@@ -1934,7 +1921,6 @@ void MainWindow::qmUser_aboutToShow() {
 		qaUserLocalNickname->setEnabled(!isSelf);
 		qaUserLocalMute->setEnabled(!isSelf);
 		qaUserLocalIgnore->setEnabled(!isSelf);
-		qaUserLocalIgnoreTTS->setEnabled(!isSelf);
 		// If the server's version is less than 1.4.0 it won't support the new permission to reset a comment/avatar, so
 		// fall back to the old method
 		if (Global::get().sh->m_version < Version::fromComponents(1, 4, 0)) {
@@ -1957,7 +1943,6 @@ void MainWindow::qmUser_aboutToShow() {
 		qaUserPrioritySpeaker->setChecked(p->bPrioritySpeaker);
 		qaUserLocalMute->setChecked(p->bLocalMute);
 		qaUserLocalIgnore->setChecked(p->bLocalIgnore);
-		qaUserLocalIgnoreTTS->setChecked(p->bLocalIgnoreTTS);
 	}
 	updateMenuPermissions();
 }
@@ -2035,22 +2020,6 @@ void MainWindow::on_qaUserLocalIgnore_triggered() {
 		Global::get().db->setLocalIgnored(p->qsHash, ignored);
 	} else {
 		logChangeNotPermanent(QObject::tr("Ignore Messages"), p);
-	}
-}
-
-void MainWindow::on_qaUserLocalIgnoreTTS_triggered() {
-	ClientUser *p = getContextMenuUser();
-	if (!p) {
-		return;
-	}
-
-	bool ignoredTTS = qaUserLocalIgnoreTTS->isChecked();
-
-	p->setLocalIgnoreTTS(ignoredTTS);
-	if (!p->qsHash.isEmpty()) {
-		Global::get().db->setLocalIgnoredTTS(p->qsHash, ignoredTTS);
-	} else {
-		logChangeNotPermanent(QObject::tr("Disable Text-To-Speech"), p);
 	}
 }
 
@@ -2194,8 +2163,7 @@ void MainWindow::openTextMessageDialog(ClientUser *p) {
 		if (!msg.isEmpty()) {
 			Global::get().sh->sendUserTextMessage(p->uiSession, msg);
 			Global::get().l->log(Log::TextMessage,
-								 tr("To %1: %2").arg(Log::formatClientUser(p, Log::Target), texm->message()),
-								 tr("Message to %1").arg(p->qsName), true);
+								 tr("To %1: %2").arg(Log::formatClientUser(p, Log::Target), texm->message()), true);
 		}
 	}
 	delete texm;
@@ -2326,13 +2294,11 @@ void MainWindow::sendChatbarMessage(QString qsMessage) {
 			c = ClientUser::get(Global::get().uiSession)->cChannel;
 
 		Global::get().sh->sendChannelTextMessage(c->iId, qsMessage, false);
-		Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatChannel(c), qsMessage),
-							 tr("Message to channel %1").arg(c->qsName), true);
+		Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatChannel(c), qsMessage), true);
 	} else {
 		// User message
 		Global::get().sh->sendUserTextMessage(p->uiSession, qsMessage);
-		Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatClientUser(p, Log::Target), qsMessage),
-							 tr("Message to %1").arg(p->qsName), true);
+		Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatClientUser(p, Log::Target), qsMessage), true);
 	}
 }
 
@@ -2383,9 +2349,6 @@ void MainWindow::on_qmConfig_aboutToShow() {
 	}
 	qmConfig->addAction(qaAudioWizard);
 	qmConfig->addAction(qaConfigCert);
-	qmConfig->addSeparator();
-	qaAudioTTS->setChecked(Global::get().s.bTTS);
-	qmConfig->addAction(qaAudioTTS);
 
 	// Allow users with existing settings to leave either mode without exposing an enable action.
 	if (Global::get().s.bMinimalView || Global::get().s.bFilterActive) {
@@ -2667,11 +2630,9 @@ void MainWindow::on_qaChannelSendMessage_triggered() {
 		Global::get().sh->sendChannelTextMessage(id, texm->message(), texm->bTreeMessage);
 
 		if (texm->bTreeMessage)
-			Global::get().l->log(Log::TextMessage, tr("To %1 (Tree): %2").arg(Log::formatChannel(c), texm->message()),
-								 tr("Message to tree %1").arg(c->qsName), true);
+			Global::get().l->log(Log::TextMessage, tr("To %1 (Tree): %2").arg(Log::formatChannel(c), texm->message()), true);
 		else
-			Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatChannel(c), texm->message()),
-								 tr("Message to channel %1").arg(c->qsName), true);
+			Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatChannel(c), texm->message()), true);
 	}
 	delete texm;
 }
@@ -2917,10 +2878,6 @@ void MainWindow::setAudioDeaf(bool deaf) {
 
 void MainWindow::on_qaRecording_triggered() {
 	recording();
-}
-
-void MainWindow::on_qaAudioTTS_triggered() {
-	enableAudioTTS(qaAudioTTS->isChecked());
 }
 
 void MainWindow::on_qaAudioStats_triggered() {
@@ -3345,8 +3302,7 @@ void MainWindow::on_gsSendTextMessage_triggered(bool down, QVariant scdata) {
 
 	Channel *c = ClientUser::get(Global::get().uiSession)->cChannel;
 	Global::get().sh->sendChannelTextMessage(c->iId, qsText, false);
-	Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatChannel(c), qsText),
-						 tr("Message to channel %1").arg(c->qsName), true);
+	Global::get().l->log(Log::TextMessage, tr("To %1: %2").arg(Log::formatChannel(c), qsText), true);
 }
 
 void MainWindow::on_gsSendClipboardTextMessage_triggered(bool down, QVariant) {
@@ -3499,14 +3455,6 @@ void MainWindow::on_gsConfigCert_triggered(bool down, QVariant) {
 	}
 
 	openCertWizardDialog();
-}
-
-void MainWindow::on_gsAudioTTS_triggered(bool down, QVariant) {
-	if (!down) {
-		return;
-	}
-
-	enableAudioTTS(!Global::get().s.bTTS);
 }
 
 void MainWindow::on_gsHelpAbout_triggered(bool down, QVariant) {
@@ -4349,10 +4297,6 @@ void MainWindow::openCertWizardDialog() {
 	CertWizard *cw = new CertWizard(this);
 	cw->exec();
 	delete cw;
-}
-
-void MainWindow::enableAudioTTS(bool enable) {
-	Global::get().s.bTTS = enable;
 }
 
 void MainWindow::openAboutDialog() {

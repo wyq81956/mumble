@@ -17,9 +17,8 @@ QList< ClientUser * > ClientUser::c_qlTalking;
 QReadWriteLock ClientUser::c_qrwlTalking;
 
 ClientUser::ClientUser(QObject *p)
-	: QObject(p), tsState(Settings::Passive), tLastTalkStateChange(false), bLocalIgnore(false), bLocalIgnoreTTS(false),
-	  bLocalMute(false), volumeMute(false), fPowerMin(0.0f), fPowerMax(0.0f), fAverageAvailable(0.0f), iFrames(0),
-	  iSequence(0) {
+	: QObject(p), tsState(Settings::Passive), tLastTalkStateChange(false), bLocalIgnore(false), bLocalMute(false),
+	  volumeMute(false), fPowerMin(0.0f), fPowerMax(0.0f), fAverageAvailable(0.0f), iFrames(0), iSequence(0) {
 }
 
 float ClientUser::getLocalVolumeAdjustments() const {
@@ -138,8 +137,6 @@ QString ClientUser::getFlagsString() const {
 		flags << ClientUser::tr("Deafened (server)");
 	if (bLocalIgnore)
 		flags << ClientUser::tr("Local Ignore (Text messages)");
-	if (bLocalIgnoreTTS)
-		flags << ClientUser::tr("Local Ignore (Text-To-Speech)");
 	if (bLocalMute)
 		flags << ClientUser::tr("Local Mute");
 	if (bSelfMute)
@@ -194,10 +191,6 @@ void ClientUser::setLocalIgnore(bool ignore) {
 		return;
 	bLocalIgnore = ignore;
 	emit muteDeafStateChanged();
-}
-
-void ClientUser::setLocalIgnoreTTS(bool ignoreTTS) {
-	bLocalIgnoreTTS = ignoreTTS;
 }
 
 void ClientUser::setLocalMute(bool mute) {

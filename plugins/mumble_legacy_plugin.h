@@ -149,7 +149,7 @@ typedef MumblePluginQt *(MUMBLE_PLUGIN_CALLING_CONVENTION *mumblePluginQtFunc)()
  * follows the mumblePluginFunc type and returns a MumblePlugin struct.
  *
  * magic should be initialized to MUMBLE_PLUGIN_MAGIC. description is the
- * name of the plugin shown in the GUI, while shortname is used for TTS.
+ * name of the plugin shown in the GUI.
  *
  * The individual functions are:
  * about(void *parent) - Player clicked the about button over plugin

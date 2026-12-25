@@ -15,9 +15,6 @@
 #include "RichTextEditor.h"
 #include "Screen.h"
 #include "ServerHandler.h"
-#ifndef USE_NO_TTS
-#	include "TextToSpeech.h"
-#endif
 #include "Utils.h"
 #include "VolumeAdjustment.h"
 #include "Global.h"
@@ -61,16 +58,10 @@ LogConfig::LogConfig(Settings &st) : ConfigWidget(st) {
 		}
 	});
 
-#ifdef USE_NO_TTS
-	qgbTTS->setDisabled(true);
-	qsTTSVolume->setDisabled(true);
-#endif
-
 	qtwMessages->header()->setSectionResizeMode(ColMessage, QHeaderView::Stretch);
 	qtwMessages->header()->setSectionResizeMode(ColConsole, QHeaderView::ResizeToContents);
 	qtwMessages->header()->setSectionResizeMode(ColNotification, QHeaderView::ResizeToContents);
 	qtwMessages->header()->setSectionResizeMode(ColHighlight, QHeaderView::ResizeToContents);
-	qtwMessages->header()->setSectionResizeMode(ColTTS, QHeaderView::ResizeToContents);
 	qtwMessages->header()->setSectionResizeMode(ColMessageLimit, QHeaderView::ResizeToContents);
 	qtwMessages->header()->setSectionResizeMode(ColStaticSound, QHeaderView::ResizeToContents);
 
@@ -80,8 +71,6 @@ LogConfig::LogConfig(Settings &st) : ConfigWidget(st) {
 									   tr("Display pop-up notification for message checkbox"));
 	qtwMessages->headerItem()->setData(ColHighlight, Qt::AccessibleTextRole,
 									   tr("Highlight window for message checkbox"));
-	qtwMessages->headerItem()->setData(ColTTS, Qt::AccessibleTextRole,
-									   tr("Read message using text to speech checkbox"));
 	qtwMessages->headerItem()->setData(ColMessageLimit, Qt::AccessibleTextRole,
 									   tr("Limit message notification if user count is high checkbox"));
 	qtwMessages->headerItem()->setData(ColStaticSound, Qt::AccessibleTextRole,
@@ -102,10 +91,6 @@ LogConfig::LogConfig(Settings &st) : ConfigWidget(st) {
 													"this option be sure to change the user limit below."));
 	allMessagesItem->setCheckState(ColStaticSound, Qt::Unchecked);
 	allMessagesItem->setToolTip(ColStaticSound, QObject::tr("Click here to toggle sound notifications for all events"));
-#ifndef USE_NO_TTS
-	allMessagesItem->setCheckState(ColTTS, Qt::Unchecked);
-	allMessagesItem->setToolTip(ColTTS, QObject::tr("Toggle Text-to-Speech for all events"));
-#endif
 
 	QTreeWidgetItem *twi;
 	for (int i = Log::firstMsgType; i <= Log::lastMsgType; ++i) {
@@ -145,25 +130,15 @@ LogConfig::LogConfig(Settings &st) : ConfigWidget(st) {
 			tr("Click here to toggle limiting for %1 events.<br />If checked, notifications for this event type "
 			   "will not be played when the user count on the server exceeds the set threshold.")
 				.arg(messageName));
-		twi->setWhatsThis(ColStaticSound, tr("Click here to toggle sound notification for %1 events.<br />If checked, "
-											 "Mumble uses a sound file predefined by you to indicate %1 events. Sound "
-											 "files and Text-To-Speech cannot be used at the same time.")
-											  .arg(messageName));
+		twi->setWhatsThis(ColStaticSound,
+						  tr("Click here to toggle sound notification for %1 events.<br />If checked, Mumble uses a "
+							 "sound file predefined by you to indicate %1 events.")
+							  .arg(messageName));
 		twi->setWhatsThis(ColStaticSoundPath,
 						  tr("Path to sound file used for sound notifications in the case of %1 events.<br />Single "
 							 "click to play<br />Double-click to change<br />Ensure that sound notifications for these "
 							 "events are enabled or this field will not have any effect.")
 							  .arg(messageName));
-#ifndef USE_NO_TTS
-		twi->setCheckState(ColTTS, Qt::Unchecked);
-		twi->setToolTip(ColTTS, tr("Toggle Text-To-Speech for %1 events").arg(messageName));
-		twi->setWhatsThis(
-			ColTTS,
-			tr("Click here to toggle Text-To-Speech for %1 events.<br />If checked, Mumble uses Text-To-Speech to read "
-			   "%1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not "
-			   "true for sound files. Text-To-Speech and sound files cannot be used at the same time.")
-				.arg(messageName));
-#endif
 	}
 
 	// Reserve six full rows before ConfigDialog decides whether the page needs scrolling.
@@ -230,7 +205,6 @@ void LogConfig::applySoundPack(int index) {
 			continue;
 		}
 		const int event = item->data(ColMessage, Qt::UserRole).toInt();
-		item->setCheckState(ColTTS, Qt::Unchecked);
 		item->setCheckState(ColStaticSound, sounds.contains(event) ? Qt::Checked : Qt::Unchecked);
 		if (sounds.contains(event)) {
 			item->setText(ColStaticSoundPath, sounds.value(event));
@@ -245,11 +219,8 @@ void LogConfig::updateSelectAllButtons() {
 	bool allConsoleChecked             = true;
 	bool allNotificationChecked        = true;
 	bool allHighlightChecked           = true;
-#ifndef USE_NO_TTS
-	bool allTTSChecked = true;
-#endif
-	bool allSoundChecked = true;
-	bool allLimitChecked = true;
+	bool allSoundChecked               = true;
+	bool allLimitChecked               = true;
 	for (QTreeWidgetItem *i : qlItems) {
 		if (i == allMessagesItem) {
 			continue;
@@ -264,11 +235,6 @@ void LogConfig::updateSelectAllButtons() {
 		if (i->checkState(ColHighlight) != Qt::Checked) {
 			allHighlightChecked = false;
 		}
-#ifndef USE_NO_TTS
-		if (i->checkState(ColTTS) != Qt::Checked) {
-			allTTSChecked = false;
-		}
-#endif
 		if (i->checkState(ColMessageLimit) != Qt::Checked) {
 			allLimitChecked = false;
 		}
@@ -276,14 +242,8 @@ void LogConfig::updateSelectAllButtons() {
 			allSoundChecked = false;
 		}
 
-		if (!allConsoleChecked && !allNotificationChecked && !allHighlightChecked && !allSoundChecked) {
-#ifndef USE_NO_TTS
-			if (!allTTSChecked) {
-				break;
-			}
-#else
+		if (!allConsoleChecked && !allNotificationChecked && !allHighlightChecked && !allSoundChecked && !allLimitChecked) {
 			break;
-#endif
 		}
 	}
 
@@ -291,9 +251,6 @@ void LogConfig::updateSelectAllButtons() {
 	allMessagesItem->setCheckState(ColConsole, allConsoleChecked ? Qt::Checked : Qt::Unchecked);
 	allMessagesItem->setCheckState(ColNotification, allNotificationChecked ? Qt::Checked : Qt::Unchecked);
 	allMessagesItem->setCheckState(ColHighlight, allHighlightChecked ? Qt::Checked : Qt::Unchecked);
-#ifndef USE_NO_TTS
-	allMessagesItem->setCheckState(ColTTS, allTTSChecked ? Qt::Checked : Qt::Unchecked);
-#endif
 	allMessagesItem->setCheckState(ColMessageLimit, allLimitChecked ? Qt::Checked : Qt::Unchecked);
 	allMessagesItem->setCheckState(ColStaticSound, allSoundChecked ? Qt::Checked : Qt::Unchecked);
 }
@@ -324,9 +281,6 @@ void LogConfig::load(const Settings &r) {
 		i->setCheckState(ColConsole, (ml & Settings::LogConsole) ? Qt::Checked : Qt::Unchecked);
 		i->setCheckState(ColNotification, (ml & Settings::LogBalloon) ? Qt::Checked : Qt::Unchecked);
 		i->setCheckState(ColHighlight, (ml & Settings::LogHighlight) ? Qt::Checked : Qt::Unchecked);
-#ifndef USE_NO_TTS
-		i->setCheckState(ColTTS, (ml & Settings::LogTTS) ? Qt::Checked : Qt::Unchecked);
-#endif
 		i->setCheckState(ColMessageLimit, (ml & Settings::LogMessageLimit) ? Qt::Checked : Qt::Unchecked);
 		i->setCheckState(ColStaticSound, (ml & Settings::LogSoundfile) ? Qt::Checked : Qt::Unchecked);
 		i->setText(ColStaticSoundPath, r.qmMessageSounds.value(mt));
@@ -336,19 +290,6 @@ void LogConfig::load(const Settings &r) {
 	qcb24HourClock->setChecked(r.bLog24HourClock);
 	qsbChatMessageMargins->setValue(r.iChatMessageMargins);
 
-#ifdef USE_NO_TTS
-	qtwMessages->hideColumn(ColTTS);
-	qsTTSVolume->hide();
-	qlTTSVolume->hide();
-#else
-	loadSlider(qsTTSVolume, r.iTTSVolume);
-	qsbThreshold->setValue(r.iTTSThreshold);
-	qcbReadBackOwn->setChecked(r.bTTSMessageReadBack);
-	qcbNoScope->setChecked(r.bTTSNoScope);
-	qcbNoAuthor->setChecked(r.bTTSNoAuthor);
-	qcbEnableTTS->setChecked(r.bTTS);
-
-#endif
 	loadSlider(qsNotificationVolume, VolumeAdjustment::toIntegerDBAdjustment(r.notificationVolume));
 	loadSlider(qsCueVolume, VolumeAdjustment::toIntegerDBAdjustment(r.cueVolume));
 	qcbWhisperFriends->setChecked(r.bWhisperFriends);
@@ -372,10 +313,6 @@ void LogConfig::save() const {
 			v |= Settings::LogBalloon;
 		if (i->checkState(ColHighlight) == Qt::Checked)
 			v |= Settings::LogHighlight;
-#ifndef USE_NO_TTS
-		if (i->checkState(ColTTS) == Qt::Checked)
-			v |= Settings::LogTTS;
-#endif
 		if (i->checkState(ColMessageLimit) == Qt::Checked) {
 			v |= Settings::LogMessageLimit;
 		}
@@ -388,14 +325,6 @@ void LogConfig::save() const {
 	s.bLog24HourClock     = qcb24HourClock->isChecked();
 	s.iChatMessageMargins = qsbChatMessageMargins->value();
 
-#ifndef USE_NO_TTS
-	s.iTTSVolume          = qsTTSVolume->value();
-	s.iTTSThreshold       = qsbThreshold->value();
-	s.bTTSMessageReadBack = qcbReadBackOwn->isChecked();
-	s.bTTSNoScope         = qcbNoScope->isChecked();
-	s.bTTSNoAuthor        = qcbNoAuthor->isChecked();
-	s.bTTS                = qcbEnableTTS->isChecked();
-#endif
 	s.notificationVolume         = VolumeAdjustment::toFactor(qsNotificationVolume->value());
 	s.cueVolume                  = VolumeAdjustment::toFactor(qsCueVolume->value());
 	s.bWhisperFriends            = qcbWhisperFriends->isChecked();
@@ -403,32 +332,16 @@ void LogConfig::save() const {
 }
 
 void LogConfig::accept() const {
-#ifndef USE_NO_TTS
-	Global::get().l->tts->setVolume(s.iTTSVolume);
-#endif
 	Global::get().mw->qteLog->document()->setMaximumBlockCount(s.iMaxLogBlocks);
 }
 
 void LogConfig::on_qtwMessages_itemChanged(QTreeWidgetItem *i, int column) {
-	if (column == ColStaticSound || column == ColStaticSoundPath || column == ColTTS) {
+	if (column == ColStaticSound || column == ColStaticSoundPath) {
 		soundPack->setCurrentIndex(-1);
 	}
-	if (i->isSelected() && i != allMessagesItem) {
-		switch (column) {
-			case ColTTS:
-				if (i->checkState(ColTTS))
-					i->setCheckState(ColStaticSound, Qt::Unchecked);
-				break;
-			case ColStaticSound:
-				if (i->checkState(ColStaticSound)) {
-					i->setCheckState(ColTTS, Qt::Unchecked);
-					if (i->text(ColStaticSoundPath).isEmpty())
-						browseForAudioFile();
-				}
-				break;
-			default:
-				break;
-		}
+	if (i->isSelected() && i != allMessagesItem && column == ColStaticSound
+		&& i->checkState(ColStaticSound) == Qt::Checked && i->text(ColStaticSoundPath).isEmpty()) {
+		browseForAudioFile();
 	}
 
 	if (i != allMessagesItem) {
@@ -489,11 +402,6 @@ void LogConfig::on_qsCueVolume_valueChanged(int value) {
 	Mumble::Accessibility::setSliderSemanticValue(qsCueVolume, QString("%1 %2").arg(value).arg(tr("decibels")));
 }
 
-void LogConfig::on_qsTTSVolume_valueChanged(int value) {
-	qsbTTSVolume->setValue(value);
-	Mumble::Accessibility::setSliderSemanticValue(qsTTSVolume, Mumble::Accessibility::SliderMode::READ_PERCENT, "%");
-}
-
 void LogConfig::on_qsbNotificationVolume_valueChanged(int value) {
 	qsNotificationVolume->setValue(value);
 }
@@ -502,11 +410,6 @@ void LogConfig::on_qsbCueVolume_valueChanged(int value) {
 	qsCueVolume->setValue(value);
 }
 
-void LogConfig::on_qsbTTSVolume_valueChanged(int value) {
-	qsTTSVolume->setValue(value);
-}
-
-
 QMutex Log::qmDeferredLogs;
 QVector< LogMessage > Log::qvDeferredLogs;
 
@@ -514,10 +417,6 @@ QVector< LogMessage > Log::qvDeferredLogs;
 Log::Log(QObject *p) : QObject(p) {
 	qRegisterMetaType< Log::MsgType >();
 
-#ifndef USE_NO_TTS
-	tts = new TextToSpeech(this);
-	tts->setVolume(Global::get().s.iTTSVolume);
-#endif
 	uiLastId = 0;
 	qdDate   = QDate::currentDate();
 
@@ -633,16 +532,15 @@ QString Log::formatChannel(::Channel *c) {
 		.arg(QString::fromLatin1(Global::get().sh->qbaDigest.toBase64()));
 }
 
-void Log::logOrDefer(Log::MsgType mt, const QString &console, const QString &terse, bool ownMessage,
-					 const QString &overrideTTS, bool ignoreTTS) {
+void Log::logOrDefer(Log::MsgType mt, const QString &console, bool ownMessage) {
 	if (Global::get().l) {
 		// log directly as it seems the log-UI has been set-up already
-		Global::get().l->log(mt, console, terse, ownMessage, overrideTTS, ignoreTTS);
+		Global::get().l->log(mt, console, ownMessage);
 	} else {
 		// defer the log
 		QMutexLocker mLock(&Log::qmDeferredLogs);
 
-		qvDeferredLogs.append(LogMessage(mt, console, terse, ownMessage, overrideTTS, ignoreTTS));
+		qvDeferredLogs.append(LogMessage(mt, console, ownMessage));
 	}
 }
 
@@ -810,14 +708,14 @@ QString Log::validHtml(const QString &html, QTextCursor *tc) {
 	}
 }
 
-void Log::log(MsgType mt, const QString &console, const QString &terse, bool ownMessage, const QString &overrideTTS,
-			  bool ignoreTTS) {
+void Log::log(MsgType mt, const QString &console, bool ownMessage) {
 	if (QThread::currentThread() != thread()) {
 		// Invoke in main thread in order to keep the Qt gods on our side by not calling any UI
 		// functions from a separate thread (can lead to program crashes)
-		QMetaObject::invokeMethod(this, "log", Qt::QueuedConnection, Q_ARG(Log::MsgType, mt),
-								  Q_ARG(const QString &, console), Q_ARG(const QString &, terse),
-								  Q_ARG(bool, ownMessage), Q_ARG(const QString &, overrideTTS), Q_ARG(bool, ignoreTTS));
+		QMetaObject::invokeMethod(
+			this,
+			[this, mt, console, ownMessage]() { log(mt, console, ownMessage); },
+			Qt::QueuedConnection);
 		return;
 	}
 
@@ -996,68 +894,10 @@ void Log::log(MsgType mt, const QString &console, const QString &terse, bool own
 				if (sSound.startsWith(QLatin1String("soundpack:"))) {
 					return;
 				}
-				qWarning() << "Sound file" << sSound << "is not a valid audio file, fallback to TTS.";
-				flags ^= Settings::LogSoundfile | Settings::LogTTS; // Fallback to TTS
+				qWarning() << "Sound file" << sSound << "is not a valid audio file.";
 			}
 		}
-	} else if (!Global::get().s.bTTSMessageReadBack) {
-		return;
 	}
-
-	// Message notification with Text-To-Speech
-	if (Global::get().s.bDeaf || !Global::get().s.bTTS || !(flags & Settings::LogTTS) || ignoreTTS) {
-		return;
-	}
-
-	// If overrideTTS is a valid string use its contents as message
-	if (!overrideTTS.isNull()) {
-		plain = overrideTTS;
-	}
-
-	// Apply simplifications to spoken text
-	const QRegularExpression identifyURL(QRegularExpression::anchoredPattern(QLatin1String("[a-z-]+://[^ <]*")),
-										 QRegularExpression::CaseInsensitiveOption);
-
-	const QStringList qslAllowed  = allowedSchemes();
-	QRegularExpressionMatch match = identifyURL.match(plain);
-	qsizetype pos                 = 0;
-
-	while (match.hasMatch()) {
-		QUrl url(match.captured(0).toLower());
-		if (url.isValid() && qslAllowed.contains(url.scheme())) {
-			// Replace it appropriately
-			QString replacement;
-			QString host = url.host().replace(QRegularExpression(QLatin1String("^www.")), QString());
-
-			if (url.scheme() == QLatin1String("http") || url.scheme() == QLatin1String("https"))
-				replacement = tr("link to %1").arg(host);
-			else if (url.scheme() == QLatin1String("ftp"))
-				replacement = tr("FTP link to %1").arg(host);
-			else if (url.scheme() == QLatin1String("clientid"))
-				replacement = tr("player link");
-			else if (url.scheme() == QLatin1String("channelid"))
-				replacement = tr("channel link");
-			else
-				replacement = tr("%1 link").arg(url.scheme());
-
-			plain.replace(pos, match.capturedLength(), replacement);
-		} else {
-			pos += match.capturedLength();
-		}
-
-		match = identifyURL.match(plain, pos);
-	}
-
-#ifndef USE_NO_TTS
-	// TTS threshold limiter.
-	if (plain.length() <= Global::get().s.iTTSThreshold)
-		tts->say(plain);
-	else if ((!terse.isEmpty()) && (terse.length() <= Global::get().s.iTTSThreshold))
-		tts->say(terse);
-#else
-	// Mark as unused
-	Q_UNUSED(terse);
-#endif
 }
 
 void Log::processDeferredLogs() {
@@ -1066,13 +906,12 @@ void Log::processDeferredLogs() {
 	while (!qvDeferredLogs.isEmpty()) {
 		LogMessage msg = qvDeferredLogs.takeFirst();
 
-		log(msg.mt, msg.console, msg.terse, msg.ownMessage, msg.overrideTTS, msg.ignoreTTS);
+		log(msg.mt, msg.console, msg.ownMessage);
 	}
 }
 
-LogMessage::LogMessage(Log::MsgType mt, const QString &console, const QString &terse, bool ownMessage,
-					   const QString &overrideTTS, bool ignoreTTS)
-	: mt(mt), console(console), terse(terse), ownMessage(ownMessage), overrideTTS(overrideTTS), ignoreTTS(ignoreTTS) {
+LogMessage::LogMessage(Log::MsgType mt, const QString &console, bool ownMessage)
+	: mt(mt), console(console), ownMessage(ownMessage) {
 }
 
 LogDocument::LogDocument(QObject *p) : QTextDocument(p) {

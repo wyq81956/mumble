@@ -671,8 +671,6 @@ void MainWindow::msgUserState(const MumbleProto::UserState &msg) {
 			pDst->setLocalMute(true);
 		if (Global::get().db->isLocalIgnored(pDst->qsHash))
 			pDst->setLocalIgnore(true);
-		if (Global::get().db->isLocalIgnoredTTS(pDst->qsHash))
-			pDst->setLocalIgnoreTTS(true);
 		pDst->setLocalVolumeAdjustment(Global::get().db->getUserLocalVolume(pDst->qsHash));
 		pDst->setLocalNickname(Global::get().db->getUserLocalNickname(pDst->qsHash));
 	}
@@ -1164,9 +1162,8 @@ void MainWindow::msgTextMessage(const MumbleProto::TextMessage &msg) {
 	if (pSrc && pSrc->bLocalIgnore)
 		return;
 
-	const QString plainName = pSrc ? pSrc->displayName() : tr("Server", "message from");
-	const QString &name      = pSrc ? Log::formatClientUser(pSrc, Log::Source) : tr("Server", "message from");
-	bool privateMessage      = false;
+	const QString &name = pSrc ? Log::formatClientUser(pSrc, Log::Source) : tr("Server", "message from");
+	bool privateMessage = false;
 
 	if (msg.tree_id_size() > 0) {
 		target += tr("Tree");
@@ -1177,24 +1174,10 @@ void MainWindow::msgTextMessage(const MumbleProto::TextMessage &msg) {
 		privateMessage = true;
 	}
 
-	// If NoScope or NoAuthor is selected generate a new string to pass to TTS
-	const QString overrideTTS = [&]() {
-		if (!Global::get().s.bTTSNoScope && !Global::get().s.bTTSNoAuthor) {
-			return QString();
-		}
-		const QString plainMessage = QTextDocumentFragment::fromHtml(u8(msg.message())).toPlainText();
-		if (Global::get().s.bTTSNoScope && Global::get().s.bTTSNoAuthor) {
-			return plainMessage;
-		}
-		const QString prefixTTS = Global::get().s.bTTSNoScope ? plainName : target;
-		return tr("%1: %2").arg(prefixTTS).arg(plainMessage);
-	}();
-
 	const QString prefixMessage = target.isEmpty() ? name : tr("(%1) %2").arg(target).arg(name);
 
 	Global::get().l->log(privateMessage ? Log::PrivateTextMessage : Log::TextMessage,
-						 tr("%1: %2").arg(prefixMessage).arg(u8(msg.message())), tr("Message from %1").arg(plainName),
-						 false, overrideTTS, pSrc ? pSrc->bLocalIgnoreTTS : false);
+						 tr("%1: %2").arg(prefixMessage).arg(u8(msg.message())));
 }
 
 /// This message is being received when the server informs the client about the access control list (ACL) for

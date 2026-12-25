@@ -154,15 +154,6 @@ const SettingsKey COREAUDIO_OUTPUT_KEY = { "coreaudio_output" };
 const SettingsKey PORTAUDIO_INPUT_KEY  = { "portaudio_input" };
 const SettingsKey PORTAUDIO_OUTPUT_KEY = { "portaudio_output" };
 
-// TTS
-const SettingsKey TTS_ENABLE_KEY        = { "enable_tts" };
-const SettingsKey TTS_VOLUME_KEY        = { "tts_volume" };
-const SettingsKey TTS_THRESHOLD_KEY     = { "tts_threshold" };
-const SettingsKey TTS_READBACK_KEY      = { "tts_readback" };
-const SettingsKey TTS_IGNORE_SCOPE_KEY  = { "tts_ignore_scope" };
-const SettingsKey TTS_IGNORE_AUTHOR_KEY = { "tts_ignore_author" };
-const SettingsKey TTS_LANGAGE_KEY       = { "tts_language" };
-
 // Privacy
 const SettingsKey HIDE_OS_FROM_SERVER_KEY = { "hide_os_from_server" };
 

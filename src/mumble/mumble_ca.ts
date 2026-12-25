@@ -2128,14 +2128,6 @@ El Mumble està en desenvolupament continu i l&apos;equip de desenvolupament vol
         <translation>Paràmetres de les notificacions</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Utilitza la síntesi de veu per a llegir les notificacions i els missatges.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Desactiva la síntesi de veu i utilitza sons.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ El Mumble està en desenvolupament continu i l&apos;equip de desenvolupament vol
     <message>
         <source>Use high contrast graphics</source>
         <translation>Utilitza gràfics d&apos;alt contrast</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Manté la configuració personalitzada de text a veu.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3095,10 +3083,6 @@ Esteu segur que vols substituir el vostre certificat?
     <message>
         <source>Deafened (self)</source>
         <translation>Ensordit (auto)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Ignora el local (síntesi de veu)</translation>
     </message>
 </context>
 <context>
@@ -4233,26 +4217,6 @@ Aquest camp descriu la mida d&apos;un dispositiu LCD. La mida es mostra en píxe
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>enllaç a %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>Enllaç FTP a %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>enllaç del jugador</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>enllaç del canal</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 enllaç</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>El servidor està connectat</translation>
     </message>
@@ -4320,10 +4284,6 @@ Aquest camp descriu la mida d&apos;un dispositiu LCD. La mida es mostra en píxe
         <translation>Activa o desactiva les notificacions pels esdeveniments de%1</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Commuta la síntesi de veu per a %1 esdeveniments</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Cliqueu aquí per conmutar la notificació de so per a %1 esdeveniments</translation>
     </message>
@@ -4353,12 +4313,7 @@ Aquest camp descriu la mida d&apos;un dispositiu LCD. La mida es mostra en píxe
         <translation>Camí cap al fitxer de so de les notificacions dels esdeveniments de %1.&lt;br /&gt;Cliqueu un cop per reproduir&lt;br /&gt;Dos per canviar-ho&lt;br /&gt;Assegureu-vos que les notificacions de so per a aquests esdeveniments estan habilitades o aquest camp no tindrà cap efecte.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Feu clic aquí per activar o desactivar la síntesi de veu per als esdeveniments de %1.&lt;br /&gt;Si es marca, el Mumble usa la síntesi de veu per llegir els esdeveniments de %1. La síntesi de veu també pot llegir el contingut de l&apos;esdeveniment, però no els arxius de so. La síntesi de veu i els fitxers de so no es poden utilitzar al mateix temps.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Cliqueu aquí per a activar o desactivar les notificacions de so pels esdeveniments de %1. &lt;br /&gt;Si es marca, el Mumble utilitza un fitxer de so predefinit pels esdeveniments de %1. Els fitxers de so i la síntesi de veu no es poden utilitzar al mateix temps.</translation>
     </message>
@@ -4379,40 +4334,12 @@ Aquest camp descriu la mida d&apos;un dispositiu LCD. La mida es mostra en píxe
         <translation>Notificació</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Síntesi de veu</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Fitxer de so</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Camí</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Síntesi de veu</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Volum del motor de la síntesi de veu</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Aquest és el volum utilitzat per a la síntesi de veu.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Llindar de la longitud</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Llindar de la longitud del missatge per al motor de síntesi de veu</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Aquest és el llindar de longitud utilitzat per al motor de la síntesi de veu.&lt;/b&gt;&lt;br /&gt;Els missatges que superin que aquest límit no es llegiran sencers en veu alta.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4425,14 +4352,6 @@ Aquest camp descriu la mida d&apos;un dispositiu LCD. La mida es mostra en píxe
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Accepta només murmuris dels amics</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Si es marca, els missatges de text que envieu se us llegiran amb síntesi de veu</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Llegeix-me els meus missatges</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4453,22 +4372,6 @@ Aquest camp descriu la mida d&apos;un dispositiu LCD. La mida es mostra en píxe
     <message>
         <source>Highlight</source>
         <translation>Destacat</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Si està activat, la síntesi de veu no llegirà l&apos;abast del missatge.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Omet l&apos;Abast del Missatge</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Si està activat, la síntesi de veu no llegirà l&apos;autor del missatge.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Omet l&apos;Autor del Missatge</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4523,14 +4426,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
         <translation>Activa o desactiva la limitació de missatges pels esdeveniments de %1 </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Cliqueu-ho per activar la síntesi de veu</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Activa la síntesi de veu</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Cliqueu aquí per canviar el límit dels esdeveniments de %1. &lt;br /&gt;Si es marca, les notificacions d&apos;aquest tipus d&apos;esdeveniment no es reproduiran quan el recompte d&apos;usuaris del servidor superi el llindar establert.</translation>
     </message>
@@ -4549,10 +4444,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Volum de la síntesi de veu</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4587,14 +4478,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
         <translation>Utilitzeu les tecles amunt i avall per navegar pels tipus de missatges. Utilitzeu les tecles esquerra i dreta per navegar entre les possibilitats de notificació d&apos;un sol tipus de missatge.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>Estableix el llindar de la durada</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>Volum de la síntesi de veu</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>Longitud màxima del registre del xat</translation>
     </message>
@@ -4617,10 +4500,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>Destaca la finestra de la caixa de verificació del missatge</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>Llegeix el missatge amb la caixa de verificació de la síntesi de veu</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5426,10 +5305,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
         <translation>Mostra el comentari de l&apos;usuari %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Missatge per al canal %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Connectat.</translation>
     </message>
@@ -5590,10 +5465,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
         <translation>A %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Missatge per a %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Esteu segur que voleu restablir el comentari de l&apos;usuari %1?</translation>
     </message>
@@ -5608,10 +5479,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
     <message>
         <source>Sending message to channel %1</source>
         <translation>S&apos;està enviant el missatge al canal%1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Missatge a l&apos;arbre %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5899,18 +5766,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Activa o desactiva el mode ensordit. En el mode ensordit, no sentireu res. El mode ensordit també us traurà la paraula.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Síntesi de veu</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Activa o desactiva la síntesi de veu</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Activa o desactiva la síntesi de veu. Només es llegiran els missatges indicats al diàleg de la Síntesi de Veu de la Configuració.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6404,10 +6259,6 @@ El paràmetre només serà per als missatges nous, els que ja s&apos;han mostrat
         <translation>%1 ha marxat del canal i s&apos;ha desconnectat.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Missatge de %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Teniu l&apos;Arrossegament de l&apos;Usuari establert a &quot;No Fer Res&quot; així que l&apos;usuari s&apos;ha mogut.</translation>
     </message>
@@ -6640,14 +6491,6 @@ al menú contextual del canal.</translation>
     <message>
         <source>Activity log</source>
         <translation>Registre de l&apos;activitat</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Desactiveu localment la síntesi de veu dels missatges text del xat d&apos;aquest usuari.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Desactiva silenciosament la síntesi de veu per tots els missatges de text de l&apos;usuari.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6939,15 +6782,6 @@ al menú contextual del canal.</translation>
         <translation>Això obre el diàleg de l&apos;assistent del certificat</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>Activa o desactiva la síntesi de veu</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>Això activa o desactiva la síntesi de veu</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>Obre el diàleg &quot;Quant al&quot;</translation>
@@ -7121,10 +6955,6 @@ al menú contextual del canal.</translation>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>Mou aquest usuari al vostre canal actual.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>Desactiva la Síntesi de veu</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8532,10 +8362,6 @@ Per actualitzar aquests fitxers a la darrera versió, feu clic al botó de sota.
         <translation>Ignora els missatges</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Desactiva la síntesi de veu</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>&quot;%1&quot; no es pot guardar de forma permanent i es perdra en reiniciar perquè %2 no té certificat.</translation>
     </message>
@@ -8570,10 +8396,6 @@ Per actualitzar aquests fitxers a la darrera versió, feu clic al botó de sota.
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Cliqueu aquí per activar o desactivar les notificacions per a so de tots els esdeveniments</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Activa o desactiva la síntesi de veu per a tots els esdeveniments</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

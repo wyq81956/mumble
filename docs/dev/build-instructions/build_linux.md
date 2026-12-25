@@ -31,7 +31,6 @@ sudo apt install \
   libogg-dev \
   libsndfile1-dev \
   libopus-dev \
-  libspeechd-dev \
   libavahi-compat-libdnssd-dev \
   libxcb-xinerama0 \
   libzeroc-ice-dev \
@@ -72,7 +71,6 @@ sudo apt install \
   libprotoc-dev \
   libqt6svg6-dev \
   libsndfile1-dev \
-  libspeechd-dev \
   libspeexdsp-dev \
   libssl-dev \
   libxcb-xinerama0 \
@@ -112,7 +110,6 @@ protobuf-devel \
 libsndfile-devel \
 libXi-devel \
 libXext-devel \
-speech-dispatcher-devel \
 avahi-compat-libdns_sd-devel \
 alsa-lib-devel \
 libICE-devel \
@@ -138,7 +135,6 @@ sudo zypper install \
   poco-devel \
   libsndfile-devel \
   libXi-devel \
-  libspeechd-devel \
   avahi-compat-mDNSResponder-devel \
   alsa-devel \
   libcap-devel \
@@ -176,7 +172,6 @@ sudo pacman -S --needed \
   libsndfile \
   opus \
   speexdsp \
-  speech-dispatcher \
   avahi \
   libxcb \
   libxinerama \

@@ -2126,14 +2126,6 @@ Mumbleは現在開発中であり、開発チームはより多くのユーザ�
         <translation>通知設定</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>通知を読み上げあなたに伝えます。</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>テキスト読み上げを無効にして、代わりにサウンドファイルを再生します。</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1ms</translation>
     </message>
@@ -2168,10 +2160,6 @@ Mumbleは現在開発中であり、開発チームはより多くのユーザ�
     <message>
         <source>Use high contrast graphics</source>
         <translation>ハイコントラストの画像を使う</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>カスタムのテキスト・トゥ・スピーク設定を保持します。</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3090,10 +3078,6 @@ Are you sure you wish to replace your certificate?
     <message>
         <source>Deafened (self)</source>
         <translation>聴取禁止 (セルフ)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4224,26 +4208,6 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>[ 日付が %1 に変更されます ]</translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>%1 へのリンク</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>プレイヤリンク</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>チャンネルリンク</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 リンク</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>サーバ接続確立</translation>
     </message>
@@ -4311,10 +4275,6 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>イベント「%1」のためのポップアップ通知を切り替える</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>イベント「%1」のためのテキスト読み上げを切り替える</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>イベント「%1」の音声通知を切り替えるためにはここをクリック</translation>
     </message>
@@ -4344,12 +4304,7 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>イベント「%1」のときに音声通知のために使用するサウンドファイルのパス&lt;br /&gt;シングルクリックで再生&lt;br /&gt;ダブルクリックで変更&lt;br /&gt;これらのイベントのための音声通知が有効であるか、またはこのフィールドが無効であることを確認してください。</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>イベント「%1」の音声通知を切り替えるためにはここをクリック。&lt;br /&gt;チェックされた場合、あなたが用意したイベント「%1」を示す音声ファイルが使用さる。サウンドファイルと適すと読み上げは同時に使用することはできない。</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>イベント「%1」のときに音声通知を切り替えるにはここをクリックしてください。&lt;br /&gt; もしチェックしたなら、Mumble はイベント「%1」に設定された音声ファイルを再生します。音声ファイルとTTSは同時に使えません。</translation>
     </message>
@@ -4370,40 +4325,12 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>通知</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>テキスト読み上げ</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>サウンドファイル</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>パス</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>テキスト読み上げ</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>テキスト読み上げエンジンの音量</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;この音量は合成音声に用いられます。&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>長さの上限</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>テキスト読み上げエンジンにおける長さの上限値</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;テキスト読み上げエンジンにおける長さの上限値です。&lt;/b&gt;&lt;br /&gt;上限より長いものは、最後まで読み上げられません。</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4416,14 +4343,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Only accept whispers from friends</source>
         <translation>フレンドからのささやきのみ受け付ける</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>有効にするとあなたが送信したテキストメッセージがTTSにより読まれます</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>自分が送信したメッセージを読み上げる</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4443,22 +4362,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     </message>
     <message>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4512,14 +4415,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4537,10 +4432,6 @@ The setting only applies for new messages, the already shown ones will retain th
     </message>
     <message>
         <source> dB</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4576,14 +4467,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4605,10 +4488,6 @@ The setting only applies for new messages, the already shown ones will retain th
     </message>
     <message>
         <source>Highlight window for message checkbox</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5415,10 +5294,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>ユーザ %1 のコメントを見ます</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>チャンネル %1 へのメッセージ</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>サーバに接続しました。</translation>
     </message>
@@ -5579,10 +5454,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>%1 宛: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>%1 へのメッセージ</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>ユーザ %1 のコメントをリセットしますか?</translation>
     </message>
@@ -5597,10 +5468,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Sending message to channel %1</source>
         <translation>チャンネル %1 に送信するメッセージ</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>tree %1 宛メッセージ</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5889,18 +5756,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>あなた自身を聴取禁止にしたり、解除したりします。あなたは何も聞くことができません。聴取禁止にすると発言も禁止にします。</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>テキスト読み上げ(&amp;T)</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>テキスト読み上げの切り替え</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>テキスト読み上げエンジンを有効にするかどうか。設定ダイアログにてテキスト読み上げが有効になっているメッセージのみ読み上げられます。</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6394,10 +6249,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>%1 からのメッセージ</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6626,14 +6477,6 @@ the channel&apos;s context menu.</source>
     </message>
     <message>
         <source>Activity log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6924,15 +6767,6 @@ the channel&apos;s context menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation type="unfinished"></translation>
@@ -7105,10 +6939,6 @@ the channel&apos;s context menu.</source>
     </message>
     <message>
         <source>Moves this user to your current channel.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8516,10 +8346,6 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation type="unfinished">メッセージを無視する</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8553,10 +8379,6 @@ To upgrade these files to their latest versions, click the button below.</source
     </message>
     <message>
         <source>Click here to toggle sound notifications for all events</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

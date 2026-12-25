@@ -15,7 +15,6 @@ sudo apt -y install \
 	'^libxcb.*-dev' libx11-xcb-dev libglu1-mesa-dev libxrender-dev libxi-dev libxkbcommon-dev libxkbcommon-x11-dev libegl1-mesa-dev \
 	`# TODO: can we get rid of these by replacing with vcpkg packages?` \
 	libsm-dev \
-	libspeechd-dev \
 	libavahi-compat-libdnssd-dev \
 	libasound2-dev
 

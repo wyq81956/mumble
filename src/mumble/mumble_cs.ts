@@ -2128,14 +2128,6 @@ Mumble je pod neustálým vývojem, a tým vývojářů se chce zaměřit na fun
         <translation>Nastavení oznamení</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Použít Text-Na-Řeč pro čtení oznámení a zpráv pro Vás.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Vypnout Text-Na-Řeč a míst toho použít zvuky.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble je pod neustálým vývojem, a tým vývojářů se chce zaměřit na fun
     <message>
         <source>Use high contrast graphics</source>
         <translation>Použít grafiku s vysokým kontrastem</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Ponechat vlastní nastavení Text-Na-Řeč.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3096,10 +3084,6 @@ Jste si jisti, že chcete certifikát nahradit?
     <message>
         <source>Deafened (self)</source>
         <translation>Ohlušen (sám sebe)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -4228,26 +4212,6 @@ Toto pole popisuje velikost LCD zařízení. Velikost je udávána buď v pixele
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>odkaz na %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>odkaz hráče</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>odkaz kanálu</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>odkaz %1</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4315,10 +4279,6 @@ Toto pole popisuje velikost LCD zařízení. Velikost je udávána buď v pixele
         <translation>Zapnout vyskakující oznamení pro události %1</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Zapnout Text-Na-Řeč pro události %1</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Klikněte zde pro zapnutí oznámení zvukem pro události %1</translation>
     </message>
@@ -4348,12 +4308,7 @@ Toto pole popisuje velikost LCD zařízení. Velikost je udávána buď v pixele
         <translation>Cesta k zvukovému souboru, který bude použit pro oznámení zvukem v případě událostí %1.&lt;br /&gt;Jednou klikněte pro přehrání&lt;br /&gt;Dvakrát pro změnu&lt;br /&gt;Ujistěte se, že oznámení zvukem jsou pro tyto události povoleny, nebo toto pole nebude mít žádný účinek.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Klikněte zde pro zapnutí Textu-Na-Řeč pro události %1.&lt;br /&gt;Je-li zaškrtnuto. Mumble použije Text-Na-Řeč, aby Vám události %1 nahlas přečetl. Text-Na-Řeč je také schopen přečíst obsah události, což není tak pravda pro zvukové soubory. Text-Na-Řeč a zvukové soubory nemůžou být používány najednou.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>klikněte zde pro zapnutí oznámení zvukem pro události %1.&lt;br /&gt;Je-li zaškrtnuto, Mumble použije zvukový soubor Vámi přednastavený, pro signalizaci událostí %1. Zvukové soubory a Text-Na-Řeč nemůžou být použity najednou.</translation>
     </message>
@@ -4374,40 +4329,12 @@ Toto pole popisuje velikost LCD zařízení. Velikost je udávána buď v pixele
         <translation>Oznámení</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Text-Na-Řeč</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Zvukový soubor</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Cesta</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Text na Řeč</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Hlasitost Textu-Na-Řeč</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Toto je hlasitost použitá pro syntézu hlasu.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Maximální Délka</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Maximální délka zprávy pro Text-Na-Řeč</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Toto je maximální délka zprávy použitá Textem-Na-Řeč.&lt;/b&gt;&lt;br /&gt;Zprávy delší než tento limit nebudou nahlas přečteny v celé svojí délce.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4420,14 +4347,6 @@ Toto pole popisuje velikost LCD zařízení. Velikost je udávána buď v pixele
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Šepoty přijímat pouze od přátel</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Pokud zapnuto, textové zprávy, které odesíláte, Vám budou přečteny zpátky pomocí Textu-Na-Řeč</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Vlastní zprávy přečíst zpět</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4447,22 +4366,6 @@ Toto pole popisuje velikost LCD zařízení. Velikost je udávána buď v pixele
     </message>
     <message>
         <source>Highlight</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4516,14 +4419,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4542,10 +4437,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source> dB</source>
         <translation type="unfinished"> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4580,14 +4471,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4609,10 +4492,6 @@ The setting only applies for new messages, the already shown ones will retain th
     </message>
     <message>
         <source>Highlight window for message checkbox</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5419,10 +5298,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Zobrazit komentář na uživatele %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Zpráva do kanálu %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Připojen.</translation>
     </message>
@@ -5583,10 +5458,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Pro %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Zpráva pro %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Jste si jisti, že chcete resetovat komentář uživatele %1?</translation>
     </message>
@@ -5601,10 +5472,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Sending message to channel %1</source>
         <translation>Odesílám zprávu do kanálu %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Zpráva pro strom %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5892,18 +5759,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Ohlušit sám sebe nebo zrušit ohlušení. Když jste ohlušeni, tak nic neuslyšíte. Ohlušením se také zeslabíte.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Text-Na-Řeč</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Zapnout Text-Na-Řeč</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Zapnout nebo vypnout text-na-řeč. Pouze zprávy povolené pro text-na-řeč v dialogovém okně nastavení budou přečteny.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6397,10 +6252,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>%1 opustil kanál a odpojil se.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Zpráva od %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6632,14 +6483,6 @@ kontextové nabídce kanálů.</translation>
     </message>
     <message>
         <source>Activity log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6930,15 +6773,6 @@ kontextové nabídce kanálů.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation type="unfinished"></translation>
@@ -7111,10 +6945,6 @@ kontextové nabídce kanálů.</translation>
     </message>
     <message>
         <source>Moves this user to your current channel.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8522,10 +8352,6 @@ Pro aktualizaci těchto souborů na jejich poslední verzi, klikněte na tlačí
         <translation type="unfinished">Ignorovat zprávy</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8559,10 +8385,6 @@ Pro aktualizaci těchto souborů na jejich poslední verzi, klikněte na tlačí
     </message>
     <message>
         <source>Click here to toggle sound notifications for all events</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

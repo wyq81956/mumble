@@ -129,16 +129,6 @@
 	PROCESS(audio_backend, PORTAUDIO_OUTPUT_KEY, iPortAudioOutput)
 
 
-#define TTS_SETTINGS                                    \
-	PROCESS(tts, TTS_ENABLE_KEY, bTTS)                  \
-	PROCESS(tts, TTS_VOLUME_KEY, iTTSVolume)            \
-	PROCESS(tts, TTS_THRESHOLD_KEY, iTTSThreshold)      \
-	PROCESS(tts, TTS_READBACK_KEY, bTTSMessageReadBack) \
-	PROCESS(tts, TTS_IGNORE_SCOPE_KEY, bTTSNoScope)     \
-	PROCESS(tts, TTS_IGNORE_AUTHOR_KEY, bTTSNoAuthor)   \
-	PROCESS(tts, TTS_LANGAGE_KEY, qsTTSLanguage)
-
-
 #define PRIVACY_SETTINGS PROCESS(privacy, HIDE_OS_FROM_SERVER_KEY, bHideOS)
 
 
@@ -331,7 +321,6 @@
 	POSITIONAL_AUDIO_SETTINGS  \
 	NETWORK_SETTINGS           \
 	AUDIO_BACKEND_SETTINGS     \
-	TTS_SETTINGS               \
 	PRIVACY_SETTINGS           \
 	UI_SETTINGS                \
 	UPDATE_SETTINGS            \
@@ -363,8 +352,6 @@
 	NETWORK_SETTINGS                                     \
 	INTERMEDIATE_OPERATION                               \
 	AUDIO_BACKEND_SETTINGS                               \
-	INTERMEDIATE_OPERATION                               \
-	TTS_SETTINGS                                         \
 	INTERMEDIATE_OPERATION                               \
 	PRIVACY_SETTINGS                                     \
 	INTERMEDIATE_OPERATION                               \

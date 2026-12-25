@@ -813,39 +813,6 @@ Speak loudly, as when you are annoyed or excited. Decrease the volume in the sou
      </widget>
     </item>
     <item>
-     <widget class="QGroupBox" name="qgbNotifications">
-      <property name="title">
-       <string>Notification settings</string>
-      </property>
-      <layout class="QVBoxLayout" name="verticalLayout_10">
-       <item>
-        <widget class="QRadioButton" name="qrbNotificationTTS">
-         <property name="text">
-          <string>Use Text-To-Speech to read notifications and messages to you.</string>
-         </property>
-         <property name="checked">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="qrbNotificationSounds">
-         <property name="text">
-          <string>Disable Text-To-Speech and use sounds instead.</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="qrbNotificationCustom">
-         <property name="text">
-          <string>Keep custom Text-To-Speech settings.</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-    </item>
-    <item>
      <spacer name="verticalSpacer_8">
       <property name="orientation">
        <enum>Qt::Vertical</enum>
@@ -987,9 +954,6 @@ Speak loudly, as when you are annoyed or excited. Decrease the volume in the sou
   <tabstop>qrbQualityBalanced</tabstop>
   <tabstop>qrbQualityUltra</tabstop>
   <tabstop>qrbQualityCustom</tabstop>
-  <tabstop>qrbNotificationTTS</tabstop>
-  <tabstop>qrbNotificationSounds</tabstop>
-  <tabstop>qrbNotificationCustom</tabstop>
   <tabstop>qcbHeadphone</tabstop>
   <tabstop>qgvView</tabstop>
  </tabstops>

@@ -2128,14 +2128,6 @@ Mumble devamlı olarak geliştirilmektedir ve geliştirme ekibi kullanıcıları
         <translation>Bildirim ayarları</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Konuşma sentezini size yollanan mesaj ve bildirimleri okumak için kullan.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Konuşma sentezini devre dışı bırak ve yerine sesleri kullan.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble devamlı olarak geliştirilmektedir ve geliştirme ekibi kullanıcıları
     <message>
         <source>Use high contrast graphics</source>
         <translation>Yüksek kontrastlı grafik kullan</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Özel konuşma sentezi ayarlarını koru.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3094,10 +3082,6 @@ Sertifikanızı değiştirmek istediğinize emin misiniz?
     <message>
         <source>Deafened (self)</source>
         <translation>Sağır edildi (kendisi)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Yerel Yoksay (Metinden Konuşmaya)</translation>
     </message>
 </context>
 <context>
@@ -4232,26 +4216,6 @@ Bu alan LCD aygıtın boyutunu belirtir. Boyut ya piksel olarak (Grafik LCD ekra
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>%1 adresiyle bağlantı</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>%1 için FTP bağlantısı</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>oyuncu bağlantısı</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>kanal bağlantısı</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 bağlantı</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Sunucu bağlı</translation>
     </message>
@@ -4319,10 +4283,6 @@ Bu alan LCD aygıtın boyutunu belirtir. Boyut ya piksel olarak (Grafik LCD ekra
         <translation>%1 olayları için pop-up bildirimlerini açıp kapat</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>%1 olayları için konuşma sentezini aç veya kapat</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>%1 olayları için sesli bildirimleri açıp kapat</translation>
     </message>
@@ -4352,12 +4312,7 @@ Bu alan LCD aygıtın boyutunu belirtir. Boyut ya piksel olarak (Grafik LCD ekra
         <translation>%1 olaylarının ses bildirimleri için ses dosyalarına erişim yolu&lt;br /&gt;Çalmak için tıklayın&lt;br /&gt;Değiştirmek için çift tıklayın&lt;br /&gt;Bu olaylar için sesli bildirimlerin etkinleştirildiğinden emin olunuz, aksi takdirde bu alanın hiçbir etkisi olmaz.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>%1 olayları için konuşma sentezini açık kapamak için buraya tıklayınız.&lt;br /&gt;Etkinleştirilirse, Mumble %1 olaylarını yüksek sesle ve konuşma sentezi ile okur. Konuşma sentezi olayın içeriğini de okuyabilir ki ses dosyaları bunu yapamaz. Konuşma sentezi ve ses dosyaları aynı zamanda kullanılamaz.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>%1 olayları için sesli bildirimleri açıp kapamak için buraya tıklayınız.&lt;br /&gt;Etkinleştirilirse, Mumble seçtiğiniz ses dosyasını %1 olaylarını belirtmek için çalar. Ses dosyaları ve konuşma sentezi aynı zamanda kullanılamaz.</translation>
     </message>
@@ -4378,40 +4333,12 @@ Bu alan LCD aygıtın boyutunu belirtir. Boyut ya piksel olarak (Grafik LCD ekra
         <translation>Bildirim</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Konuşma sentezi</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Ses dosyası</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Yol</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Konuşma Sentezi</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Konuşma sentezinin seviyesi</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Bu, konuşma sentezi için kullanılacak ses seviyesidir.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Uzunluk sınırı</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Konuşma sentezi için mesaj uzunluğu sınırı</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Bu, konuşma sentezi için mesaj uzunluğu sınırıdır.&lt;/b&gt;&lt;br /&gt;Bu sınırı geçen mesajların tüm içeriği yüksek sesle okunmayacaktır.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4424,14 +4351,6 @@ Bu alan LCD aygıtın boyutunu belirtir. Boyut ya piksel olarak (Grafik LCD ekra
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Sadece arkadaşların fısıltılarını kabul et</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Etkinleştirilirse, sizin yolladığınız mesajlar konuşma sentezi ile okunacaktır</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Kendi mesajlarımı oku</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4452,22 +4371,6 @@ Bu alan LCD aygıtın boyutunu belirtir. Boyut ya piksel olarak (Grafik LCD ekra
     <message>
         <source>Highlight</source>
         <translation>Vurgula</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Eğer seçiliyse, konuşma sentezi mesaj kapsamını belirlemeyecektir.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Mesaj Kapsamını Atla</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Eğer seçiliyse, konuşma sentezi mesaj yazarını belirlemeyecektir.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Mesaj Yazarını Atla</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4522,14 +4425,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
         <translation>%1 olayları için mesaj sınırlama davranışını değiştir </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Metin okumayı etkinleştirmek için tıklayın</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Metin Okumayı Etkinleştir</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>%1 olayları için sınırlamayı değiştirmek için buraya tıklayın.&lt;br /&gt;İşaretlenirse, sunucudaki kullanıcı sayısı ayarlanan eşiği aştığında bu olay türü için bildirimler oynatılmayacaktır.</translation>
     </message>
@@ -4548,10 +4443,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Konuşma sentezi ses seviyesi</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4586,14 +4477,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
         <translation>Mesaj türleri arasında gezinmek için yukarı ve aşağı tuşlarını kullanın. Sağ ve sol tuşlarını tek bir mesaj türü için bildirim imkânları arasında gezinmek için kullanın.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>Uzunluk eşiğini ayarla</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>Konuşma sentezi ses seviyesi</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>Azami sohbet kütük boyutu</translation>
     </message>
@@ -4616,10 +4499,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>Mesaj için pencereyi vurgula onay kutusu</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>Mesajı konuşma sentezi kullanarak oku onay kutusu</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5425,10 +5304,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
         <translation>%1 adlı kullanıcının yorumuna bak</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>%1 adlı kanala mesaj</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Bağlandı.</translation>
     </message>
@@ -5589,10 +5464,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
         <translation>Şuna: %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>%1 adlı kullanıcıya mesaj</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>%1 adlı kullanıcının yorumunu sıfırlamak istediğinizden emin misiniz?</translation>
     </message>
@@ -5607,10 +5478,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
     <message>
         <source>Sending message to channel %1</source>
         <translation>%1 adlı kanala mesaj gönderiliyor</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>%1 ağacına mesaj</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5898,18 +5765,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Sizi sağır eder ya da bunu kaldırır. Sağırken hiçbir şey duymazsınız. Kendinizi sağır etmeniz aynı zamanda sizi susturacaktır.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>Konu&amp;şma Sentezi</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Konuşma sentezini açıp kapatır</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Konuşma sentezini etkinleştirip devre dışı bırakır. Sadece yapılandırma penceresinde konuşma sentezi için işaretlenen mesajlar söylenecektir.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6403,10 +6258,6 @@ Bu ayar sadece yeni mesajlara uygulanır, zaten görüntülenmiş olanlar öncek
         <translation>%1 kanaldan ayrıldı ve bağlantıyı kesti.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>%1 tarafından mesaj</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Kullanıcı Kaydırmayı &quot;Hiçbir Şey Yapma&quot; olarak ayarladığınızdan kullanıcı taşınmadı.</translation>
     </message>
@@ -6639,14 +6490,6 @@ filtrelenmesi için ilave kanallar ekleyebilirsiniz.</translation>
     <message>
         <source>Activity log</source>
         <translation>Etkinlik günlüğü</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Bu kullanıcının metin sohbet mesajları için TTS&apos;yi yerel olarak devre dışı bırakın.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Kullanıcıdan gelen tüm metin mesajları için TTS&apos;yi sessizce devre dışı bırakır.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6938,15 +6781,6 @@ filtrelenmesi için ilave kanallar ekleyebilirsiniz.</translation>
         <translation>Bu, sertifika sihirbazı diyaloğunu açacaktır</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>Konuşma sentezi durumunu değiştir</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>Bu, konuşma sentezini etkinleştirecek/devre dışı bırakacaktır</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>Hakkında diyaloğunu aç</translation>
@@ -7120,10 +6954,6 @@ filtrelenmesi için ilave kanallar ekleyebilirsiniz.</translation>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>Bu kullanıcıyı geçerli kanalınıza taşır.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>Konuşma &amp;Sentezini Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8531,10 +8361,6 @@ Bu dosyaları son sürümlerine güncellemek için aşağıdaki düğmeyi tıkla
         <translation>Mesajları Görmezden Gel</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>TTS&apos;yi devre dışı bırak</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>&quot;%1&quot; kalıcı olarak kaydedilemedi ve yeniden başlatma sırasında kayboldu çünkü %2&apos;nin sertifikası yok.</translation>
     </message>
@@ -8569,10 +8395,6 @@ Bu dosyaları son sürümlerine güncellemek için aşağıdaki düğmeyi tıkla
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Tüm etkinlikler için sesli bildirimleri değiştirmek için burayı tıklayın</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Tüm etkinlikler için TTS&apos;e(Metinden Konuşmaya) geçiş yapın</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

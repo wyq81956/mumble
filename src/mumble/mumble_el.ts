@@ -2128,14 +2128,6 @@ Mumble is under continuous development, and the development team wants to focus 
         <translation>Ρυθμίσεις ειδοποιήσεων</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Χρήση Text-to-Speech για ανάγνωση ειδοποιήσεων και μηνυμάτων.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Απενεργοποίηση του Text-To-Speech και χρήση ήχου αντ &apos; αυτού.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble is under continuous development, and the development team wants to focus 
     <message>
         <source>Use high contrast graphics</source>
         <translation>Χρήση γραφικών μεγάλης αντίθεσης</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Διατήρηση των Text-to-Speech ρυθμίσεων.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3095,10 +3083,6 @@ Are you sure you wish to replace your certificate?
     <message>
         <source>Deafened (self)</source>
         <translation>Κωφωμένος (εαυτός)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Τοπική αγνόηση (Text-To-Speech)</translation>
     </message>
 </context>
 <context>
@@ -4233,26 +4217,6 @@ This field describes the size of an LCD device. The size is given either in pixe
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>σύνδεσμος στο %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>Σύνδεσμος FTP σε %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>σύνδεσμος παίκτη</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>σύνδεσμος καναλιού</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 σύνδεσμος</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Διακομιστής συνδέθηκε</translation>
     </message>
@@ -4320,10 +4284,6 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>Έμφανιση/Απόκρυψη των αναδυόμενων ειδοποιήσεων για τα συμβάντα %1</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Έμφανιση/Απόκρυψη του Text-To-Speech για τα συμβάντα %1</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Κάντε κλικ εδώ για να ενεργοποιήσετε/απενεργοποιήσετε μιά ειδοποίηση ήχου για τα συμβάντα %1</translation>
     </message>
@@ -4353,12 +4313,7 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>Διαδρομή για το αρχείο ήχου που χρησιμοποιείται για ειδοποιήσεις ήχου για τα συμβάντα %1&lt;br /&gt;Μονό κλικ για αναπαραγωγή&lt;br /&gt;Διπλό κλικ για αλλαγή&lt;br /&gt; Βεβαιωθείτε ότι οι ειδοποιήσεις ήχου για αυτά τα συμβάντα είναι ενεργοποιημένες αλλιώς αυτό το πεδίο δεν θα έχει κανένα αποτέλεσμα.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Κάντε κλικ εδώ για έμφανιση/απόκρυψη του Text-To-Speech για τα συμβάντα %1&lt;br /&gt;Εάν είναι επιλεγμένο, το Mumble χρησιμοποιεί το Text-To-Speech για να σας διαβάσει τα συμβάντα %1. Το Text-To-Speech μπορεί επίσης να διαβάσει τα περιεχόμενα του συμβάντος, κάτι που δεν ισχύει με τα αρχεία ήχου. Τα αρχεία Text-To-Speech και ήχου δεν μπορούν να χρησιμοποιηθούν ταυτόχρονα.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Κάντε κλικ εδώ για να ενεργοποιήσετε/απενεργοποιήσετε μιά ειδοποίηση ήχου για τα συμβάντα %1&lt;br /&gt;Εάν είναι επιλεγμένο, το Mumble χρησιμοποιεί ένα προκαθορισμένο από εσάς αρχείο ήχου για να υποδείξει τα συμβάντα %1. Τα αρχεία ήχου και το Text-To-Speech δεν μπορούν να χρησιμοποιηθούν ταυτόχρονα.</translation>
     </message>
@@ -4379,40 +4334,12 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>Γνωστοποίηση</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Text-To-Speech</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Αρχείο ήχου</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Διαδρομή</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Text-To-Speech</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Ένταση Ήχου του Μηχανισμού Text-To-Speech</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Αυτή είναι η ένταση του ήχου που χρησιμοποιείται για την σύνθεση φωνής.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Μήκος όριου</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Μήκος του μηνύματος όριου για Text-To-Speech</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Αυτό είναι το χρονικό όριο που χρησιμοποιείται για το Text-To-Speech.&lt;/b&gt;&lt;br /&gt;Μηνύματα περισσότερο από αυτό το όριο δεν θα πρέπει να αναγνωστούν δυνατά σε όλο το μήκος τους.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4425,14 +4352,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Αποδοχή ψυθίρων μόνο από φίλους</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Εάν είναι ενεργοποιημένο, τα μηνύματα κειμένου που στέλνετε θα διαβαστούν σε σας με το TTS</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Ανάγνωση των δικών σας μηνμάτων</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4453,22 +4372,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Highlight</source>
         <translation>Επισήμανση</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Εάν είναι ενεργοποιημένο, το TTS δεν υπαγορεύει το εύρος του μηνύματος.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Παράλειψη εύρους μηνύματος</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Εάν είναι ενεργοποιημένο, το TTS δεν θα υπαγορεύει τον συντάκτη του μηνύματος.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Παράλειψη συντάκτη μηνύματος</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4523,14 +4426,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Εναλλαγή περιοριστικής συμπεριφοράς μηνύματος για %1 συμβάντα </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Πατήστε για ενεργοποίηση Κείμενο-σε-Ομιλία</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Ενεργοποίηση Κείμενο-σε-Ομιλία</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Κάντε κλικ εδώ για εναλλαγή του περιορισμού για %1 συμβάντα.&lt;br /&gt;Εάν είναι επιλεγμένο, οι ειδοποιήσεις για αυτόν τον τύπο συμβάντος δεν θα αναπαράγονται όταν ο αριθμός των χρηστών στον διακομιστή υπερβεί το καθορισμένο όριο.</translation>
     </message>
@@ -4549,10 +4444,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Ένταση μετατροπής κειμένου σε ομιλία</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4587,14 +4478,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4616,10 +4499,6 @@ The setting only applies for new messages, the already shown ones will retain th
     </message>
     <message>
         <source>Highlight window for message checkbox</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5426,10 +5305,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Προβολή σχολίου του χρήστη %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Μήνυμα στο κανάλι %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Συνδεδεμένο.</translation>
     </message>
@@ -5590,10 +5465,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Στον %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Μήνυμα στον %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να κάνετε reset το σχόλιο του χρήστη %1;</translation>
     </message>
@@ -5608,10 +5479,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Sending message to channel %1</source>
         <translation>Γίνεται αποστολή μηνύματος στο κανάλι %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Μήνημα στο δέντρο καναλιών %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5899,18 +5766,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Κωφώστε ή ξεκωφώστε τον εαυτό σας. Όταν είστε κωφωμένος, δεν θα ακούτε τίποτα. Όταν κωφώνεστε, φιμώνεστε επίσης.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Text-To-Speech</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Ενεργοποίηση/Απενεργοποίηση Text-To-Speech</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Ενεργοποίηση ή απενεργοποίηση του μηχανισμού text-to-speech. Μόνο τα μηνύματα που είναι ενεργοποιημένα για το TTS στο παράθυρο Διαμόρφωσης θα διαβαστούν δυνατά.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6404,10 +6259,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Ο %1 έφυγε από το κανάλι και αποσυνδέθηκε.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Μήνυμα από τον %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Έχετε το Σύρσιμο Χρήστη ρυθμισμένο να &quot;Μην κάνει τίποτα&quot;, οπότε ο χρήστης δεν μετακινήθηκε.</translation>
     </message>
@@ -6640,14 +6491,6 @@ the channel&apos;s context menu.</source>
     <message>
         <source>Activity log</source>
         <translation>Αρχείο καταγραφής δραστηριότητας</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Τοπική απενεργοποίηση Text-To-Speech για τα μηνύματα συνομιλίας κειμένου αυτού του χρήστη.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Απενεργοποιεί αθόρυβα το Text-To-Speech για όλα τα μηνύματα κειμένου από τον χρήστη.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6939,15 +6782,6 @@ the channel&apos;s context menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation type="unfinished"></translation>
@@ -7120,10 +6954,6 @@ the channel&apos;s context menu.</source>
     </message>
     <message>
         <source>Moves this user to your current channel.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8532,10 +8362,6 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>Αγνόηση μηνυμάτων</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Απενεργοποίηση κειμένου σε ομιλία</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>Το &quot;%1&quot; δεν μπόρεσε να αποθηκευτεί οριστικά και χάνεται κατά την επανεκκίνηση επειδή το %2 δεν διαθέτει πιστοποιητικό.</translation>
     </message>
@@ -8570,10 +8396,6 @@ To upgrade these files to their latest versions, click the button below.</source
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Κάντε κλικ εδώ για εναλλαγή των ειδοποιήσεων ήχου για όλα τα συμβάντα</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Εναλλαγή κειμένου σε ομιλία για όλα τα συμβάντα</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

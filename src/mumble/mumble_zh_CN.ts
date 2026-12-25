@@ -2200,14 +2200,6 @@ Mumble 仍在持续开发中，开发团队希望能专注于大多数用户需�
         <translation>通知设置</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>启用语音播报来朗读通知和其他人的消息。</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>禁用语音播报，改用提示音。</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 毫秒</translation>
     </message>
@@ -2242,10 +2234,6 @@ Mumble 仍在持续开发中，开发团队希望能专注于大多数用户需�
     <message>
         <source>Use high contrast graphics</source>
         <translation>使用高对比度图像</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>保留自定义的语音播报设置。</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3166,10 +3154,6 @@ Are you sure you wish to replace your certificate?
     <message>
         <source>Deafened (self)</source>
         <translation>扬声器关闭（自己）</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>本地屏蔽（语音播报）</translation>
     </message>
 </context>
 <context>
@@ -4304,26 +4288,6 @@ This field describes the size of an LCD device. The size is given either in pixe
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>链接到 %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>FTP 链接到 %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>播放器链接</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>频道链接</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 链接</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>加入服务器</translation>
     </message>
@@ -4423,10 +4387,6 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>开关“%1”事件的弹出通知</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>开关“%1”事件的语音播报</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>开关“%1”事件的提示音</translation>
     </message>
@@ -4456,14 +4416,9 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>为“%1”事件选择提示音文件路径。&lt;br /&gt;点击播放&lt;br /&gt;双击更改&lt;br /&gt;请确保这些事件已经开启提示音或者未设置其他提醒效果。</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>点击这里开关“%1”事件的语音播报。&lt;br /&gt;如果选中此选项，Mumble 将会使用文字转语音引擎为您播报“%1”事件。语音播报能够读出事件内容，这是提示音所不具备的功能。语音播报和提示音不能同时启用。</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
-        <translation>点击这里开关“%1”事件的提示音。&lt;br /&gt;如果选中此选项，Mumble 会使用您设定好的声音文件提示“%1”事件。提示音和语音播报不能同时启用。</translation>
+        <translation>点击这里开关“%1”事件的提示音。&lt;br /&gt;如果选中此选项，Mumble 会使用您设定好的声音文件提示“%1”事件。</translation>
     </message>
     <message>
         <source>Messages</source>
@@ -4482,40 +4437,12 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>通知</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>语音播报</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>提示音文件</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>路径</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>语音播报</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>语音播报引擎的音量</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;设置语音合成的音量&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>长度限制</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>语音播放引擎的消息长度限制</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;设置语音播报消息的长度&lt;/b&gt;&lt;br /&gt;超过这个长度限制的消息将不会被完整播报内容。</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4528,14 +4455,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Only accept whispers from friends</source>
         <translation>仅接受好友的密语</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>如果启用，您发送的文字消息也会被语音播报给您</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>播报自己的消息</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4556,22 +4475,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Highlight</source>
         <translation>窗口高亮</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>启用时，不会语音播报消息发送范围。</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>省略消息范围</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>启用时，不会语音播报消息发送者名称。</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>省略发言人名称</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4626,14 +4529,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>开关 %1 事件的消息限制 </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>点击启用语音播报</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>启用语音播报</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>点击这里切换 %1 事件的限制。&lt;br /&gt;勾选后，当服务器上的用户数量达到设置的阈值时，此事件类型的提醒将不会触发。</translation>
     </message>
@@ -4652,10 +4547,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source> dB</source>
         <translation> 分贝</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>语音播报音量</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4690,14 +4581,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>使用上下箭头在消息类型中导航。使用左右箭头在单个消息类型的通知选项间导航。</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>设置长度阈值</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>语音播报音量</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>最大聊天日志长度</translation>
     </message>
@@ -4720,10 +4603,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>有消息时高亮窗口选项</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>通过语音播报朗读消息选项</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5579,10 +5458,6 @@ On servers that support nicknames, you can change your public nickname after reg
         <translation>浏览用户 %1 的简介</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>向频道 %1 发送消息</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>已连接。</translation>
     </message>
@@ -5743,10 +5618,6 @@ On servers that support nicknames, you can change your public nickname after reg
         <translation>至 %1：%2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>向 %1 发送消息</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>确定要重置用户 %1 的简介？</translation>
     </message>
@@ -5761,10 +5632,6 @@ On servers that support nicknames, you can change your public nickname after reg
     <message>
         <source>Sending message to channel %1</source>
         <translation>正在向频道 %1 发送消息</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>向频道树 %1 发送消息</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -6052,18 +5919,6 @@ On servers that support nicknames, you can change your public nickname after reg
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>关闭或开启您自己的扬声器。当扬声器被关闭时，您无法听到任何谈话。关闭扬声器也会同时关闭麦克风。</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>语音播报(&amp;T)</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>开关语音播报</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>启用或禁用文字转语音引擎。只有在“配置”对话框中启用语音播报的消息才会被实际朗读。</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6557,10 +6412,6 @@ On servers that support nicknames, you can change your public nickname after reg
         <translation>%1 离开频道并断开连接。</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>来自 %1 的消息</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>用户未被移动，因为您将用户拖动设置为“无动作”。</translation>
     </message>
@@ -6793,14 +6644,6 @@ the channel&apos;s context menu.</source>
     <message>
         <source>Activity log</source>
         <translation>活动日志</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>本地禁用此用户聊天消息的语音播报。</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>静默禁用此用户所有聊天消息的语音播报。</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -7092,15 +6935,6 @@ the channel&apos;s context menu.</source>
         <translation>这会打开证书向导对话框</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>切换语音播报</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>这会启用/禁用语音播报</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>打开关于对话框</translation>
@@ -7274,10 +7108,6 @@ the channel&apos;s context menu.</source>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>移动此用户到您当前所在频道。</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>禁用语音播报(&amp;X)</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8893,10 +8723,6 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>忽略消息</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>禁用语音播报</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>“%1”无法永久保存，将会在重启后丢失，因为 %2 没有证书。</translation>
     </message>
@@ -8931,10 +8757,6 @@ To upgrade these files to their latest versions, click the button below.</source
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>开关所有事件的提示音</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>开关所有事件的语音播报</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

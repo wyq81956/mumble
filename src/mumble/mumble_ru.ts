@@ -2128,14 +2128,6 @@ Mumble находится в процессе постоянного разви�
         <translation>Настройки уведомлений</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Использовать Текст-в-речь для озвучивания ваших уведомлений и полученных сообщений.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Выключить Текст-в-речь и использовать звуки.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 мс</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble находится в процессе постоянного разви�
     <message>
         <source>Use high contrast graphics</source>
         <translation>Использовать высококонтраструю цветовую схему</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Оставить пользовательские настройки Текст-в-речь.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3096,10 +3084,6 @@ Are you sure you wish to replace your certificate?
     <message>
         <source>Deafened (self)</source>
         <translation>Звук выключен (пользователем)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Локальное игнорирование (Текст-в-речь)</translation>
     </message>
 </context>
 <context>
@@ -4234,26 +4218,6 @@ This field describes the size of an LCD device. The size is given either in pixe
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>ссылка на %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>FTP ссылка на %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>ссылка пользователя</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>ссылка канала</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 ссылка</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Сервер подключен</translation>
     </message>
@@ -4321,10 +4285,6 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>Включение/выключение всплывающих уведомлений для событий &quot;%1&quot;</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Включение/выключение Текст-в-речь для событий &quot;%1&quot;</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Кликните здесь, чтобы Включить/выключить звуковые уведомления для событий &quot;%1&quot;</translation>
     </message>
@@ -4354,12 +4314,7 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>Путь к звуковому файлу, который будет воспроизводится для событий &quot;%1&quot;.&lt;br /&gt;Кликните, чтобы проиграть&lt;br /&gt;Двойной клик, чтобы изменить&lt;br /&gt;Убедитесь, что звуковые уведомления для этих событий включены, иначе этот переключатель не будет иметь эффекта.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Кликните здесь, чтобы включить/выключить функцию Текст-в речь для событий &quot;%1&quot;.&lt;br /&gt;Если отмечено, Mumble будет использовать Текст-в-речь, чтобы прочитать события &quot;%1&quot; для вас. Текст-в-речь также может читать содержание события, о котором не могут проинформировать звуковые файлы. Текст-в-речь и звуковые уведомления не могут быть использованы одновременно.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Кликните здесь, чтобы включить/выключить звуковые уведомления для событий &quot;%1&quot;.&lt;br /&gt;Если отмечено, Mumble будет проигрывать звуковой файл для уведомления о событиях &quot;%1&quot;. Звуковые файлы не могут быть использованы одновременно с функцией Текст-в-речь.</translation>
     </message>
@@ -4380,40 +4335,12 @@ This field describes the size of an LCD device. The size is given either in pixe
         <translation>Уведомление</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Преобразовать текст в речь</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Звуковой файл</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Путь</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Текст в речь</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Громкость преобразователя текста в речь</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Эта громкость используется для создания речи.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Макс. длина</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Максимальная длина текста, который будет прочитан функцией Текст-в-речь</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Это ограничение длины текста, который будет прочитан функцией Текст-в-речь.&lt;/b&gt;&lt;br /&gt;Сообщения длиннее этого лимита будут прочитаны не полностью.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4426,14 +4353,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Слышать шёпот только от друзей</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Если отмечено, то текстовые сообщения будут озвучены функцией Текст-в-Речь</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Озвучивать сообщения</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4454,22 +4373,6 @@ This field describes the size of an LCD device. The size is given either in pixe
     <message>
         <source>Highlight</source>
         <translation>Выделение</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Если отмечено, то Текст-в-Речь не будет озвучивать область сообщения.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Не включать область сообщения</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Если отмечено, то Текст-в-Речь не будет озвучивать автора сообщения.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Не включать автора сообщения</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4524,14 +4427,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Переключение поведения ограничения сообщений для событий %1 </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Нажмите, чтобы разрешить Текст-в-речь</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Разрешить Текст-в-речь</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Нажмите здесь, чтобы включить ограничение для событий %1.&lt;br /&gt;Если отмечено, уведомления для этого типа событий не будут звучать когда количество пользователей на сервере превышает установленный порог.</translation>
     </message>
@@ -4550,10 +4445,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source> dB</source>
         <translation> дБ</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Громкость преобразования текста в речь</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4588,14 +4479,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Используйте клавиши вверх и вниз для навигации по типам сообщений. Используйте клавиши влево и вправо для перемещения между вариантами уведомлений для одного типа сообщений.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>Установите порог длины</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>Громкость текста в речь</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>Максимальная длина журнала чата</translation>
     </message>
@@ -4618,10 +4501,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>Выделить окно для сообщения</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>Прочитать сообщение с помощью синтеза речи</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5427,10 +5306,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Посмотреть комментарий пользователя %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Сообщение в канал %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Подключено.</translation>
     </message>
@@ -5591,10 +5466,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>Для %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Сообщение для %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Вы уверены, что хотите очистить комментарий пользователя %1?</translation>
     </message>
@@ -5609,10 +5480,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Sending message to channel %1</source>
         <translation>Отправка сообщения в канал %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Сообщение в дерево каналов %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5900,18 +5767,6 @@ The setting only applies for new messages, the already shown ones will retain th
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Выключает звук. При выключении невозможно кого-либо слышать. Выключение звука также выключает микрофон.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>Текст-в-&amp;речь</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Включить/Выключить Текст-в-речь</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Включает или выключает движок Text-To-Speech. Будут произносится сообщения, включенные в диалоговом окне конфигурации TTS.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6405,10 +6260,6 @@ The setting only applies for new messages, the already shown ones will retain th
         <translation>%1 покинул канал и отключился.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Сообщение от %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Включена опция перетаскивания пользователей &quot;Ничего не делать&quot;, поэтому пользователь не был перемещен.</translation>
     </message>
@@ -6641,14 +6492,6 @@ the channel&apos;s context menu.</source>
     <message>
         <source>Activity log</source>
         <translation>Лог активности</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Выключить Текст-в-речь для сообщений этого пользователя в чате.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Выключить Текст-в-речь для всех сообщений этого пользователя.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6940,15 +6783,6 @@ the channel&apos;s context menu.</source>
         <translation>Это откроет диалоговое окно мастера сертификатов</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>Переключить режим преобразования текста в речь</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>Это позволит включить/отключить функцию преобразования текста в речь</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>Открыть диалоговое окно &quot;О программе&quot;</translation>
@@ -7122,10 +6956,6 @@ the channel&apos;s context menu.</source>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>Перемещает этого пользователя в ваш текущий канал.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>&amp;Отключить преобразование текста в речь</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8533,10 +8363,6 @@ To upgrade these files to their latest versions, click the button below.</source
         <translation>Игнорировать сообщения</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Отключить Текст-в-речь</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>&quot;%1&quot; не может быть сохранено навсегда и будет потеряно при перезапуске, так как у %2 нет сертификата.</translation>
     </message>
@@ -8571,10 +8397,6 @@ To upgrade these files to their latest versions, click the button below.</source
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Кликните здесь, чтобы Включить/выключить звуковые уведомления для всех событий</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Включение/выключение Текст-в-речь для всех событий</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

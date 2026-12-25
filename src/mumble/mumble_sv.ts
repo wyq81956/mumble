@@ -2128,14 +2128,6 @@ Mumble utvecklas kontinuerligt och utvecklingsteamet vill fokusera på de funkti
         <translation>Notifieringsinställningar</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Använd text-till-tal för att läsa notifieringar och meddelande för dig.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Inaktivera text-till-tal och använd ljud i stället.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble utvecklas kontinuerligt och utvecklingsteamet vill fokusera på de funkti
     <message>
         <source>Use high contrast graphics</source>
         <translation>Använd grafik med hög kontrast</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Behåll anpassade text-till-tal-inställningar.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3095,10 +3083,6 @@ Are you sure you wish to replace your certificate?
     <message>
         <source>Deafened (self)</source>
         <translation>Ljud avstängt (själv)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Lokalk ignorering (text-till-tal)</translation>
     </message>
 </context>
 <context>
@@ -4233,26 +4217,6 @@ Detta fält beskriver storleken av en LCD-enhet. Storleken mäts i pixlar (för 
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>länk till %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>FTP-länk till %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>spelarlänk</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>kanallänk</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 länk</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Server ansluten</translation>
     </message>
@@ -4320,10 +4284,6 @@ Detta fält beskriver storleken av en LCD-enhet. Storleken mäts i pixlar (för 
         <translation>Växla pop-up-notifieringar för %1 händelser</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Växla text-till-tal för %1 händelsesr</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Klicka här för att växla ljudnotifieringar för %1 händelser</translation>
     </message>
@@ -4353,12 +4313,7 @@ Detta fält beskriver storleken av en LCD-enhet. Storleken mäts i pixlar (för 
         <translation>Sökväg till ljudfilen som används för ljudnotifieringar i fallet för %1 händelser.&lt;br /&gt;Ett klick för att spela&lt;br /&gt;Dubbelklick för att ändra&lt;br /&gt;Var säker på att ljudnotifieringar för dessa händelser är aktiverade annars kommer inte detta fält att ha någon betydelse.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Klicka här för att växla text-till-tal för %1 händelser.&lt;br /&gt;Vid markering kommer Mumble att använda text-till-tal för att läsa %1 händelser högt för dig. text-till-tal kan också läsa innehåll för händelsen som det inte finns ljudfiler för. text-till-tal och ljudfiler kan inte användas tillsammans.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Klicka här för att växla ljudnotifieringar för %1 händelser.&lt;br /&gt;Vid markering kommer Mumble att använda en ljudfil fördefinierad av dig för att indikera %1 händelser. Ljudfiler och text-till-tal kan inte användas tillsammans.</translation>
     </message>
@@ -4379,40 +4334,12 @@ Detta fält beskriver storleken av en LCD-enhet. Storleken mäts i pixlar (för 
         <translation>Notifiering</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>text-till-tal</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Ljudfil</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Sökväg</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>text-till-tal</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Volym för text-till-tal-motorn</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Detta är volmen som används för talsyntesen.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Längdtröskel</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Längdtröskeln för meddelande till text-till-tal-motorn</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Detta är längden tröskel som används för text-till-tal-motorn.&lt;/b&gt;&lt;br /&gt;Meddelanden längre är denna gräns kommer inte att läsas högt.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4425,14 +4352,6 @@ Detta fält beskriver storleken av en LCD-enhet. Storleken mäts i pixlar (för 
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Acceptera endast viskningar från vänner</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Vid aktivering kommer textmeddelanden du skickar läsas tillbaka till dig med TTS</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Läs upp egna meddelanden</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4453,22 +4372,6 @@ Detta fält beskriver storleken av en LCD-enhet. Storleken mäts i pixlar (för 
     <message>
         <source>Highlight</source>
         <translation>Markera</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Om den är aktiverad kommer TTS inte att diktera meddelandets räckvidd.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Utelämna meddelandets räckvidd</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Om den är aktiverad kommer TTS inte att diktera meddelandets författare.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Utelämna meddelandeförfattare</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4523,14 +4426,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
         <translation>Växla meddelandebegränsande beteende för %1 händelser </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Klicka för att aktivera text-till-tal</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Aktivera text-till-tal</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Klicka här för att växla begränsningar för %1-händelser.&lt;br /&gt;Om det är kontrollerat så kommer aviseringar för den här händelsen inte att spelas upp när användarens räkning på server överskrider det inställda tröskelvärdet.</translation>
     </message>
@@ -4549,10 +4444,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>text-till-tal-volym</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4587,14 +4478,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
         <translation>Använd upp- och nedpilarna för att navigera bland meddelandetyperna. Använd vänster- och högerpilarna för att växla mellan aviseringsalternativen för en meddelandetyp.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>Ange längdgräns</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>Volym för text-till-tal</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>Högsta längd på chattloggen</translation>
     </message>
@@ -4617,10 +4500,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>Kryssruta för att framhäva fönstret vid meddelandet</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>Kryssruta för att läsa upp meddelandet med text-till-tal</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5426,10 +5305,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
         <translation>Visa kommentar på %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Meddelande till kanalen %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Ansluten.</translation>
     </message>
@@ -5590,10 +5465,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
         <translation>Till %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Meddelande till %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Är du säker på att du vill återställa kommentaren av användaren %1?</translation>
     </message>
@@ -5608,10 +5479,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
     <message>
         <source>Sending message to channel %1</source>
         <translation>Skickar meddelande till kanalen %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Meddelande till träd %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5899,18 +5766,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Stäng av eller slå på ditt ljud. När ljudet är avstängt hör du ingenting. När ljudet stängs av stängs även mikrofonen av.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;text-till-tal</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Växla text-till-tal</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Aktivera eller inaktivera text-till-tal. Endast meddelanden som har aktiverats för TTS i inställningarna läses upp.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6404,10 +6259,6 @@ Inställningen gäller endast för nya meddelanden, de redan visade meddelandena
         <translation>%1 lämnade kanalen och servern.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Meddelande från %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Du har användardragning inställd på &quot;Gör ingenting&quot; så användaren flyttades inte.</translation>
     </message>
@@ -6640,14 +6491,6 @@ kanalens innehållsmeny.</translation>
     <message>
         <source>Activity log</source>
         <translation>Aktivitetslogg</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Inaktivera text-till-tal lokalt för den här användarens textchattmeddelanden.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Tyst inaktiverar text-till-tal för alla textmeddelanden från användaren.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6939,15 +6782,6 @@ kanalens innehållsmeny.</translation>
         <translation>Detta öppnar dialogrutan för certifikatguiden</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>Växla text till tal</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>Detta kommer att aktivera/inaktivera text till tal</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>Öppna dialogrutan om</translation>
@@ -7121,10 +6955,6 @@ kanalens innehållsmeny.</translation>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>Flyttar användaren till din aktuella kanal.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>Stäng av Te&amp;xt-Till-Tal</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8532,10 +8362,6 @@ Tryck på knappen nedan för att uppgradera dessa filer till de senaste versione
         <translation>Ignorera meddelanden</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Inaktivera text-till-tal</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>&quot;%1&quot; kunde inte sparas permanent och går förlorad vid omstart eftersom %2 inte har något certifikat.</translation>
     </message>
@@ -8570,10 +8396,6 @@ Tryck på knappen nedan för att uppgradera dessa filer till de senaste versione
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Klicka här för att växla ljudmeddelanden för alla händelser</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Växla text-till-tal för alla händelsesr</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

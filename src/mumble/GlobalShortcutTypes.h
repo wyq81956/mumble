@@ -53,7 +53,7 @@ enum Type {
 	ConfigDialog,
 	AudioWizard,
 	ConfigCert,
-	AudioTTS,
+	AudioTTS, // Reserved for the removed TTS shortcut (value 40); never reuse so following indices stay unchanged.
 	HelpAbout,
 	HelpAboutQt,
 	HelpVersionCheck,

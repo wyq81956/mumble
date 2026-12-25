@@ -18,10 +18,6 @@
 #include "ConfigDialog.h"
 #include "ui_Log.h"
 
-#ifndef USE_NO_TTS
-class TextToSpeech;
-#endif
-
 class LogConfig : public ConfigWidget, public Ui::LogConfig {
 private:
 	Q_OBJECT
@@ -42,7 +38,6 @@ public:
 		ColConsole,
 		ColNotification,
 		ColHighlight,
-		ColTTS,
 		ColMessageLimit,
 		ColStaticSound,
 		ColStaticSoundPath
@@ -63,10 +58,8 @@ public slots:
 
 	void on_qsNotificationVolume_valueChanged(int value);
 	void on_qsCueVolume_valueChanged(int value);
-	void on_qsTTSVolume_valueChanged(int value);
 	void on_qsbNotificationVolume_valueChanged(int value);
 	void on_qsbCueVolume_valueChanged(int value);
-	void on_qsbTTSVolume_valueChanged(int value);
 };
 
 class ClientUser;
@@ -132,9 +125,6 @@ protected:
 	QHash< MsgType, int > qmIgnore;
 	static const char *msgNames[];
 	static const char *colorClasses[];
-#ifndef USE_NO_TTS
-	TextToSpeech *tts;
-#endif
 	unsigned int uiLastId;
 	QDate qdDate;
 	static const QStringList allowedSchemes();
@@ -150,15 +140,10 @@ public:
 	static QString msgColor(const QString &text, LogColorType t);
 	static QString formatClientUser(ClientUser *cu, LogColorType t, const QString &displayName = QString());
 	static QString formatChannel(::Channel *c);
-	/// Either defers the LogMessage or defers it, depending on whether Global::l is created already
-	/// (if it is, it is used to directly log the msg)
-	static void logOrDefer(Log::MsgType mt, const QString &console, const QString &terse = QString(),
-						   bool ownMessage = false, const QString &overrideTTS = QString(), bool ignoreTTS = false);
+	/// Logs directly if Global::l is created already, otherwise defers the LogMessage
+	static void logOrDefer(Log::MsgType mt, const QString &console, bool ownMessage = false);
 public slots:
-	// We have to explicitly use Log::MsgType and not only MsgType in order to be able to use QMetaObject::invokeMethod
-	// with this function.
-	void log(Log::MsgType mt, const QString &console, const QString &terse = QString(), bool ownMessage = false,
-			 const QString &overrideTTS = QString(), bool ignoreTTS = false);
+	void log(Log::MsgType mt, const QString &console, bool ownMessage = false);
 	/// Logs LogMessages that have been deferred so far
 	void processDeferredLogs();
 
@@ -174,14 +159,10 @@ class LogMessage {
 public:
 	Log::MsgType mt;
 	QString console;
-	QString terse;
 	bool ownMessage;
-	QString overrideTTS;
-	bool ignoreTTS;
 
 	LogMessage() = default;
-	LogMessage(Log::MsgType mt, const QString &console, const QString &terse, bool ownMessage,
-			   const QString &overrideTTS, bool ignoreTTS);
+	LogMessage(Log::MsgType mt, const QString &console, bool ownMessage);
 };
 
 class LogDocument : public QTextDocument {

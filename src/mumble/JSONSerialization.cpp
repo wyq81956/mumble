@@ -5,7 +5,10 @@
 
 #include "JSONSerialization.h"
 #include "Cert.h"
+#include "GlobalShortcutTypes.h"
 #include "SettingsMacros.h"
+
+#include <algorithm>
 
 
 template< typename T, bool isEnum > struct SaveValueConverter {
@@ -112,7 +115,7 @@ void to_json(nlohmann::json &j, const Settings &settings) {
 		// We should consider moving those out of the DB into the JSON settings.
 		QList< Shortcut > genericShortcuts;
 		for (const Shortcut &shortcut : settings.qlShortcuts) {
-			if (!shortcut.isServerSpecific()) {
+			if (!shortcut.isServerSpecific() && shortcut.iIndex != GlobalShortcutType::AudioTTS) {
 				genericShortcuts.push_back(shortcut);
 			}
 		}
@@ -191,10 +194,18 @@ void from_json(const nlohmann::json &j, Settings &settings) {
 
 	if (json.contains("shortcuts") && json.at("shortcuts").contains("defined")) {
 		settings.qlShortcuts = json.at("shortcuts").at("defined");
+		// Slot 40 belonged to the removed TTS shortcut; drop stored bindings without shifting other actions.
+		settings.qlShortcuts.erase(
+			std::remove_if(settings.qlShortcuts.begin(), settings.qlShortcuts.end(),
+						   [](const Shortcut &sc) { return sc.iIndex == GlobalShortcutType::AudioTTS; }),
+			settings.qlShortcuts.end());
 	}
 
 	if (json.contains("messages") && json.at("messages").contains("traits")) {
 		settings.qmMessages = json.at("messages").at("traits");
+	}
+	for (auto it = settings.qmMessages.begin(); it != settings.qmMessages.end(); ++it) {
+		it.value() &= ~Settings::LegacyLogTTSMask;
 	}
 	if (json.contains("messages") && json.at("messages").contains("sounds")) {
 		settings.qmMessageSounds = json.at("messages").at("sounds");

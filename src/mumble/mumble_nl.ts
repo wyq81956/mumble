@@ -2128,14 +2128,6 @@ Mumble geniet continu verdere ontwikkelingen, en het ontwikkelteam focust zich h
         <translation>Meldingsinstellingen</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Gebruik Tekst-naar-Spraak om meldingen en berichten voor te lezen.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Vervang Tekst-naar-Spraak met geluiden.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble geniet continu verdere ontwikkelingen, en het ontwikkelteam focust zich h
     <message>
         <source>Use high contrast graphics</source>
         <translation>Gebruik grafische elementen met hoog contrast</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Behoud eigen instellingen voor Tekst-naar-Spraak.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3095,10 +3083,6 @@ Weet je zeker dat je jouw certificaat wilt vervangen?
     <message>
         <source>Deafened (self)</source>
         <translation>Doof gemaakt (zelf)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Negeer Lokaal (Tekst-naar-Spraak)</translation>
     </message>
 </context>
 <context>
@@ -4233,26 +4217,6 @@ Veld beschrijft LCD-apparaatgrootte aangeduid in pixels (voor Grafische LCD&apos
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>koppel aan %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>FTP-koppeling naar %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>spelerkoppeling</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>kanaalkoppeling</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 koppeling</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Serververbinding</translation>
     </message>
@@ -4320,10 +4284,6 @@ Veld beschrijft LCD-apparaatgrootte aangeduid in pixels (voor Grafische LCD&apos
         <translation>Toon meldingen bij &quot;%1&quot;-gebeurtenissen</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Gebruik Tekst-naar-Spraak bij &quot;%1&quot;-gebeurtenissen</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Speel een hoorbare melding af bij &quot;%1&quot;-gebeurtenissen</translation>
     </message>
@@ -4353,12 +4313,7 @@ Veld beschrijft LCD-apparaatgrootte aangeduid in pixels (voor Grafische LCD&apos
         <translation>Pad naar geluidsbestand om af te spelen bij &quot;%1&quot;-gebeurtenissen.&lt;br /&gt;Enkele klik om af te spelen&lt;br /&gt;Dubbelklik om te veranderen&lt;br /&gt;Vergeet geluidsmeldingen niet in te schakelen voor deze gebeurtenis, anders heeft dit geen effect.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Klik hier voor Tekst-naar-Spraak bij &quot;%1&quot;-gebeurtenissen.&lt;br /&gt;Indien aangevinkt, gebruikt Mumble Tekst-naar-Spraak om &quot;%1&quot;-gebeurtenissen voor te lezen. Tekst-naar-Spraak kan ook de inhoud van de gebeurtenis lezen, in tegenstelling tot geluidsbestanden. Tekst-naar-Spraak en geluidsbestanden kunnen niet tegelijkertijd gebruikt worden.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Klik hier om geluidsmeldingen voor &quot;%1&quot;-gebeurtenissen af te spelen.&lt;br /&gt;Indien aangevinkt, speelt Mumble het aangeven geluidsbestand af bij &quot;%1&quot;-gebeurtenissen. Geluidsbestanden en Tekst-naar-Spraak kunnen niet tegelijk gebruikt worden.</translation>
     </message>
@@ -4379,40 +4334,12 @@ Veld beschrijft LCD-apparaatgrootte aangeduid in pixels (voor Grafische LCD&apos
         <translation>Melding</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Tekst-naar-Spraak</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Geluidsbestand</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Pad</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Tekst-naar-Spraak</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Volume van Tekst-naar-Spraak</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Volume voor spraaksynthese.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Drempellengte</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Maximumlengte berichten bij Tekst-naar-Spraak</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Drempellengte voor Tekst-naar-Spraak.&lt;/b&gt;&lt;br /&gt;Berichten langer dan deze limiet worden niet voluit voorgelezen.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4425,14 +4352,6 @@ Veld beschrijft LCD-apparaatgrootte aangeduid in pixels (voor Grafische LCD&apos
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Aanvaard gefluister enkel van vrienden</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Indien ingeschakeld zullen tekstberichten die je stuurt aan je voorgelezen worden met Tekst-naar-Spraak</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Lees eigen berichten voor</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4453,22 +4372,6 @@ Veld beschrijft LCD-apparaatgrootte aangeduid in pixels (voor Grafische LCD&apos
     <message>
         <source>Highlight</source>
         <translation>Markeren</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Indien geactiveerd, zal Tekst-naar-Spraak de scope van berichten niet dicteren.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Laat scope berichten weg</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Indien geactiveerd, zal Tekst-naar-Spraak de auteur van berichten niet dicteren.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Laat auteur berichten weg</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4523,14 +4426,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
         <translation>Wijzig het limiteren van berichten voor &quot;%1&quot;-gebeurtenissen </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Klik om Tekst-naar-Spraak in te schakelen</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Schakel Tekst-naar-Spraak in</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Klik hier om te limiteren tot %1 gebeurtenissen.&lt;br /&gt;Indien aangevinkt, worden notificaties voor dit type gebeurtenis niet getoond wanneer de het gebruikersaantal op de server hoger ligt dan de grens.</translation>
     </message>
@@ -4549,10 +4444,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Tekst-naar-Spraak</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4587,14 +4478,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4616,10 +4499,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
     </message>
     <message>
         <source>Highlight window for message checkbox</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5426,10 +5305,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
         <translation>Bekijk opmerking van gebruiker %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Bericht naar kanaal %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Verbonden.</translation>
     </message>
@@ -5590,10 +5465,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
         <translation>Naar %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Bericht naar %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Ben je zeker dat je de opmerking van gebruiker %1 wil wissen?</translation>
     </message>
@@ -5608,10 +5479,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
     <message>
         <source>Sending message to channel %1</source>
         <translation>Verzendt bericht naar kanaal %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Bericht naar boom %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5899,18 +5766,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Maak jezelf doof of hef dit op. Wanneer je doof bent, kan je niets horen. Jezelf doof maken, zal je ook dempen.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Tekst-naar-Spraak</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Text-naar-Spraak gebruiken</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Zet tekst-naar-Spraak aan of uit. Enkel berichten die Tekst-naar-Spraak aan hebben staan in het configuratievenster zullen voorgelezen worden.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6404,10 +6259,6 @@ Deze instelling geldt voor nieuwe berichten, vermits getoonden conformeren aan h
         <translation>%1 verliet het kanaal en verbrak zijn verbinding.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Bericht van %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Je hebt Gebruikers Slepen ingesteld op &quot;Niets doen&quot;, waardoor de gebruiker niet verplaatst werd.</translation>
     </message>
@@ -6640,14 +6491,6 @@ context-menu van het kanaal.</translation>
     <message>
         <source>Activity log</source>
         <translation>Activiteitslog</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Schakel Text-naar-Spraak lokaal uit voor berichten van deze gebruiker.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Schakel Tekst-naar-Spraak voor alle tekstberichten van deze gebruiker stilletjes uit.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6939,15 +6782,6 @@ context-menu van het kanaal.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation type="unfinished"></translation>
@@ -7120,10 +6954,6 @@ context-menu van het kanaal.</translation>
     </message>
     <message>
         <source>Moves this user to your current channel.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8532,10 +8362,6 @@ Klik op de onderstaande knop om deze bestanden naar de laatste versie bij te wer
         <translation>Negeer berichten</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Schakel Tekst-naar-Spraak uit</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>&quot;%1&quot; kon niet permanent opgeslagen worden en zal verloren gaan bij een herstart omdat %2 geen certificaat heeft.</translation>
     </message>
@@ -8570,10 +8396,6 @@ Klik op de onderstaande knop om deze bestanden naar de laatste versie bij te wer
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Klik hier om geluidsnotificaties in te schakelen voor alle gebeurtenissen</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Text-naar-Spraak gebruiken (voor alle gebeurtenissen)</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

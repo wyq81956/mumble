@@ -216,15 +216,6 @@
 			"cmake_target": "spdlog::spdlog"
 		},
 		{
-			"name": "speech-dispatcher",
-			"components": [
-				"speechd",
-				"SpeechDispatcher"
-			],
-			"license": "LGPL-2.1-or-later",
-			"source_code": "https://github.com/brailcom/speechd"
-		},
-		{
 			"name": "SpeexDSP",
 			"website": "https://www.speex.org",
 			"license": "BSD-3-Clause"

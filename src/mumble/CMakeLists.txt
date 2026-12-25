@@ -26,8 +26,6 @@ option(bundled-rnnoise "Build the included version of RNNoise instead of looking
 
 option(manual-plugin "Include the built-in \"manual\" positional audio plugin." ON)
 
-option(qtspeech "Use Qt's text-to-speech system (part of the Qt Speech module) instead of Mumble's own OS-specific text-to-speech implementations." OFF)
-
 option(jackaudio "Build support for JackAudio." ON)
 option(portaudio "Build support for PortAudio" ON)
 
@@ -48,7 +46,6 @@ elseif(UNIX)
 		option(alsa "Build support for ALSA." ON)
 		option(pipewire "Build support for PipeWire." ON)
 		option(pulseaudio "Build support for PulseAudio." ON)
-		option(speechd "Build support for Speech Dispatcher." ON)
 	endif()
 
 	option(dbus "Enable DBus support/interface" ON)
@@ -250,7 +247,6 @@ set(MUMBLE_SOURCES
 	"TextMessage.cpp"
 	"TextMessage.h"
 	"TextMessage.ui"
-	"TextToSpeech.h"
 	"ThemeInfo.cpp"
 	"ThemeInfo.h"
 	"Themes.cpp"
@@ -768,37 +764,6 @@ if(rnnoise)
 	endif()
 endif()
 
-if(qtspeech)
-	find_package("Qt6" COMPONENTS TextToSpeech REQUIRED)
-	target_sources(mumble_client_lib PRIVATE "TextToSpeech.cpp")
-	target_link_libraries(mumble_client_lib PUBLIC Qt6::TextToSpeech)
-elseif(WIN32)
-	target_sources(mumble_client_lib PRIVATE "TextToSpeech_win.cpp")
-	if(MINGW)
-		target_link_libraries(mumble_client_lib PUBLIC sapi.lib)
-	endif()
-elseif(APPLE)
-	target_sources(mumble_client_lib PRIVATE "TextToSpeech_macx.mm")
-	target_link_libraries(mumble_client_lib
-		PUBLIC "-framework AVFoundation"
-	)
-else()
-	target_sources(mumble_client_lib PRIVATE "TextToSpeech_unix.cpp")
-
-	if(speechd)
-		find_package("SpeechDispatcher" REQUIRED)
-
-		target_compile_definitions(mumble_client_lib
-			PUBLIC
-				"USE_SPEECHD"
-				"USE_SPEECHD_PKGCONFIG"
-		)
-		target_link_libraries(mumble_client_lib PUBLIC SpeechDispatcher::SpeechDispatcher)
-	else()
-		target_compile_definitions(mumble_client_lib PUBLIC "USE_NO_TTS")
-	endif()
-endif()
-
 if(crash-report)
 	target_sources(mumble_client_lib
 		PRIVATE
@@ -1116,7 +1081,6 @@ if(${CMAKE_VERSION} VERSION_GREATER_EQUAL "3.16.0")
 			"ThemeSwitch_macx.mm"
 			"GlobalShortcut_macx.mm"
 			"os_macx.mm"
-			"TextToSpeech_macx.mm"
 			"CoreAudio.mm"
 			PROPERTIES
 				SKIP_UNITY_BUILD_INCLUSION TRUE

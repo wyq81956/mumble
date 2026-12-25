@@ -2128,14 +2128,6 @@ Mumble wird ständig weiterentwickelt! Das Entwicklungsteam möchte sich auf Fun
         <translation>Benachrichtigungen</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Verwende Text-Zu-Sprache, um Meldungen vorzulesen.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Text-zu-Sprache deaktivieren und Sounds verwenden.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble wird ständig weiterentwickelt! Das Entwicklungsteam möchte sich auf Fun
     <message>
         <source>Use high contrast graphics</source>
         <translation>Anzeigen mit hohem Kontrast verwenden</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Derzeitige Text-Zu-Sprache-Einstellungen beibehalten.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3095,10 +3083,6 @@ Sind Sie sicher, dass Sie Ihr Zertifikat ersetzen möchten?
     <message>
         <source>Deafened (self)</source>
         <translation>Taub (selbst)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Für Text-zu-Sprache ignorieren (lokal)</translation>
     </message>
 </context>
 <context>
@@ -4233,26 +4217,6 @@ Sie listet die Geräte alphabetisch sortiert, enthält aber auch die Größe des
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>Link zu %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>FTP Link zu %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>Link auf Benutzer</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>Link auf Kanal</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 Link</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Server verbunden</translation>
     </message>
@@ -4320,10 +4284,6 @@ Sie listet die Geräte alphabetisch sortiert, enthält aber auch die Größe des
         <translation>De-/Aktiviere Pop-up Benachrichtigungen für %1 Ereignisse</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>(De)Aktiviere Text-zu-Sprache für %1 Ereignisse</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Klicken Sie hier, um die Audio-Hinweise für %1 Ereignisse zu wechseln</translation>
     </message>
@@ -4353,12 +4313,7 @@ Sie listet die Geräte alphabetisch sortiert, enthält aber auch die Größe des
         <translation>Pfad zur Sounddatei zur Wiedergabe von Sound-Hinweisen im Falle von %1 Ereignissen.&lt;br /&gt;Einfaches Klicken zum Abspielen&lt;br /&gt;Doppelklicken zum Ändern&lt;br /&gt;Stellen Sie sicher, dass die Sound-Hinweise für diesen Ereignistyp aktiviert sind, ansonsten hat diese Einstellung keinen Effekt.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Klicken Sie hier, um Text-zu-Sprache für %1 Ereignisse zu aktivieren oder zu deaktivieren.&lt;br /&gt;Wenn gewählt, veranlasst Mumble, dass %1 Ereignisse vorgelesen werden. Text-zu-Sprache kann auch den Inhalt von Ereignissen vorlesen, was Mitteilungstöne nicht können. Text-zu-Sprache und Mitteilungstöne können nicht gleichzeitig verwendet werden.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Hier klicken, um Mitteilungstöne für %1 Ereignisse zu aktivieren oder zu deaktivieren.&lt;br /&gt;Wenn gewählt, verwendet Mumble personalisierte Mitteilungstöne für %1 Ereignisse. Mitteilungstöne und Text-zu-Sprache können nicht zeitgleich verwendet werden.</translation>
     </message>
@@ -4379,40 +4334,12 @@ Sie listet die Geräte alphabetisch sortiert, enthält aber auch die Größe des
         <translation>Benachrichtigung</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Text-zu-Sprache</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>Sounddatei</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Pfad</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Text-zu-Sprache</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Lautstärke der Text-zu-Sprache-Engine</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Dies ist die Lautstärke für die Sprachsynthese.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Maximale Textlänge</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Maximale Textlänge für von Text-zu-Sprache vorgelesene Nachrichten</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Die maximale Textlänge wird von der Text-zu-Sprache-Engine verwendet.&lt;/b&gt;&lt;br /&gt;Nachrichten, die länger als der Grenzwert sind, werden nicht in voller Länge laut vorgelesen.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4425,14 +4352,6 @@ Sie listet die Geräte alphabetisch sortiert, enthält aber auch die Größe des
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Flüstern nur von Freunden akzeptieren</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Wenn aktiviert, werden auch eigene Nachrichten mittels Text-zu-Sprache vorgelesen</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Eigene Textnachrichten vorlesen</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4453,22 +4372,6 @@ Sie listet die Geräte alphabetisch sortiert, enthält aber auch die Größe des
     <message>
         <source>Highlight</source>
         <translation>Hervorheben</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Wenn aktiviert, diktiert TTS den Nachrichtenumfang nicht.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Nachrichtenziel weglassen</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Wenn diese Option aktiviert ist, wird TTS den Nachrichtenautor nicht vorlesen.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Nachrichtenautor weglassen</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4523,14 +4426,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
         <translation>Schalte Benachrichtigungs-Limitierung für %1 Events um </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Hier klicken, um Text-zu-Sprache zu aktivieren</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Text-zu-Sprache aktivieren</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Klicken Sie hier, um %1-Ereignisse zu limitieren.&lt;br /&gt;Sofern aktiviert, werden keine Benachrichtigungen für diesen Ereignistyp abgespielt, sobald die Anzahl an Benutzer auf dem Server den eingestellten Schwellenwert überschreitet.</translation>
     </message>
@@ -4549,10 +4444,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Lautstärke von Text-zu-Sprache</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4587,14 +4478,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
         <translation>Aufwärts- und Abwärtstasten nutzen um durch die Nachrichtentypen zu navigieren. Linke und rechte Taste nutzen um zwischen den Benachrichtigungsmöglichkeiten für einen Nachrichtentypen zu navigieren.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>Schwellenwert für die Länge festlegen</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>Text-To-Speech Lautstärke</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>Maximale Länge des Chatprotokolls</translation>
     </message>
@@ -4617,10 +4500,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>Checkbox um das Fenster bei einer Nachricht hervorzuheben</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>Checkbox um eine Nachricht mit Text-To-Speech vorzulesen</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5426,10 +5305,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
         <translation>Zeige den Kommentar des Benutzers %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Nachricht an den Kanal %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Verbunden.</translation>
     </message>
@@ -5590,10 +5465,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
         <translation>An %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Nachricht an %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Wollen Sie wirklich den Kommentar des Benutzers %1 löschen?</translation>
     </message>
@@ -5608,10 +5479,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
     <message>
         <source>Sending message to channel %1</source>
         <translation>Sende Nachricht an den Kanal %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Nachricht an Baum %1</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5899,18 +5766,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Selbst Taub schalten an/aus. Wenn Taub geschaltet, hört man nichts. Selbst Taub schalten schaltet auch automatisch stumm.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Text-zu-Sprache</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Text-zu-Sprache ein-/ausschalten</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Text-zu-Sprache-Engine ein- oder ausschalten. Nur Nachrichten, die in den Einstellungen aktiviert sind, werden auch tatsächlich gesprochen.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6404,10 +6259,6 @@ Die Einstellung gilt nur für neue Nachrichten, die bereits angezeigten behalten
         <translation>%1 verließ den Kanal und hat den Server verlassen.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Nachricht von %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Du hast den Benutzer Verschiebemodus auf „Nichts Tun“ konfiguriert, daher wurde der Benutzer nicht verschoben.</translation>
     </message>
@@ -6640,14 +6491,6 @@ des Kanals auswählen.</translation>
     <message>
         <source>Activity log</source>
         <translation>Aktivitätsprotokoll</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Textnachrichten des Benutzers werden nicht über Text-zu-Sprache ausgegeben.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Deaktiviert die Verwendung von Text-zu-Sprache für alle Textnachrichten dieses Benutzers.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6939,15 +6782,6 @@ des Kanals auswählen.</translation>
         <translation>Dies öffnet den Zertifikatsassistenten-Dialog</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>Text-in-Sprache umschalten</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>Damit wird Text-in-Sprache aktiviert/deaktiviert</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>Über-Dialog öffnen</translation>
@@ -7121,10 +6955,6 @@ des Kanals auswählen.</translation>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>Verschiebt diesen Benutzer in Ihren aktuellen Kanal.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>Te&amp;xt-To-Speech deaktivieren</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8532,10 +8362,6 @@ Um diese Dateien zu aktualisieren, klicken Sie unten den Button.</translation>
         <translation>Textnachrichten ignorieren</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Text-zu-Sprache ausschalten</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>„%1“ konnte nicht permanent gespeichert werden und wird bei einem Neustart verloren gehen, da %2 kein Zertifikat verwendet.</translation>
     </message>
@@ -8570,10 +8396,6 @@ Um diese Dateien zu aktualisieren, klicken Sie unten den Button.</translation>
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Klicke hier um Ton-Benachrichtigungen für alle Ereignisse umzuschalten</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>(De)Aktiviere Text-zu-Sprache für alle Ereignisse</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

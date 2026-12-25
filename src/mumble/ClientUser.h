@@ -26,7 +26,6 @@ public:
 	Settings::TalkState tsState;
 	Timer tLastTalkStateChange;
 	bool bLocalIgnore;
-	bool bLocalIgnoreTTS;
 	bool bLocalMute;
 	// Set when a UserState for this user carried the explicit display_nickname field.
 	bool bHasDisplayNicknameField = false;
@@ -82,7 +81,6 @@ public slots:
 	void setDeaf(bool deaf);
 	void setSuppress(bool suppress);
 	void setLocalIgnore(bool ignore);
-	void setLocalIgnoreTTS(bool ignoreTTS);
 	void setLocalMute(bool mute);
 	void setSelfMute(bool mute);
 	void setSelfDeaf(bool deaf);

@@ -2128,14 +2128,6 @@ Mumble è in continuo sviluppo, e gli sviluppatori cercano di concentrarsi sulle
         <translation>Impostazioni notifiche</translation>
     </message>
     <message>
-        <source>Use Text-To-Speech to read notifications and messages to you.</source>
-        <translation>Utilizza la sintesi vocale per leggere le notifiche ed i messaggi diretti a te.</translation>
-    </message>
-    <message>
-        <source>Disable Text-To-Speech and use sounds instead.</source>
-        <translation>Disabilita la sintesi vocale e utilizza invece i suoni.</translation>
-    </message>
-    <message>
         <source>%1 ms</source>
         <translation>%1 ms</translation>
     </message>
@@ -2170,10 +2162,6 @@ Mumble è in continuo sviluppo, e gli sviluppatori cercano di concentrarsi sulle
     <message>
         <source>Use high contrast graphics</source>
         <translation>Utilizza grafica ad alto contrasto</translation>
-    </message>
-    <message>
-        <source>Keep custom Text-To-Speech settings.</source>
-        <translation>Mantieni le impostazioni già personalizzate in precedenza.</translation>
     </message>
     <message>
         <source>&lt;p&gt;
@@ -3095,10 +3083,6 @@ Sei sicuro di voler sostituire il tuo certificato?
     <message>
         <source>Deafened (self)</source>
         <translation>Escluso (auto)</translation>
-    </message>
-    <message>
-        <source>Local Ignore (Text-To-Speech)</source>
-        <translation>Ignora (Sintesi Vocale)</translation>
     </message>
 </context>
 <context>
@@ -4233,26 +4217,6 @@ Questo campo descrive la dimensione di un dispositivo LCD. La dimensione è espr
 </translation>
     </message>
     <message>
-        <source>link to %1</source>
-        <translation>collegamento a %1</translation>
-    </message>
-    <message>
-        <source>FTP link to %1</source>
-        <translation>Collegamento FTP a %1</translation>
-    </message>
-    <message>
-        <source>player link</source>
-        <translation>collegamento utente</translation>
-    </message>
-    <message>
-        <source>channel link</source>
-        <translation>collegamento canale</translation>
-    </message>
-    <message>
-        <source>%1 link</source>
-        <translation>%1 collegamento</translation>
-    </message>
-    <message>
         <source>Server connected</source>
         <translation>Connesso al server</translation>
     </message>
@@ -4320,10 +4284,6 @@ Questo campo descrive la dimensione di un dispositivo LCD. La dimensione è espr
         <translation>Imposta notifica pop-up per gli eventi %1</translation>
     </message>
     <message>
-        <source>Toggle Text-To-Speech for %1 events</source>
-        <translation>Imposta Sintesi vocale per gli eventi %1</translation>
-    </message>
-    <message>
         <source>Click here to toggle sound notification for %1 events</source>
         <translation>Premi qui per impostare la notifica audio per gli eventi %1</translation>
     </message>
@@ -4353,12 +4313,7 @@ Questo campo descrive la dimensione di un dispositivo LCD. La dimensione è espr
         <translation>Percorso del file sonoro da usare come notifica nel caso degli eventi %1&lt;br /&gt;Click singolo per ascoltare&lt;br /&gt;Doppio-click per modificare&lt;br /&gt;Assicurati che le notifiche sonore siano abilitate per questi eventi o questo campo non avrà effetto.</translation>
     </message>
     <message>
-        <source>Click here to toggle Text-To-Speech for %1 events.&lt;br /&gt;If checked, Mumble uses Text-To-Speech to read %1 events out loud to you. Text-To-Speech is also able to read the contents of the event which is not true for sound files. Text-To-Speech and sound files cannot be used at the same time.</source>
-        <oldsource>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a soundfile predefined by you to indicate %1 events. Soundfiles and Text-To-Speech cannot be used at the same time.</oldsource>
-        <translation>Premi qui per impostare la sintesi vocale per gli eventi %1.&lt;br /&gt;Se selezionato, Mumble utilizzarà la sintesi vocale per leggere gli eventi %1. La sintesi vocale è anche in grado di leggere il contenuto degli eventi, cosa che non è possibile fare con i file sonori. File sonori e Sintesi Vocale non possono essere usati allo stesso tempo.</translation>
-    </message>
-    <message>
-        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events. Sound files and Text-To-Speech cannot be used at the same time.</source>
+        <source>Click here to toggle sound notification for %1 events.&lt;br /&gt;If checked, Mumble uses a sound file predefined by you to indicate %1 events.</source>
         <oldsource>Path to soundfile used for sound notifications in the case of %1 events.&lt;br /&gt;Single click to play&lt;br /&gt;Doubleclick to change&lt;br /&gt;Be sure that sound notifications for these events are enabled or this field will not have any effect.</oldsource>
         <translation>Premi qui per impostare le notifiche sonore per gli eventi %1.&lt;br /&gt;Se selezionato, Mumble userà un file definito dall&apos;utente per indicare gli eventi %1. File sonori e sintesi vocale non possono essere usati allo stesso tempo.</translation>
     </message>
@@ -4379,40 +4334,12 @@ Questo campo descrive la dimensione di un dispositivo LCD. La dimensione è espr
         <translation>Pop-up</translation>
     </message>
     <message>
-        <source>Text-To-Speech</source>
-        <translation>Sintesi vocale</translation>
-    </message>
-    <message>
         <source>Soundfile</source>
         <translation>File sonoro</translation>
     </message>
     <message>
         <source>Path</source>
         <translation>Percorso</translation>
-    </message>
-    <message>
-        <source>Text To Speech</source>
-        <translation>Sintesi vocale</translation>
-    </message>
-    <message>
-        <source>Volume of Text-To-Speech Engine</source>
-        <translation>Volume del motore di Sintesi Vocale</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the volume used for the speech synthesis.&lt;/b&gt;</source>
-        <translation>&lt;b&gt;Volume usato per la sintesi vocale.&lt;/b&gt;</translation>
-    </message>
-    <message>
-        <source>Length threshold</source>
-        <translation>Lettura massima</translation>
-    </message>
-    <message>
-        <source>Message length threshold for Text-To-Speech Engine</source>
-        <translation>Soglia massima di lunghezza del messaggio per il Motore di Sintesi Vocale</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;This is the length threshold used for the Text-To-Speech Engine.&lt;/b&gt;&lt;br /&gt;Messages longer than this limit will not be read aloud in their full length.</source>
-        <translation>&lt;b&gt;Soglia di lunghezza usata per il Motore di Sintesi Vocale.&lt;/b&gt;&lt;br /&gt;I messaggi più lunghi di questo limite non verranno letti.</translation>
     </message>
     <message>
         <source> Characters</source>
@@ -4425,14 +4352,6 @@ Questo campo descrive la dimensione di un dispositivo LCD. La dimensione è espr
     <message>
         <source>Only accept whispers from friends</source>
         <translation>Accetta &quot;sussurri&quot; solo dagli amici</translation>
-    </message>
-    <message>
-        <source>If enabled text messages you send will be read back to you with TTS</source>
-        <translation>Se abilitato i messaggi che invierai verranno riprodotti dalla sintesi vocale</translation>
-    </message>
-    <message>
-        <source>Read back own messages</source>
-        <translation>Leggi messaggi inviati</translation>
     </message>
     <message>
         <source>Chat Log</source>
@@ -4453,22 +4372,6 @@ Questo campo descrive la dimensione di un dispositivo LCD. La dimensione è espr
     <message>
         <source>Highlight</source>
         <translation>Primo piano</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message scope.</source>
-        <translation>Se abilitato, la Sintesi Vocale non pronuncerà il bersaglio del messaggio.</translation>
-    </message>
-    <message>
-        <source>Omit Message Scope</source>
-        <translation>Ometti Bersaglio Messaggio</translation>
-    </message>
-    <message>
-        <source>If enabled, TTS will not dictate the message author.</source>
-        <translation>Se abilitato, la Sintesi Vocale non pronuncerà l&apos;autore del messaggio.</translation>
-    </message>
-    <message>
-        <source>Omit Message Author</source>
-        <translation>Ometti Autore Messaggio</translation>
     </message>
     <message>
         <source>If checked the time at the beginning of a message will be displayed in the 24-hour format.
@@ -4523,14 +4426,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
         <translation>Imposta la limitazione dei messaggi per eventi %1. </translation>
     </message>
     <message>
-        <source>Click to enable Text-to-Speech</source>
-        <translation>Premi per abilitare Sintesi Vocale</translation>
-    </message>
-    <message>
-        <source>Enable Text-to-Speech</source>
-        <translation>Abilita Sintesi Vocale</translation>
-    </message>
-    <message>
         <source>Click here to toggle limiting for %1 events.&lt;br /&gt;If checked, notifications for this event type will not be played when the user count on the server exceeds the set threshold.</source>
         <translation>Premi per impostare il limite per gli eventi %1.&lt;br /&gt;Se selezionato, le notifiche per il tipo di eventi scelto non verranno riprodotte oltre alla soglia stabilita.</translation>
     </message>
@@ -4549,10 +4444,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
     <message>
         <source> dB</source>
         <translation> dB</translation>
-    </message>
-    <message>
-        <source>Text-to-Speech volume</source>
-        <translation>Volume Sintesi Vocale</translation>
     </message>
     <message>
         <source>Notification volume adjustment</source>
@@ -4587,14 +4478,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
         <translation>Usa i tasti Su e Giù per navigare tra le tipologie di messaggio. Usa Destra e Sinistra per navigare tra le tipologie di notifica possibili per un singolo tipo di messaggio.</translation>
     </message>
     <message>
-        <source>Set length threshold</source>
-        <translation>Imposta la lunghezza massima</translation>
-    </message>
-    <message>
-        <source>Text to speech volume</source>
-        <translation>Volume sintesi vocale</translation>
-    </message>
-    <message>
         <source>Maximum chat log length</source>
         <translation>Lunghezza massima dello storico della chat</translation>
     </message>
@@ -4617,10 +4500,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
     <message>
         <source>Highlight window for message checkbox</source>
         <translation>Evidenzia la finestra della casella di controllo del messaggio</translation>
-    </message>
-    <message>
-        <source>Read message using text to speech checkbox</source>
-        <translation>Spunta per la lettura dei messaggi usanto la voce dal testo</translation>
     </message>
     <message>
         <source>Limit message notification if user count is high checkbox</source>
@@ -5426,10 +5305,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
         <translation>Visualizza commento dell&apos;utente %1</translation>
     </message>
     <message>
-        <source>Message to channel %1</source>
-        <translation>Messaggio per il canale %1</translation>
-    </message>
-    <message>
         <source>Connected.</source>
         <translation>Connesso.</translation>
     </message>
@@ -5590,10 +5465,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
         <translation>Per %1: %2</translation>
     </message>
     <message>
-        <source>Message to %1</source>
-        <translation>Messaggio per %1</translation>
-    </message>
-    <message>
         <source>Are you sure you want to reset the comment of user %1?</source>
         <translation>Sei sicuro di voler cancellare il commento dell&apos;utente%1?</translation>
     </message>
@@ -5608,10 +5479,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
     <message>
         <source>Sending message to channel %1</source>
         <translation>Invio messaggio al canale %1</translation>
-    </message>
-    <message>
-        <source>Message to tree %1</source>
-        <translation>Messaggio al canale %1 e sottocanali</translation>
     </message>
     <message>
         <source>To %1 (Tree): %2</source>
@@ -5899,18 +5766,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
     <message>
         <source>Deafen or undeafen yourself. When deafened, you will not hear anything. Deafening yourself will also mute.</source>
         <translation>Escude o riattiva te stesso. Quando sei escuso non sentirai niente e non potrai comunicare vocalmente con gli altri perchè escudersi implica mutarsi.</translation>
-    </message>
-    <message>
-        <source>&amp;Text-To-Speech</source>
-        <translation>&amp;Sintesi vocale</translation>
-    </message>
-    <message>
-        <source>Toggle Text-To-Speech</source>
-        <translation>Sintesi vocale</translation>
-    </message>
-    <message>
-        <source>Enable or disable the text-to-speech engine. Only messages enabled for TTS in the Configuration dialog will actually be spoken.</source>
-        <translation>Abilita o disabilita il motore di sintesi vocale. Solamente i messaggi abilitati per la sintesi vocale nella finestra di configurazione saranno trasmessi.</translation>
     </message>
     <message>
         <source>Display audio statistics</source>
@@ -6404,10 +6259,6 @@ Questa impostazione si applica solo ai nuovi messaggi, quelli già mostrati mant
         <translation>%1 è uscito dal canale e si è disconnesso.</translation>
     </message>
     <message>
-        <source>Message from %1</source>
-        <translation>Messaggio da %1</translation>
-    </message>
-    <message>
         <source>You have User Dragging set to &quot;Do Nothing&quot; so the user wasn&apos;t moved.</source>
         <translation>Hai impostato &quot;Non Fare Nulla&quot; su Trascinamento Utente quindi l&apos;utente non è stato spostato.</translation>
     </message>
@@ -6640,14 +6491,6 @@ contestuale del canale.</translation>
     <message>
         <source>Activity log</source>
         <translation>Registro attività</translation>
-    </message>
-    <message>
-        <source>Locally disable Text-To-Speech for this user&apos;s text chat messages.</source>
-        <translation>Disabilita localmente la Sintesi Vocale per i messaggi di testo di questo utente.</translation>
-    </message>
-    <message>
-        <source>Silently disables Text-To-Speech for all text messages from the user.</source>
-        <translation>Disabilita silenziosamente la Sintesi Vocale per tutti i messaggi di questo utente.</translation>
     </message>
     <message>
         <source>Tree</source>
@@ -6939,15 +6782,6 @@ contestuale del canale.</translation>
         <translation>Questo aprirà la finestra della procedura guidata dei certificati</translation>
     </message>
     <message>
-        <source>Toggle text to speech</source>
-        <comment>Global Shortcut</comment>
-        <translation>Attiva/disattiva sintesi vocale</translation>
-    </message>
-    <message>
-        <source>This will enable/disable the text to speech</source>
-        <translation>Questo attiverà/disattiverà la sintesi vocale</translation>
-    </message>
-    <message>
         <source>Open about dialog</source>
         <comment>Global Shortcut</comment>
         <translation>Apri i crediti</translation>
@@ -7121,10 +6955,6 @@ contestuale del canale.</translation>
     <message>
         <source>Moves this user to your current channel.</source>
         <translation>Sposta questo utente al tuo canale attuale.</translation>
-    </message>
-    <message>
-        <source>Disable Te&amp;xt-To-Speech</source>
-        <translation>Disattiva Pre&amp;mi-Per-Parlare</translation>
     </message>
     <message>
         <source>&amp;Search...</source>
@@ -8532,10 +8362,6 @@ Per aggiornare questi file all&apos;ultima versione, premi il pulsante sottostan
         <translation>Ignora Messaggi</translation>
     </message>
     <message>
-        <source>Disable Text-To-Speech</source>
-        <translation>Disabilita Sintesi Vocale</translation>
-    </message>
-    <message>
         <source>&quot;%1&quot; could not be saved permanently and is lost on restart because %2 does not have a certificate.</source>
         <translation>&quot;%1&quot; non può essere salvato permanentemente e viene perso dopo un riavvio perché %2 non ha un certificato.</translation>
     </message>
@@ -8570,10 +8396,6 @@ Per aggiornare questi file all&apos;ultima versione, premi il pulsante sottostan
     <message>
         <source>Click here to toggle sound notifications for all events</source>
         <translation>Attiva/Disattiva notifiche sonore per tutti gli eventi</translation>
-    </message>
-    <message>
-        <source>Toggle Text-to-Speech for all events</source>
-        <translation>Attiva/Disattiva Sintesi Vocale per tutti gli eventi</translation>
     </message>
     <message>
         <source>RNNoise is not available due to a sample rate mismatch.</source>

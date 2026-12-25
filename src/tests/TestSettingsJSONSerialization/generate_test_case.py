@@ -214,6 +214,7 @@ def generateTestBody(settingsFields, settingsClassName, excludeFields = []):
     contents = "#include <QObject>\n"
     contents += "#include <QtTest>\n"
     contents += "#include \"" + settingsClassName + ".h\"\n"
+    contents += "#include \"Log.h\"\n"
     contents += "#include \"JSONSerialization.h\"\n"
     contents += "#include <nlohmann/json.hpp>\n"
     contents += "\n"
@@ -228,6 +229,9 @@ def generateTestBody(settingsFields, settingsClassName, excludeFields = []):
             for overlayField in structs["OverlaySettings"]:
                 contents += "\t\tsettings." + fieldName + "." + overlayField + " = "\
                         + getDefaultValueForType(structs["OverlaySettings"][overlayField]) + ";"
+        elif fieldName == "qmMessages":
+            # Avoid the legacy 0x02 TTS bit and use non-default flags for a valid log event
+            contents += "\t\tsettings.qmMessages = { { Log::TextMessage, static_cast< quint32 >(Settings::LogConsole | Settings::LogHighlight) } };\n"
         elif settingsFields[fieldName] == "bool":
             # For boolean values, we simply use the inverse of whatever the default is
             contents += "\t\tsettings." + fieldName + " = !settings." + fieldName + ";\n"
@@ -259,6 +263,14 @@ def generateTestBody(settingsFields, settingsClassName, excludeFields = []):
             continue
         else:
             contents += "\t\tQCOMPARE(original." + fieldName + ", deserialized." + fieldName + ");\n"
+    contents += "\t}\n"
+    contents += "\n"
+    contents += "\tvoid testLegacyTTSFlagMaskedOnLoad() {\n"
+    contents += "\t\t" + settingsClassName + " withLegacyTTS = createSettingsInstance();\n"
+    contents += "\t\twithLegacyTTS.qmMessages[Log::TextMessage] = static_cast< quint32 >(Settings::LogConsole | Settings::LegacyLogTTSMask | Settings::LogHighlight);\n"
+    contents += "\t\tconst nlohmann::json jsonRepresentation = withLegacyTTS;\n"
+    contents += "\t\tconst " + settingsClassName + " deserialized = jsonRepresentation;\n"
+    contents += "\t\tQCOMPARE(deserialized.qmMessages.value(Log::TextMessage), static_cast< quint32 >(Settings::LogConsole | Settings::LogHighlight));\n"
     contents += "\t}\n"
     contents += "};\n"
     contents += "\n"
