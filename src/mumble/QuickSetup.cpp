@@ -126,7 +126,11 @@ void AudioWizard::runQuickSetup(QWidget *parent) {
 	}
 
 	auto *actions = new QDialogButtonBox();
-	auto *finish  = actions->addButton(tr("Finish setup"), QDialogButtonBox::AcceptRole);
+#ifdef USE_OVERLAY
+	auto *finish = actions->addButton(tr("Next"), QDialogButtonBox::AcceptRole);
+#else
+	auto *finish = actions->addButton(tr("Finish setup"), QDialogButtonBox::AcceptRole);
+#endif
 	actions->addButton(tr("Skip"), QDialogButtonBox::RejectRole);
 	layout->addWidget(actions);
 	finish->setDefault(true);

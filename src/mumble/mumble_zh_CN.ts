@@ -1942,6 +1942,10 @@ This value allows you to set the maximum number of users allowed in the channel.
         <translation>跳过</translation>
     </message>
     <message>
+        <source>Next</source>
+        <translation>下一步</translation>
+    </message>
+    <message>
         <source>Set talk key</source>
         <translation>设置发言键</translation>
     </message>
@@ -10365,6 +10369,61 @@ Please contact your server administrator for further information.</source>
     <message>
         <source>Nickname must be at most 32 characters and must not contain control characters, line breaks, or bidirectional formatting characters.</source>
         <translation>昵称最多 32 个字符，不能包含控制字符、换行或双向排版符。</translation>
+    </message>
+</context>
+<context>
+    <name>OverlaySetupDialog</name>
+    <message>
+        <source>In-game overlay setup</source>
+        <translation>游戏内界面设置</translation>
+    </message>
+    <message>
+        <source>See who is talking in supported games without leaving the game.</source>
+        <translation>在支持的游戏中，不用切出游戏就能看到谁在说话。</translation>
+    </message>
+    <message>
+        <source>Enable in-game overlay</source>
+        <translation>启用游戏内界面</translation>
+    </message>
+    <message>
+        <source>Show only talking members (recommended)</source>
+        <translation>仅显示正在说话的成员（推荐）</translation>
+    </message>
+    <message>
+        <source>Always show current channel members</source>
+        <translation>始终显示当前频道成员</translation>
+    </message>
+    <message>
+        <source>Change this later on the Overlay settings page.</source>
+        <translation>后续可在“配置 → 游戏内界面”中修改。</translation>
+    </message>
+    <message>
+        <source>Finish setup</source>
+        <translation>完成设置</translation>
+    </message>
+    <message>
+        <source>Not now</source>
+        <translation>暂不启用</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>实时预览</translation>
+    </message>
+    <message>
+        <source>Overlay disabled</source>
+        <translation>游戏内界面已关闭</translation>
+    </message>
+    <message>
+        <source>Luna</source>
+        <translation>小夏</translation>
+    </message>
+    <message>
+        <source>Kai</source>
+        <translation>阿澈</translation>
+    </message>
+    <message>
+        <source>Mio</source>
+        <translation>小满</translation>
     </message>
 </context>
 </TS>

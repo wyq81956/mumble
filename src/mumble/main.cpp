@@ -5,6 +5,7 @@
 
 #ifdef USE_OVERLAY
 #	include "Overlay.h"
+#	include "OverlaySetupDialog.h"
 #endif
 #include "AudioInput.h"
 #include "AudioOutput.h"
@@ -849,7 +850,9 @@ int main(int argc, char **argv) {
 
 #ifdef USE_OVERLAY
 	Global::get().o = new Overlay();
-	Global::get().o->setActive(Global::get().s.os.bEnable);
+	if (options.startHiddenInTray || Global::get().s.audioWizardShown) {
+		Global::get().o->setActive(Global::get().s.os.bEnable);
+	}
 #endif
 
 	Global::get().lcd = new LCD();
@@ -935,6 +938,15 @@ int main(int argc, char **argv) {
 
 	if (!Global::get().s.audioWizardShown && !options.startHiddenInTray) {
 		AudioWizard::runQuickSetup(Global::get().mw);
+#ifdef USE_OVERLAY
+		OverlaySetupDialog overlaySetupDialog(Global::get().s.os, Global::get().mw);
+		if (overlaySetupDialog.exec() == QDialog::Accepted) {
+			overlaySetupDialog.applyTo(Global::get().s.os);
+		} else {
+			Global::get().s.os.bEnable = false;
+		}
+		Global::get().o->setActive(Global::get().s.os.bEnable);
+#endif
 		Global::get().s.audioWizardShown = true;
 		Global::get().s.save();
 	}
