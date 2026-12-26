@@ -15,7 +15,7 @@ Mumble_Hoshi 定制版 · Windows x64 便携测试包
 
 自动更新
 客户端不内置任何默认或备用更新地址。更新源只从 Mumble_Hoshi.exe 同级目录的 update.ini 读取，只接受 HTTPS，客户端使用内置公钥验证更新。
-update.ini 由部署者或用户在分发目录单独提供（UTF-8 编码），不随公开源码或 ZIP 分发。模板如下（BaseUrl 默认为空，需填写后才能启用）：
+update.ini 采用 UTF-8 编码，放在 Mumble_Hoshi.exe 旁，不随公开源码分发，--release 发布包也始终不包含它，以免被更新器白名单拒绝或覆盖接收者已有的设置。普通打包（不加 --release）时，若仓库根目录存在 update.ini，脚本会把它原样放入 ZIP 内 Mumble_Hoshi.exe 同级目录。仓库根目录没有 update.ini 时普通打包照常生成 ZIP 且不包含它，全新解压后自动更新保持停用。带本地 update.ini 打出的 ZIP 含有其中配置的更新地址，只分享给预期接收者。需要公开分享的 ZIP 请在仓库根目录没有 update.ini 的检出中打包。模板如下（BaseUrl 默认为空，需填写后才能启用）。
 [Update]
 BaseUrl=
 

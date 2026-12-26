@@ -18,7 +18,7 @@
 
 旧版 v1.1.0 及更早版本需要手动更新一次。请用户从托盘退出，备份 Data 和自定义音效，将新版覆盖解压至同一目录，保留 Data、Themes、个人插件、自定义音效和本地配置。新版本启动后再使用自动更新。请不要向用户索取 Data。
 
-`update.ini` 由部署者或用户在便携目录（`Mumble_Hoshi.exe` 旁）单独提供，采用 UTF-8 编码，**不随公开源码或公开 ZIP 分发**；公开源码与 ZIP 中也不包含任何内置更新地址。`.gitignore` 已忽略 `update.ini` 与本地签名私钥 `update-ed25519.pem`，请勿强行提交。更换地址不会更换验签公钥。配置模板如下（分发前由部署者填入真实地址）：
+`update.ini` 由部署者或用户放在便携目录（`Mumble_Hoshi.exe` 旁），采用 UTF-8 编码，不随公开源码分发。`--release` 签名发布模式始终不把它打进 ZIP，因为已部署更新器的解压白名单拒绝该文件，发布包也不能覆盖接收者已有的 `update.ini` 设置。普通打包（省略 `--release`）时，若仓库根目录存在 `update.ini`，脚本会把它逐字节原样放入 ZIP 内 `Mumble_Hoshi.exe` 同级目录。仓库根目录没有 `update.ini` 时普通打包照常生成 ZIP 且不包含它，全新安装解压后自动更新保持停用。带本地 `update.ini` 打出的 ZIP 含有其中配置的更新地址，只分享给预期接收者。需要公开分享的 ZIP 请在仓库根目录没有 `update.ini` 的检出中打包。`.gitignore` 已忽略 `update.ini` 与本地签名私钥 `update-ed25519.pem`，请勿强行提交。公开源码与 `--release` 发布 ZIP 中都不包含任何内置更新地址。更换地址不会更换验签公钥。配置模板如下（分发前由部署者填入真实地址）：
 
 ```ini
 [Update]
@@ -126,6 +126,6 @@ python -B mumble/scripts/package-portable.py --release --output-dir dist/update-
 if ($LASTEXITCODE -ne 0) { throw 'Packaging failed' }
 ```
 
-签名模式默认使用 `%USERPROFILE%\.hoshi-release\update-ed25519.pem` 和 Git for Windows 附带的 OpenSSL。可通过 `--signing-key` 和 `--openssl` 指定路径。脚本会用客户端内置公钥对应的 PEM 文件复验签名。默认允许跳过版本，`--force-update` 只禁用跳过，用户仍可稍后更新。普通打包省略 `--release` 只生成 ZIP。单独的 ZIP 不能充当服务器更新清单。
+签名模式默认使用 `%USERPROFILE%\.hoshi-release\update-ed25519.pem` 和 Git for Windows 附带的 OpenSSL。可通过 `--signing-key` 和 `--openssl` 指定路径。脚本会用客户端内置公钥对应的 PEM 文件复验签名。默认允许跳过版本，`--force-update` 只禁用跳过，用户仍可稍后更新。普通打包省略 `--release` 只生成 ZIP，并会按第 1 节规则自动附带仓库根目录已有的 `update.ini`。单独的 ZIP 不能充当服务器更新清单。
 
 将输出目录中的三个发布文件按原有层级交给部署人。部署人另需可信公钥和本文档。请用二进制传输，避免工具自动转换 JSON 的换行符。不要发送整个工作区，也不要将开发机密钥放到 Web 目录。

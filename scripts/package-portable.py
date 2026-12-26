@@ -191,6 +191,9 @@ def package(
     for source in files.values():
         if not source.is_file() or source.stat().st_size == 0:
             raise FileNotFoundError(f"Missing or empty file: {source}")
+    update_config = ROOT / "update.ini"
+    if not release and update_config.is_file():
+        files["update.ini"] = update_config
     client = files["Mumble_Hoshi.exe"].read_bytes()
     if "portable.ini".encode("utf-16le") not in client:
         raise ValueError("Rebuild the client with portable support before packaging")
