@@ -652,6 +652,54 @@ if(WIN32)
 			shlwapi.lib
 			wintrust.lib
 	)
+
+	target_sources(mumble_client_lib PRIVATE
+		"HoshiUpdateClient.cpp"
+		"HoshiUpdateClient.h"
+		"HoshiUpdateManifest.cpp"
+		"HoshiUpdateManifest.h"
+	)
+	target_link_libraries(mumble_client_lib PRIVATE OpenSSL::Crypto)
+	target_include_directories(mumble_client_lib PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
+
+	set(HOSHI_UPDATE_PUBLIC_KEY_FILE "${CMAKE_CURRENT_SOURCE_DIR}/HoshiUpdatePublic.pem")
+	set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${HOSHI_UPDATE_PUBLIC_KEY_FILE}")
+	file(READ "${HOSHI_UPDATE_PUBLIC_KEY_FILE}" HOSHI_UPDATE_PUBLIC_KEY_PEM)
+	string(REPLACE "\r\n" "\n" HOSHI_UPDATE_PUBLIC_KEY_PEM "${HOSHI_UPDATE_PUBLIC_KEY_PEM}")
+	set(HOSHI_UPDATE_PUBLIC_KEY_HEADER "${CMAKE_CURRENT_BINARY_DIR}/HoshiUpdatePublicKey.h")
+	set(HOSHI_UPDATE_PUBLIC_KEY_HEADER_CONTENT
+		"#pragma once\n\ninline constexpr char hoshiUpdatePublicKeyPem[] = R\"HOSHI_PEM(${HOSHI_UPDATE_PUBLIC_KEY_PEM})HOSHI_PEM\";\n"
+	)
+	set(HOSHI_UPDATE_PUBLIC_KEY_EXISTING "")
+	if(EXISTS "${HOSHI_UPDATE_PUBLIC_KEY_HEADER}")
+		file(READ "${HOSHI_UPDATE_PUBLIC_KEY_HEADER}" HOSHI_UPDATE_PUBLIC_KEY_EXISTING)
+	endif()
+	if(NOT "${HOSHI_UPDATE_PUBLIC_KEY_EXISTING}" STREQUAL "${HOSHI_UPDATE_PUBLIC_KEY_HEADER_CONTENT}")
+		file(WRITE "${HOSHI_UPDATE_PUBLIC_KEY_HEADER}" "${HOSHI_UPDATE_PUBLIC_KEY_HEADER_CONTENT}")
+	endif()
+
+	add_executable(HoshiUpdater
+		"HoshiUpdater.cpp"
+		"HoshiUpdateManifest.cpp"
+	)
+	target_include_directories(HoshiUpdater PRIVATE
+		"${CMAKE_CURRENT_SOURCE_DIR}"
+		"${CMAKE_CURRENT_BINARY_DIR}"
+	)
+	if(NOT TARGET Qt6::CorePrivate)
+		find_package(Qt6CorePrivate CONFIG REQUIRED)
+	endif()
+	target_link_libraries(HoshiUpdater PRIVATE
+		Qt6::Core
+		Qt6::CorePrivate
+		OpenSSL::Crypto
+		user32
+	)
+	set_target_properties(HoshiUpdater PROPERTIES
+		AUTOMOC ON
+		RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
+	)
+	add_dependencies(mumble HoshiUpdater)
 else()
 	target_sources(mumble_client_lib PRIVATE "SharedMemory_unix.cpp")
 

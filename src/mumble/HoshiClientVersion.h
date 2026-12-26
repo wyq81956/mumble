@@ -11,7 +11,7 @@
 namespace hoshi {
 
 inline QString hoshiClientVersion() {
-	return QStringLiteral("1.1.0");
+	return QStringLiteral("1.2.0");
 }
 
 inline QString hoshiClientTitle() {

@@ -16,6 +16,7 @@
 #include "DisplayNicknameDialog.h"
 #ifdef Q_OS_WIN
 #	include "GlobalShortcut_win.h"
+#	include "HoshiUpdateClient.h"
 #endif
 #include "LCD.h"
 #include "Log.h"
@@ -988,6 +989,13 @@ int main(int argc, char **argv) {
 	} else if (Global::get().s.bAutoConnect) {
 		Global::get().mw->on_qaServerConnect_triggered(true);
 	}
+
+#if defined(Q_OS_WIN)
+	if (Global::get().portable && Global::get().mw) {
+		hoshi::HoshiUpdateClient *hoshiUpdater = new hoshi::HoshiUpdateClient(Global::get().mw);
+		hoshiUpdater->start();
+	}
+#endif
 
 	if (!Global::get().bQuit)
 		res = a.exec();

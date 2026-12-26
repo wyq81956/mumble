@@ -13,6 +13,18 @@ Mumble_Hoshi 定制版 · Windows x64 便携测试包
 游戏内界面组件位于 Overlay 目录，运行时使用系统临时目录中的副本。若有应用尚未释放副本，临时文件可能留到稍后清理。
 旧版根目录的 mumble_ol 开头的文件已不再使用。如旧文件仍被占用，可将新版解压到新目录，仅迁移原 Data 文件夹。
 
+自动更新
+客户端不内置任何默认或备用更新地址。更新源只从 Mumble_Hoshi.exe 同级目录的 update.ini 读取，只接受 HTTPS，客户端使用内置公钥验证更新。
+update.ini 由部署者或用户在分发目录单独提供（UTF-8 编码），不随公开源码或 ZIP 分发。模板如下（BaseUrl 默认为空，需填写后才能启用）：
+[Update]
+BaseUrl=
+
+BaseUrl 填写更新根地址（末尾保留 /），其下需提供 version.json、version.json.sig 及 releases 目录。
+update.ini 缺失、BaseUrl 为空、格式非法或非 HTTPS 时，自动更新功能整体停用（不显示更新菜单、不启动检查计时器、不发起网络请求），仅执行既有的安全暂存目录清理。
+若启动后 update.ini 被删除、BaseUrl 被清空或改为与启动时不一致的值，客户端不再发起更新请求；手动检查会提示重新配置并重启客户端。
+版本信息中的 forceUpdate 为 true 时仅禁止跳过该版本，不会强制中断正在进行的语音。
+更新时会在便携根目录生成临时目录 .hoshi-update-XXXXXX 并运行其中的 HoshiUpdater.exe，Data 和 SoundPacks 会保留。
+
 频道音效包
 在「设置 → 消息」中打开音效包目录。每个音效包使用独立子目录，目录名就是音效包名。
 例如默认使用 SoundPacks\Discord\user_join.wav（进入）和 SoundPacks\Discord\user_leave.wav（离开）。
