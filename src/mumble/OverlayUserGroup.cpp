@@ -12,6 +12,7 @@
 #include "NetworkConfig.h"
 #include "OverlayClient.h"
 #include "OverlayEditor.h"
+#include "OverlayPositionPreset.h"
 #include "OverlayText.h"
 #include "OverlayUser.h"
 #include "ServerHandler.h"
@@ -230,6 +231,7 @@ void OverlayUserGroup::moveUsers() {
 
 	os->fX = static_cast< float >(qBound(0.0, p.x() / sr.width(), 1.0));
 	os->fY = static_cast< float >(qBound(0.0, p.y() / sr.height(), 1.0));
+	os->bAnchorBottom = false;
 
 	qgeiHandle->setPos(os->fX * sr.width(), os->fY * sr.height());
 	emit settingsChanged();
@@ -370,10 +372,9 @@ void OverlayUserGroup::updateUsers() {
 
 	QRectF br = boundingRect< OverlayUser >();
 
-	int basex = qBound< int >(0, static_cast< int >(sr.width() * os->fX + 0.5f),
-							  qMax(0, static_cast< int >(sr.width() - br.width() + 0.5f)));
-	int basey = qBound< int >(0, static_cast< int >(sr.height() * os->fY + 0.5f),
-							  qMax(0, static_cast< int >(sr.height() - br.height() + 0.5f)));
+	const qreal basex = qBound(-br.left(), sr.width() * os->fX - br.left(), qMax(-br.left(), sr.width() - br.right()));
+	const qreal basey = OverlayPositionPreset::anchoredListBaseY(os->fY, os->bAnchorBottom, br.top(), br.bottom(),
+															  sr.height());
 
 	setPos(basex, basey);
 }

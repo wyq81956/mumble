@@ -267,6 +267,7 @@
 	PROCESS(overlay, OVERLAY_SORT_MODE_KEY, osSort)                      \
 	PROCESS(overlay, OVERLAY_X_POS_KEY, fX)                              \
 	PROCESS(overlay, OVERLAY_Y_POS_KEY, fY)                              \
+	PROCESS(overlay, OVERLAY_ANCHOR_BOTTOM_KEY, bAnchorBottom)           \
 	PROCESS(overlay, OVERLAY_WIDTH_KEY, fWidth)                          \
 	PROCESS(overlay, OVERLAY_ZOOM_KEY, fZoom)                            \
 	PROCESS(overlay, OVERLAY_COLUMNS_KEY, uiColumns)                     \

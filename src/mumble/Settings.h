@@ -122,8 +122,9 @@ struct OverlaySettings {
 	int uiActiveTime   = 5;
 	OverlaySort osSort = Alphabetical;
 
-	float fX = 1.0f;
-	float fY = 0.4f;
+	float fX           = 1.0f;
+	float fY           = 0.4f;
+	bool bAnchorBottom = false;
 
 	qreal fZoom            = 0.7;
 	qreal fWidth           = 1.0;

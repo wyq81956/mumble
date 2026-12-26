@@ -5,6 +5,7 @@
 
 #include "OverlaySetupDialog.h"
 
+#include "OverlayPositionPreset.h"
 #include "Screen.h"
 
 #include <QtCore/QCoreApplication>
@@ -19,7 +20,9 @@
 #include <QtGui/QPen>
 #include <QtGui/QRadialGradient>
 #include <QtWidgets/QCheckBox>
+#include <QtWidgets/QComboBox>
 #include <QtWidgets/QDialogButtonBox>
+#include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QRadioButton>
@@ -31,7 +34,8 @@ namespace {
 class OverlayPreviewWidget : public QWidget {
 public:
 	explicit OverlayPreviewWidget(QWidget *parent = nullptr)
-		: QWidget(parent), m_enabled(true), m_mode(OverlaySettings::Talking), m_memberCount(1) {
+		: QWidget(parent), m_enabled(true), m_mode(OverlaySettings::Talking), m_memberCount(1), m_fX(1.0f), m_fY(0.4f),
+		  m_anchorBottom(false) {
 		setObjectName(QStringLiteral("overlaySetupPreview"));
 		setProperty("memberCount", m_memberCount);
 	}
@@ -44,10 +48,13 @@ public:
 		return QSize(300, 140);
 	}
 
-	void setState(bool enabled, OverlaySettings::OverlayShow mode) {
+	void setState(bool enabled, OverlaySettings::OverlayShow mode, float fX, float fY, bool anchorBottom) {
 		m_enabled     = enabled;
 		m_mode        = mode;
 		m_memberCount = !m_enabled ? 0 : (m_mode == OverlaySettings::HomeChannel ? 3 : 1);
+		m_fX          = fX;
+		m_fY          = fY;
+		m_anchorBottom = anchorBottom;
 		setProperty("memberCount", m_memberCount);
 		update();
 	}
@@ -63,6 +70,9 @@ private:
 	bool m_enabled;
 	OverlaySettings::OverlayShow m_mode;
 	int m_memberCount;
+	float m_fX;
+	float m_fY;
+	bool m_anchorBottom;
 };
 
 static qreal ridgeYAt(const QVector< QPointF > &ridge, qreal xFraction, qreal height) {
@@ -298,7 +308,8 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 	const qreal dotSpace = 12.0 * scale;
 	const qreal badgeW   = badgeMetrics.horizontalAdvance(badgeText) + dotSpace + 18.0 * scale;
 	const qreal badgeH   = 20.0 * scale;
-	const QRectF badgeRect(width - badgeW - 10.0 * scale, 8.0 * scale, badgeW, badgeH);
+	const qreal badgeX = (m_fX >= 0.5) ? 10.0 * scale : (width - badgeW - 10.0 * scale);
+	const QRectF badgeRect(badgeX, 8.0 * scale, badgeW, badgeH);
 	painter.setBrush(QColor(5, 18, 30, 150));
 	painter.setPen(QPen(QColor(120, 220, 225, 55), qMax(1.0, scale)));
 	painter.drawRoundedRect(badgeRect, badgeH / 2.0, badgeH / 2.0);
@@ -338,13 +349,22 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 		return;
 	}
 
-	const int count = m_memberCount;
-	const qreal rowHeight = 39.0 * scale;
-	const qreal rowGap    = 7.0 * scale;
-	const qreal totalH    = count * rowHeight + (count - 1) * rowGap;
-	const qreal startY    = (height - totalH) / 2.0 + 4.0 * scale;
-	const qreal listX     = 14.0 * scale;
-	const qreal listW     = qMin(208.0 * scale, width - listX - 70.0 * scale);
+	const int count       = m_memberCount;
+	const qreal rowHeight = qMax(13.0, 16.0 * scale);
+	const qreal rowGap    = qMax(2.5, 3.5 * scale);
+	const qreal totalH    = count * rowHeight + qMax(0, count - 1) * rowGap;
+
+	// Keep right-aligned rows horizontally clear of the crosshair so any preset height avoids it.
+	const qreal crosshairHalf = armGap + armLen;
+	const qreal marginX       = 12.0 * scale;
+	const qreal maxRightX     = width - marginX;
+	const qreal minRightListX = crosshair.x() + crosshairHalf + marginX;
+	const qreal listW         = qMin(116.0 * scale, qMax(48.0 * scale, maxRightX - minRightListX));
+	const qreal listXRight    = qMax(marginX, maxRightX - listW);
+	const qreal listXLeft     = marginX;
+	const qreal listX         = listXLeft + m_fX * qMax(0.0, listXRight - listXLeft);
+
+	const qreal startY = OverlayPositionPreset::anchoredListBaseY(m_fY, m_anchorBottom, 0.0, totalH, height);
 
 	const QString names[] = { QCoreApplication::translate("OverlaySetupDialog", "Luna"),
 							  QCoreApplication::translate("OverlaySetupDialog", "Kai"),
@@ -353,13 +373,13 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 	for (int i = 0; i < count; ++i) {
 		const bool speaker = (i == 0);
 		const QRectF rowRect(listX, startY + i * (rowHeight + rowGap), listW, rowHeight);
-		const qreal radius = 8.0 * scale;
+		const qreal radius = qMin(8.0 * scale, rowHeight * 0.32);
 
 		if (speaker) {
 			painter.setPen(Qt::NoPen);
 			for (int halo = 3; halo >= 1; --halo) {
 				painter.setBrush(QColor(45, 212, 191, 10 * (4 - halo)));
-				const qreal spread = halo * 1.8 * scale;
+				const qreal spread = halo * 1.2 * scale;
 				painter.drawRoundedRect(rowRect.adjusted(-spread, -spread, spread, spread), radius + spread,
 										radius + spread);
 			}
@@ -374,8 +394,8 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 		}
 		painter.drawRoundedRect(rowRect, radius, radius);
 
-		const qreal avatarDiameter = rowHeight * 0.66;
-		const QRectF avatarRect(rowRect.left() + 7.0 * scale, rowRect.center().y() - avatarDiameter / 2.0,
+		const qreal avatarDiameter = rowHeight * 0.78;
+		const QRectF avatarRect(rowRect.left() + 5.0 * scale, rowRect.center().y() - avatarDiameter / 2.0,
 								avatarDiameter, avatarDiameter);
 		QLinearGradient avatarGradient(avatarRect.topLeft(), avatarRect.bottomRight());
 		if (speaker) {
@@ -393,7 +413,7 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 		painter.drawEllipse(avatarRect);
 
 		QFont initialFont = font();
-		initialFont.setPixelSize(qMax(8, qRound(avatarDiameter * 0.46)));
+		initialFont.setPixelSize(qMax(7, qRound(avatarDiameter * 0.5)));
 		initialFont.setBold(true);
 		painter.setFont(initialFont);
 		painter.setPen(QPen(QColor(255, 255, 255, speaker ? 245 : 190)));
@@ -402,15 +422,15 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 		if (speaker) {
 			painter.setBrush(QColor(52, 211, 153));
 			painter.setPen(QPen(QColor(10, 34, 48), qMax(1.0, 1.4 * scale)));
-			painter.drawEllipse(
-				QPointF(avatarRect.right() - 1.0 * scale, avatarRect.bottom() - 1.0 * scale), 3.2 * scale, 3.2 * scale);
+			painter.drawEllipse(QPointF(avatarRect.right() - 0.8 * scale, avatarRect.bottom() - 0.8 * scale), 2.4 * scale,
+								2.4 * scale);
 		}
 
-		const qreal iconAreaW = speaker ? 52.0 * scale : 30.0 * scale;
-		const QRectF nameRect(avatarRect.right() + 8.0 * scale, rowRect.top(),
-							  rowRect.right() - iconAreaW - avatarRect.right() - 8.0 * scale, rowHeight);
+		const qreal iconAreaW = speaker ? 30.0 * scale : 18.0 * scale;
+		const QRectF nameRect(avatarRect.right() + 5.0 * scale, rowRect.top(),
+							  rowRect.right() - iconAreaW - avatarRect.right() - 5.0 * scale, rowHeight);
 		QFont nameFont = font();
-		nameFont.setPixelSize(qMax(10, qRound(13.0 * scale)));
+		nameFont.setPixelSize(qMax(9, qRound(11.0 * scale)));
 		nameFont.setBold(speaker);
 		painter.setFont(nameFont);
 		painter.setPen(speaker ? QColor(255, 255, 255) : QColor(206, 222, 232, 175));
@@ -418,15 +438,15 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 			QFontMetrics(nameFont).elidedText(names[i], Qt::ElideRight, qMax(0, qRound(nameRect.width())));
 		painter.drawText(nameRect, Qt::AlignLeft | Qt::AlignVCenter, elided);
 
-		const qreal micSize = 17.0 * scale;
+		const qreal micSize = 11.0 * scale;
 		if (speaker) {
-			const QPointF micCenter(rowRect.right() - 32.0 * scale, rowRect.center().y() + 0.5 * scale);
+			const QPointF micCenter(rowRect.right() - 21.0 * scale, rowRect.center().y() + 0.5 * scale);
 			drawMicrophone(painter, micCenter, micSize, QColor(94, 234, 212));
 			drawSoundWaves(painter, QPointF(micCenter.x() + micSize * 0.3, micCenter.y() - micSize * 0.05), micSize,
 						   QColor(94, 234, 212));
 		} else {
 			drawMicrophone(painter,
-						   QPointF(rowRect.right() - 18.0 * scale, rowRect.center().y() + 0.5 * scale), micSize,
+						   QPointF(rowRect.right() - 12.0 * scale, rowRect.center().y() + 0.5 * scale), micSize,
 						   QColor(175, 198, 214, 115));
 		}
 	}
@@ -434,7 +454,9 @@ void OverlayPreviewWidget::paintEvent(QPaintEvent *) {
 
 } // namespace
 
-OverlaySetupDialog::OverlaySetupDialog(const OverlaySettings &settings, QWidget *parent) : QDialog(parent) {
+OverlaySetupDialog::OverlaySetupDialog(const OverlaySettings &settings, QWidget *parent)
+	: QDialog(parent), m_fX(settings.fX), m_fY(settings.fY), m_anchorBottom(settings.bAnchorBottom),
+	  m_positionEdited(false) {
 	setObjectName(QStringLiteral("OverlaySetupDialog"));
 	setWindowTitle(QCoreApplication::translate("OverlaySetupDialog", "In-game overlay setup"));
 	setMinimumWidth(380);
@@ -483,6 +505,23 @@ OverlaySetupDialog::OverlaySetupDialog(const OverlaySettings &settings, QWidget 
 	modeLayout->addWidget(m_homeChannelRadio);
 	layout->addWidget(modeWidget);
 
+	m_positionPresetLabel = new QLabel(QCoreApplication::translate("OverlaySetupDialog", "User list position"), this);
+	m_positionPresetLabel->setObjectName(QStringLiteral("overlaySetupPositionPresetLabel"));
+	m_positionPresetCombo = new QComboBox(this);
+	m_positionPresetCombo->setObjectName(QStringLiteral("overlaySetupPositionPreset"));
+	OverlayPositionPreset::setupComboBox(m_positionPresetCombo);
+	m_positionPresetCombo->setCurrentIndex(static_cast< int >(OverlayPositionPreset::presetFor(settings)));
+	m_positionPresetCombo->setEnabled(settings.bEnable);
+	m_positionPresetLabel->setEnabled(settings.bEnable);
+	m_positionPresetLabel->setBuddy(m_positionPresetCombo);
+
+	QHBoxLayout *positionLayout = new QHBoxLayout();
+	positionLayout->setContentsMargins(22, 0, 0, 0);
+	positionLayout->addWidget(m_positionPresetLabel);
+	positionLayout->addWidget(m_positionPresetCombo);
+	positionLayout->addStretch(1);
+	layout->addLayout(positionLayout);
+
 	QLabel *laterHint = new QLabel(
 		QCoreApplication::translate("OverlaySetupDialog", "Change this later on the Overlay settings page."), this);
 	laterHint->setWordWrap(true);
@@ -505,10 +544,20 @@ OverlaySetupDialog::OverlaySetupDialog(const OverlaySettings &settings, QWidget 
 	connect(m_enableCheckBox, &QCheckBox::toggled, this, [this](bool enabled) {
 		m_talkingRadio->setEnabled(enabled);
 		m_homeChannelRadio->setEnabled(enabled);
+		m_positionPresetCombo->setEnabled(enabled);
+		m_positionPresetLabel->setEnabled(enabled);
 		updatePreview();
 	});
 	connect(m_talkingRadio, &QRadioButton::toggled, this, [this]() { updatePreview(); });
 	connect(m_homeChannelRadio, &QRadioButton::toggled, this, [this]() { updatePreview(); });
+	connect(m_positionPresetCombo, &QComboBox::currentIndexChanged, this, [this](int index) {
+		if (index < 0 || index >= OverlayPositionPreset::Count) {
+			return;
+		}
+		OverlayPositionPreset::applyPreset(static_cast< OverlayPositionPreset::Preset >(index), m_fX, m_fY, m_anchorBottom);
+		m_positionEdited = true;
+		updatePreview();
+	});
 
 	updatePreview();
 	adjustSize();
@@ -529,8 +578,14 @@ void OverlaySetupDialog::applyTo(OverlaySettings &settings) const {
 	if (settings.osShow == OverlaySettings::Talking) {
 		settings.bAlwaysSelf = false;
 	}
+	if (m_positionEdited) {
+		settings.fX           = m_fX;
+		settings.fY           = m_fY;
+		settings.bAnchorBottom = m_anchorBottom;
+	}
 }
 
 void OverlaySetupDialog::updatePreview() {
-	static_cast< OverlayPreviewWidget * >(m_preview)->setState(isOverlayEnabled(), selectedShowMode());
+	static_cast< OverlayPreviewWidget * >(m_preview)->setState(isOverlayEnabled(), selectedShowMode(), m_fX, m_fY,
+															   m_anchorBottom);
 }

@@ -704,6 +704,7 @@ void OverlaySettings::legacyLoad(QSettings *settings_ptr) {
 
 	LOAD(fX, "x");
 	LOAD(fY, "y");
+	LOAD(bAnchorBottom, "anchorbottom");
 	LOAD(fZoom, "zoom");
 	LOAD(uiColumns, "columns");
 

@@ -10,6 +10,7 @@
 #include "MainWindow.h"
 #include "NetworkConfig.h"
 #include "Overlay.h"
+#include "OverlayPositionPreset.h"
 #include "OverlayUser.h"
 #include "OverlayPositionableItem.h"
 #include "OverlayText.h"
@@ -32,6 +33,7 @@
 #include <QtGui/QScreen>
 #include <QtGui/QWindow>
 #include <QtWidgets/QColorDialog>
+#include <QtWidgets/QComboBox>
 #include <QtWidgets/QFileDialog>
 #include <QtWidgets/QFontDialog>
 
@@ -242,7 +244,17 @@ void OverlayConfig::setupUserControls() {
 		}
 	});
 	connect(resetWidth, &QPushButton::clicked, this, [this]() { listWidth->setValue(100); });
-	connect(positionTarget, &QComboBox::activated, this, &OverlayConfig::refreshPosition);
+	OverlayPositionPreset::setupComboBox(positionPreset);
+	connect(positionPreset, &QComboBox::currentIndexChanged, this, [this](int index) {
+		if (m_syncing || positionTarget->currentIndex() != 0 || !oug || index < 0
+			|| index >= OverlayPositionPreset::Count) {
+			return;
+		}
+		OverlayPositionPreset::applyPreset(static_cast< OverlayPositionPreset::Preset >(index), s.os);
+		oug->updateLayout();
+		refreshPosition();
+	});
+	connect(positionTarget, &QComboBox::currentIndexChanged, this, &OverlayConfig::refreshPosition);
 	auto move = [this](bool horizontal, double percent) {
 		if (m_syncing) {
 			return;
@@ -257,9 +269,13 @@ void OverlayConfig::setupUserControls() {
 			qgpiFpsLive->updateRender();
 			qgpiTimeLive->updateRender();
 		} else {
+			if (!horizontal) {
+				s.os.bAnchorBottom = false;
+			}
 			(horizontal ? s.os.fX : s.os.fY) = static_cast< float >(value);
 			oug->updateLayout();
 		}
+		refreshPosition();
 	};
 	connect(positionX, &QDoubleSpinBox::valueChanged, this, [move](double x) { move(true, x); });
 	connect(positionY, &QDoubleSpinBox::valueChanged, this, [move](double y) { move(false, y); });
@@ -278,9 +294,22 @@ QRectF *OverlayConfig::positionRect() {
 
 void OverlayConfig::refreshPosition() {
 	QScopedValueRollback< bool > guard(m_syncing, true);
-	const QRectF *rect = positionRect();
+	const QRectF *rect          = positionRect();
+	const bool userListTarget   = (positionTarget->currentIndex() == 0);
 	positionX->setValue((rect ? rect->x() : s.os.fX) * 100);
 	positionY->setValue((rect ? rect->y() : s.os.fY) * 100);
+	positionPreset->setCurrentIndex(static_cast< int >(OverlayPositionPreset::presetFor(s.os)));
+	positionPreset->setEnabled(userListTarget);
+	positionPresetLabel->setEnabled(userListTarget);
+	if (userListTarget && s.os.bAnchorBottom) {
+		positionYLabel->setText(tr("Bottom edge"));
+		positionY->setToolTip(tr("Bottom edge of the user list as a percentage of screen height. Changing Y or dragging "
+								 "switches back to top-edge positioning."));
+	} else {
+		positionYLabel->setText(tr("Vertical"));
+		positionY->setToolTip(userListTarget ? tr("Top edge of the user list as a percentage of screen height") : QString());
+	}
+	positionYLabel->setToolTip(positionY->toolTip());
 }
 
 void OverlayConfig::refreshControls() {

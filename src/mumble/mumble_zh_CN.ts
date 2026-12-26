@@ -7787,6 +7787,22 @@ Prevents the client from sending potentially identifying information about the o
         <translation>垂直位置</translation>
     </message>
     <message>
+        <source>Position preset</source>
+        <translation>位置预设</translation>
+    </message>
+    <message>
+        <source>Bottom edge</source>
+        <translation>底边位置</translation>
+    </message>
+    <message>
+        <source>Bottom edge of the user list as a percentage of screen height. Changing Y or dragging switches back to top-edge positioning.</source>
+        <translation>用户列表底边相对于屏幕高度的百分比。修改垂直位置或拖动红点后将切换回顶边定位。</translation>
+    </message>
+    <message>
+        <source>Top edge of the user list as a percentage of screen height</source>
+        <translation>用户列表顶边相对于屏幕高度的百分比</translation>
+    </message>
+    <message>
         <source>Appearance</source>
         <translation>外观</translation>
     </message>
@@ -10394,6 +10410,10 @@ Please contact your server administrator for further information.</source>
         <translation>始终显示当前频道成员</translation>
     </message>
     <message>
+        <source>User list position</source>
+        <translation>用户列表位置</translation>
+    </message>
+    <message>
         <source>Change this later on the Overlay settings page.</source>
         <translation>后续可在“配置 → 游戏内界面”中修改。</translation>
     </message>
@@ -10424,6 +10444,41 @@ Please contact your server administrator for further information.</source>
     <message>
         <source>Mio</source>
         <translation>小满</translation>
+    </message>
+</context>
+<context>
+    <name>OverlayPositionPreset</name>
+    <message>
+        <source>Top left</source>
+        <translation>左上</translation>
+    </message>
+    <message>
+        <source>Center left</source>
+        <translation>左侧中央</translation>
+    </message>
+    <message>
+        <source>Bottom left</source>
+        <translation>左下</translation>
+    </message>
+    <message>
+        <source>Top right</source>
+        <translation>右上</translation>
+    </message>
+    <message>
+        <source>Center right</source>
+        <translation>右侧中央</translation>
+    </message>
+    <message>
+        <source>Bottom right</source>
+        <translation>右下</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Preset position for the user list</source>
+        <translation>用户列表的位置预设</translation>
     </message>
 </context>
 </TS>

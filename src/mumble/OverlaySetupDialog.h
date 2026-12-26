@@ -6,11 +6,14 @@
 #ifndef MUMBLE_MUMBLE_OVERLAYSETUPDIALOG_H_
 #define MUMBLE_MUMBLE_OVERLAYSETUPDIALOG_H_
 
+#include "OverlayPositionPreset.h"
 #include "Settings.h"
 
 #include <QtWidgets/QDialog>
 
 class QCheckBox;
+class QComboBox;
+class QLabel;
 class QRadioButton;
 class QWidget;
 
@@ -28,7 +31,13 @@ private:
 	QCheckBox *m_enableCheckBox;
 	QRadioButton *m_talkingRadio;
 	QRadioButton *m_homeChannelRadio;
+	QComboBox *m_positionPresetCombo;
+	QLabel *m_positionPresetLabel;
 	QWidget *m_preview;
+	float m_fX;
+	float m_fY;
+	bool m_anchorBottom;
+	bool m_positionEdited;
 
 	void updatePreview();
 };

@@ -294,6 +294,7 @@ const SettingsKey OVERLAY_ACTIVE_TIME_KEY           = { "active_time" };
 const SettingsKey OVERLAY_SORT_MODE_KEY             = { "sort_mode" };
 const SettingsKey OVERLAY_X_POS_KEY                 = { "x_position" };
 const SettingsKey OVERLAY_Y_POS_KEY                 = { "y_position" };
+const SettingsKey OVERLAY_ANCHOR_BOTTOM_KEY         = { "anchor_bottom" };
 const SettingsKey OVERLAY_WIDTH_KEY                 = { "user_list_width" };
 const SettingsKey OVERLAY_ZOOM_KEY                  = { "zoom" };
 const SettingsKey OVERLAY_COLUMNS_KEY               = { "columns" };
